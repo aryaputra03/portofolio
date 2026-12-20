@@ -325,26 +325,26 @@ portfolio-api/
 
 ### Tugas
 
-- [ ] **P2-T01 — API Resource proyek dengan aturan visibilitas** `[M]` • Ref: FR-09, 04 §4
-  `draft` → 404; `public` → semua field; `restricted` → hanya `title`, `summary`, `restricted_summary`, `domain`, `tech_stack`. Penyaringan di server.
-- [ ] **P2-T02 — `GET /projects` dan `GET /projects/{slug}`** `[M]` • Ref: FR-07, FR-08
-  Filter `domain` dan `featured`; urut `is_featured` desc lalu `sort_order`; list hanya `title` dan `summary` per bahasa; objek `translations`.
-- [ ] **P2-T03 — `GET /notes` dan `GET /notes/{slug}`** `[S]` • Ref: FR-01
-  Hanya `public`; urut `published_at` desc; detail memuat `body`.
-- [ ] **P2-T04 — `GET /settings/public`** `[S]` • Ref: FR-02
-  Kembalikan `cv` dan `profile`.
-- [ ] **P2-T05 — Header cache publik** `[S]` • Ref: NFR-03
-  `Cache-Control: public, s-maxage=60, stale-while-revalidate=300` dan `ETag` pada GET publik.
-- [ ] **P2-T06 — `POST /inquiries`: validasi dan penyimpanan** `[M]` • Ref: FR-12–FR-14, NFR-06
-  Form Request sesuai 04 §7.1: sanitasi HTML, `budget_range` hanya untuk `freelance`, `project_slug` → `project_id`, honeypot `website` (201 tanpa simpan), deduplikasi email+pesan 10 menit.
-- [ ] **P2-T07 — `ip_hash`, user agent, dan rate limit** `[M]` • Ref: NFR-06
-  `ip_hash` = HMAC-SHA256(IP, kunci server); `user_agent` dipotong 255; rate limiter `inquiries` 5/jam per IP; 429 dengan `Retry-After`.
-- [ ] **P2-T08 — Notifikasi Telegram (bergantung D3)** `[M]` • Ref: FR-14
-  Kirim ringkasan inquiry ke bot. Kegagalan kirim hanya dicatat di log dan tidak menggagalkan respons 201. Jangan menulis isi pesan ke log.
-- [ ] **P2-T09 — Feature test** `[M]` • Ref: NFR-06
-  Visibilitas `restricted` (tidak ada kebocoran field), filter domain, 422, honeypot, dedupe, 429.
-- [ ] **P2-T10 — Dokumentasi kontrak untuk frontend** `[S]` • Ref: —
-  Koleksi Bruno atau Postman, atau OpenAPI ringan, di repo API. Dipakai untuk membuat tipe TypeScript.
+- [x] **P2-T01 — API Resource proyek dengan aturan visibilitas** `[M]` • Ref: FR-09, 04 §4
+  `ProjectListResource` (hanya `title` & `summary` per bahasa) dan `ProjectResource`: `draft` → 404; `public` → semua field (tanpa `restricted_summary`); `restricted` → hanya `title`, `summary`, `restricted_summary`, `domain`, `tech_stack`, dan metadata publik (field sensitif & tautan repo/demo disaring di server).
+- [x] **P2-T02 — `GET /projects` dan `GET /projects/{slug}`** `[M]` • Ref: FR-07, FR-08
+  `ProjectController`: filter `domain` (validasi enum → 422 bila tidak valid) dan `featured` (`1`/`true`); urut `is_featured` desc lalu `sort_order`; objek `translations` selalu JSON object.
+- [x] **P2-T03 — `GET /notes` dan `GET /notes/{slug}`** `[S]` • Ref: FR-01
+  `NoteController`, `NoteListResource` (tanpa `body`), `NoteResource` (dengan `body`); hanya `public`; urut `published_at` desc.
+- [x] **P2-T04 — `GET /settings/public`** `[S]` • Ref: FR-02
+  `SettingController`: allowlist ketat `cv` dan `profile`.
+- [x] **P2-T05 — Header cache publik** `[S]` • Ref: NFR-03
+  `PublicCacheHeaders`: `Cache-Control: public, s-maxage=60, stale-while-revalidate=300` dan `ETag` (dihitung dari `data` agar `meta.request_id` tidak merusak `304 Not Modified`) pada GET publik.
+- [x] **P2-T06 — `POST /inquiries`: validasi dan penyimpanan** `[M]` • Ref: FR-12–FR-14, NFR-06
+  `StoreInquiryRequest` & `InquiryController`: sanitasi blok `<script>`/`<style>` & tag HTML, `budget_range` hanya untuk `freelance`, `project_slug` (`public`/`restricted`) → `project_id`, honeypot `website` (201 tanpa simpan/notif, melewati validasi agar bot tidak mendapat petunjuk), deduplikasi email+pesan 10 menit.
+- [x] **P2-T07 — `ip_hash`, user agent, dan rate limit** `[M]` • Ref: NFR-06
+  `IpHasher` (HMAC-SHA256 dengan `PORTFOLIO_IP_HASH_KEY`, fallback `APP_KEY`), `user_agent` dipotong 255 karakter, `RateLimiter::for('inquiries')` 5/jam per `ip_hash`, respons `429 RATE_LIMITED` dengan header `Retry-After`.
+- [x] **P2-T08 — Notifikasi Telegram (bergantung D3)** `[M]` • Ref: FR-14
+  `TelegramNotifier`: metadata ringkas (ID, kategori, nama, locale, slug proyek, tautan `/admin/inquiries`); kegagalan hanya dicatat log warning tanpa PII/token dan tidak menggagalkan `201 Created`.
+- [x] **P2-T09 — Feature test** `[M]` • Ref: NFR-06
+  `ProjectVisibilityTest`, `ProjectFilterTest`, `NoteTest`, `SettingsTest`, `InquiryTest`, `HoneypotTest`, `DedupeTest`, `RateLimitTest`, dan unit test `IpHasherTest` (33/33 lulus di SQLite & PostgreSQL 16.15).
+- [x] **P2-T10 — Dokumentasi kontrak untuk frontend** `[S]` • Ref: —
+  `api-contract/openapi.yaml` (OpenAPI 3.1 untuk seluruh endpoint publik `/api/v1` dan skema envelope error).
 
 ### Struktur folder fase ini
 
@@ -365,10 +365,10 @@ portfolio-api/
 
 ### Kriteria selesai
 
-- [ ] Semua endpoint publik di 04 §6.1 lulus test.
-- [ ] Test membuktikan field NDA tidak pernah terkirim.
-- [ ] Inquiry yang valid tersimpan dan memicu notifikasi.
-- [ ] Koleksi kontrak tersedia untuk frontend.
+- [x] Semua endpoint publik di 04 §6.1 lulus test.
+- [x] Test membuktikan field NDA tidak pernah terkirim.
+- [x] Inquiry yang valid tersimpan dan memicu notifikasi (teruji dengan `Http::fake()`; uji bot Telegram asli dilakukan saat `P1-T10` / `P9-T06`).
+- [x] Koleksi kontrak tersedia untuk frontend (`api-contract/openapi.yaml`).
 
 ---
 
