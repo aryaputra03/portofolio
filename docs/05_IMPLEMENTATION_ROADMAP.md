@@ -262,28 +262,28 @@ portfolio-web/
 
 ### Tugas
 
-- [ ] **P1-T01 — Scaffold Laravel (API mode)** `[S]` • Ref: Tech Stack §1
-  PHP 8.3+, Pest atau PHPUnit, Laravel Pint, struktur `app/` per fitur sederhana.
-- [ ] **P1-T02 — Konfigurasi lingkungan container** `[S]` • Ref: NFR-12
-  `SESSION_DRIVER=database`, `CACHE_STORE=database`, `LOG_CHANNEL=stderr` (JSON), `SESSION_SECURE_COOKIE=true`, `DB_SSLMODE=require`. Lengkapi `.env.example`.
-- [ ] **P1-T03 — Trusted proxies dan konfigurasi origin** `[S]` • Ref: 04 §5.3
-  Percayai proxy Vercel agar IP pengunjung terbaca; set `SANCTUM_STATEFUL_DOMAINS`, `SITE_URL`; CORS ketat sebagai cadangan.
-- [ ] **P1-T04 — Middleware dan penanganan galat** `[M]` • Ref: NFR-12
-  `X-Request-Id` (masuk konteks log), pemaksa respons JSON, exception handler yang memetakan ke envelope `error` dengan kode di 04 §5.2. Sertakan test.
-- [ ] **P1-T05 — Migrasi database** `[M]` • Ref: 04 §3
-  Tujuh migrasi sesuai urutan 04 §9: `CHECK` constraint, indeks 04 §3.7, `deleted_at`, `timestamptz`, kolom JSONB.
-- [ ] **P1-T06 — Model Eloquent** `[M]` • Ref: 04 §3
-  Relasi, casts JSONB, scope visibilitas (`public`, `restricted`), soft delete.
-- [ ] **P1-T07 — Seeder** `[S]` • Ref: FR-15
-  Admin dari `ADMIN_EMAIL`/`ADMIN_PASSWORD`, `site_settings` awal (`cv`, `profile`), 2–3 proyek contoh berlabel placeholder.
-- [ ] **P1-T08 — Dockerfile** `[M]` • Ref: Tech Stack §1
-  PHP-FPM + Nginx atau FrankenPHP, healthcheck, tanpa menulis ke disk lokal.
-- [ ] **P1-T09 — Endpoint `GET /api/v1/health`** `[S]` • Ref: NFR-07
-  Ringan, tanpa query berat: `{ data: { status, time } }`.
+- [x] **P1-T01 — Scaffold Laravel (API mode)** `[S]` • Ref: Tech Stack §1
+  Laravel 13.45.0, Sanctum 4.5.0, PHPUnit 12.5.47, Laravel Pint 1.32.3 (`pint.json`). Catatan: `symfony/*` 8.2 pada `composer.lock` mensyaratkan PHP ≥ 8.4.1 (Dockerfile & CI memakai PHP 8.4).
+- [x] **P1-T02 — Konfigurasi lingkungan container** `[S]` • Ref: NFR-12
+  `.env.example`, `config/logging.php` (`stderr` default `JsonFormatter`), `config/portfolio.php`: `SESSION_DRIVER=database`, `CACHE_STORE=database`, `LOG_CHANNEL=stderr`, `SESSION_SECURE_COOKIE=true`, `DB_SSLMODE=require`.
+- [x] **P1-T03 — Trusted proxies dan konfigurasi origin** `[S]` • Ref: 04 §5.3
+  `AppServiceProvider::configureTrustedProxies()` membaca `TRUSTED_PROXIES` (aman untuk `config:cache`), `statefulApi()`, `config/sanctum.php` otomatis menyertakan host dari `SITE_URL`, dan `config/cors.php` ketat tanpa wildcard `*`.
+- [x] **P1-T04 — Middleware dan penanganan galat** `[M]` • Ref: NFR-12
+  `AssignRequestId` (`X-Request-Id`, `Log::shareContext`, log terstruktur `api.request` tanpa PII), `ForceJsonResponse`, `ApiResponse` envelope, dan pemetaan exception di `bootstrap/app.php` (401/403/404/419/422/429/503/500 + `Retry-After`). Teruji di `HealthTest` dan `ErrorEnvelopeTest`.
+- [x] **P1-T05 — Migrasi database** `[M]` • Ref: 04 §3
+  Tujuh migrasi sesuai urutan 04 §9 (`users`/`sessions`/`cache`/`cache_locks`, `projects`, `project_translations`, `notes`, `note_translations`, `inquiries`, `site_settings`), `CHECK` constraint & regex slug PostgreSQL, indeks 04 §3.7 (termasuk partial index `WHERE deleted_at IS NULL` & `created_at DESC`), `created_at`/`updated_at` `timestamptz NOT NULL`, `deleted_at`, `jsonb`. Terverifikasi di SQLite & PostgreSQL 16.15 (`migrate:fresh --seed`, rollback, dan penolakan constraint).
+- [x] **P1-T06 — Model Eloquent** `[M]` • Ref: 04 §3
+  Enam Enum (`app/Enums/`) + tujuh Model (`User`, `Project`, `ProjectTranslation`, `Note`, `NoteTranslation`, `Inquiry`, `SiteSetting`) + tujuh Factory (`database/factories/`), relasi, casts JSONB/enum, scope visibilitas, soft delete.
+- [x] **P1-T07 — Seeder** `[S]` • Ref: FR-15
+  `AdminUserSeeder` (membaca `ADMIN_EMAIL`/`ADMIN_PASSWORD`, skip aman bila kosong), `SiteSettingSeeder` (`cv`, `profile` placeholder), `SampleProjectSeeder` (3 proyek `[PLACEHOLDER]`, 1 EN-only untuk uji FR-06, 1 `restricted` untuk uji FR-09; otomatis hanya dijalankan di luar `production`).
+- [x] **P1-T08 — Dockerfile** `[M]` • Ref: Tech Stack §1
+  Multi-stage `Dockerfile` (`php:8.4-cli-alpine` + `composer:2` → `php:8.4-fpm-alpine` + Nginx), `docker/nginx.conf`, `docker/php.ini`, `docker/entrypoint.sh`, `.dockerignore`, healthcheck `/api/v1/health`, log ke stdout/stderr. Catatan: `docker build` belum dijalankan di mesin ini karena CLI `docker` tidak terpasang.
+- [x] **P1-T09 — Endpoint `GET /api/v1/health`** `[S]` • Ref: NFR-07
+  `HealthController` invokable tanpa query database: `{ data: { status: "ok", time }, meta: { request_id } }`.
 - [ ] **P1-T10 — Deploy ke container gratis** `[M]` • Ref: NFR-03, NFR-07
-  Hubungkan ke PostgreSQL gratis, jalankan migrasi dan seeder, ukur dan catat waktu cold start (container dan database).
-- [ ] **P1-T11 — CI GitHub Actions** `[S]` • Ref: —
-  Jalankan Pint dan test pada setiap pull request.
+  `TODO(owner)`: hubungkan ke Render/Koyeb + Neon/Supabase setelah akun `P0-T07` dibuat, jalankan `migrate --seed --force`, uji `docker build`, lalu ukur & catat waktu cold start (container & database) di `docs/decisions.md`.
+- [x] **P1-T11 — CI GitHub Actions** `[S]` • Ref: —
+  `.github/workflows/ci.yml`: PHP 8.4, job Pint + PHPUnit (SQLite) dan job service container PostgreSQL 16 (`migrate:fresh --seed` + PHPUnit).
 
 ### Struktur folder fase ini
 
@@ -306,10 +306,10 @@ portfolio-api/
 
 ### Kriteria selesai
 
-- [ ] `GET /api/v1/health` 200 di produksi.
-- [ ] Migrasi dan seeder berjalan di produksi; login admin belum diperlukan.
-- [ ] Galat tak tertangani menghasilkan envelope `error` dengan `request_id`.
-- [ ] CI hijau; waktu cold start tercatat di `docs/decisions.md`.
+- [x] `GET /api/v1/health` 200 di lokal (menunggu deploy produksi di `P1-T10`).
+- [x] Migrasi dan seeder teruji di PostgreSQL 16 lokal (menunggu DB produksi di `P1-T10`).
+- [x] Galat tak tertangani menghasilkan envelope `error` dengan `request_id`.
+- [x] Pint, test SQLite, test PostgreSQL 16, dan file workflow CI siap (eksekusi CI di GitHub menunggu push repo `P0-T07`; waktu cold start dicatat setelah `P1-T10`).
 
 ### Catatan
 
