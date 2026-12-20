@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe — Detail Studi Kasus (/projects/slug)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Spline+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Spline Sans',system-ui,sans-serif;color:#EDEBF5;background:#100E17;font-size:14px;line-height:1.5}
+a{color:#9C8CFF}a:hover{color:#fff}
+.w{max-width:1180px;margin:0 auto;padding:0 32px}
+.nav{display:flex;align-items:center;gap:26px;padding:18px 0;border-bottom:1px solid #25223A}
+.nav a{color:#CFCBE3;text-decoration:none;font-size:13px}.nav a:hover{color:#fff}.sp{flex:1}
+.logo{font:600 22px 'Playfair Display',Georgia,serif;color:#fff}.logo i{font-style:normal;color:#F0587A}
+.b{border:1px solid #2A2740;background:#1A1827;border-radius:10px;padding:18px}
+.ph{background:#221F36;border:1.5px dashed #4A4570;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#A7A3B8;text-align:center}
+.btn{display:inline-block;padding:10px 20px;border:1.5px solid #7C63FF;border-radius:6px;background:transparent;color:#EDEBF5;text-decoration:none;font:600 13px 'Spline Sans',system-ui,sans-serif;cursor:pointer}
+.btn.p{background:linear-gradient(90deg,#CF3358,#5B3DF0);border-color:transparent;color:#fff}
+.t{font:600 11px 'Spline Sans',system-ui,sans-serif;color:#B9ABFF;background:#2A2450;padding:2px 8px;border-radius:4px;display:inline-block}
+.chip{border:1px solid #3A3660;border-radius:12px;padding:1px 10px;font-size:12px;background:#221F36;color:#CFCBE3;display:inline-block}
+.sec{padding:40px 0;border-bottom:1px solid #25223A}
+.m{color:#A7A3B8}.g{display:grid;gap:16px}.r{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gt{background:linear-gradient(90deg,#F0587A,#8F7BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,h3{margin:0;font-weight:600}h2{font-size:22px;margin:10px 0 18px}h3{font-size:16px}
+h2::before{content:"";display:inline-block;width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,#CF3358,#5B3DF0);margin-right:10px;vertical-align:-2px}
+label{display:block;font-weight:600;margin-bottom:5px;color:#EDEBF5}
+input,select,textarea{width:100%;box-sizing:border-box;padding:10px;border:1.5px solid #3A3660;border-radius:6px;background:#14121C;font:14px 'Spline Sans',system-ui,sans-serif;color:#EDEBF5}
+.foot{padding:26px 0;display:flex;gap:20px;color:#A7A3B8}
+</style>
+</head>
+<body>
+<div>
+<div class="w"><div class="nav"><span class="logo"><i>[Nama</i> Anda]</span><span class="sp"></span><a href="#">Proyek</a><a href="#">Lab</a><a href="#">Catatan</a><a href="#">Kontak</a><button class="btn" type="button">EN | ID</button></div></div>
+<div class="w"><div class="sec"><span class="m">Proyek / [Judul proyek]</span><h1 style="font-size:34px;margin:8px 0">[Judul proyek]</h1><div class="r"><span class="t">Data Science</span><span class="chip">[Tahun]</span><span class="chip">[Stack]</span><span class="chip">[Stack]</span><a class="btn" href="#">Repo GitHub</a><a class="btn" href="#">Live demo</a></div></div>
+<div class="g" style="grid-template-columns:200px 1fr;gap:40px;padding-top:24px"><div class="b" style="align-self:start"><strong>Isi</strong><p>Konteks &amp; Masalah</p><p>Arsitektur / Keputusan</p><p>Trade-off</p><p>Hasil / Metrik</p></div>
+<div class="g" style="gap:28px"><span class="t">FR-08 Studi kasus</span><div class="ph" style="height:240px">Gambar/diagram utama</div>
+<div><h2>Konteks &amp; Masalah</h2><div class="b">[2–3 paragraf: masalah, peran Anda, batasan]</div></div>
+<div><h2>Arsitektur / Keputusan Teknis</h2><div class="ph" style="height:160px">Diagram arsitektur</div><p>[Penjelasan keputusan utama]</p></div>
+<div><h2>Trade-off</h2><div class="b">[Pilihan yang ditolak dan alasannya]</div></div>
+<div><h2>Hasil / Metrik</h2><div class="g" style="grid-template-columns:repeat(3,1fr)"><div class="b"><strong style="font-size:24px">[Angka]</strong><br><span class="m">[Label metrik]</span></div><div class="b"><strong style="font-size:24px">[Angka]</strong><br><span class="m">[Label metrik]</span></div><div class="b"><strong style="font-size:24px">[Angka]</strong><br><span class="m">[Label metrik]</span></div></div></div>
+<div class="b" style="border-style:dashed"><span class="t">Varian RESTRICTED (FR-09)</span><p>Hanya ringkasan anonim. Bagian studi kasus, repo, dan demo tidak ditampilkan.</p><a class="btn p" href="#">Request NDA walkthrough</a></div>
+<div class="b" style="text-align:center;padding:28px"><h2>Butuh solusi serupa?</h2><a class="btn p" href="#">Diskusikan proyek</a></div></div></div></div>
+<div class="w"><div class="foot"><span>© [Nama Anda]</span><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Email</a></div></div>
+</div>
+</body>
+</html>

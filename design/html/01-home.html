@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe — Beranda (/)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Spline+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Spline Sans',system-ui,sans-serif;color:#EDEBF5;background:#100E17;font-size:14px;line-height:1.5}
+a{color:#9C8CFF}a:hover{color:#fff}
+.w{max-width:1180px;margin:0 auto;padding:0 32px}
+.nav{display:flex;align-items:center;gap:26px;padding:18px 0;border-bottom:1px solid #25223A}
+.nav a{color:#CFCBE3;text-decoration:none;font-size:13px}.nav a:hover{color:#fff}.sp{flex:1}
+.logo{font:600 22px 'Playfair Display',Georgia,serif;color:#fff}.logo i{font-style:normal;color:#F0587A}
+.b{border:1px solid #2A2740;background:#1A1827;border-radius:10px;padding:18px}
+.ph{background:#221F36;border:1.5px dashed #4A4570;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#A7A3B8;text-align:center}
+.btn{display:inline-block;padding:10px 20px;border:1.5px solid #7C63FF;border-radius:6px;background:transparent;color:#EDEBF5;text-decoration:none;font:600 13px 'Spline Sans',system-ui,sans-serif;cursor:pointer}
+.btn.p{background:linear-gradient(90deg,#CF3358,#5B3DF0);border-color:transparent;color:#fff}
+.t{font:600 11px 'Spline Sans',system-ui,sans-serif;color:#B9ABFF;background:#2A2450;padding:2px 8px;border-radius:4px;display:inline-block}
+.chip{border:1px solid #3A3660;border-radius:12px;padding:1px 10px;font-size:12px;background:#221F36;color:#CFCBE3;display:inline-block}
+.sec{padding:40px 0;border-bottom:1px solid #25223A}
+.m{color:#A7A3B8}.g{display:grid;gap:16px}.r{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gt{background:linear-gradient(90deg,#F0587A,#8F7BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,h3{margin:0;font-weight:600}h2{font-size:22px;margin:10px 0 18px}h3{font-size:16px}
+h2::before{content:"";display:inline-block;width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,#CF3358,#5B3DF0);margin-right:10px;vertical-align:-2px}
+label{display:block;font-weight:600;margin-bottom:5px;color:#EDEBF5}
+input,select,textarea{width:100%;box-sizing:border-box;padding:10px;border:1.5px solid #3A3660;border-radius:6px;background:#14121C;font:14px 'Spline Sans',system-ui,sans-serif;color:#EDEBF5}
+.hl,.hl h3{color:#fff}.hl .m,.hl a{color:#fff}
+.foot{padding:26px 0;display:flex;gap:20px;color:#A7A3B8}
+</style>
+</head>
+<body>
+<div>
+<div class="w"><div class="nav"><span class="logo"><i>[Nama</i> Anda]</span><span class="sp"></span><a href="#">Proyek</a><a href="#">Lab</a><a href="#">Catatan</a><a href="#">Kontak</a><button class="btn" type="button">EN | ID</button></div></div>
+<div class="w">
+<div class="sec g" style="grid-template-columns:1.3fr 1fr;gap:40px;align-items:center"><div class="g"><span class="t">FR-02 Hero</span><span class="chip" style="width:max-content">Status: tersedia untuk pekerjaan/proyek</span><h1 style="font-size:38px;line-height:1.15">[Positioning statement: 1 kalimat tentang <span class="gt">software, data, dan sistem kontrol</span>]</h1><span class="m">[Sub-judul 1–2 kalimat: peran dan nilai utama]</span><div class="r"><a class="btn p" href="#">Unduh CV (EN)</a><a class="btn" href="#">Unduh CV (ID)</a><a class="btn" href="#">GitHub</a><a class="btn" href="#">LinkedIn</a></div><a href="#">Diskusikan proyek Anda</a></div><div class="ph" style="height:320px;border:none;color:#fff;border-radius:48% 52% 44% 56% / 52% 44% 56% 48%;background:linear-gradient(135deg,#CF3358,#5B3DF0)">Foto profil</div></div>
+<div class="sec"><span class="t">FR-07 Proyek unggulan</span><h2>Proyek unggulan</h2><div class="g" style="grid-template-columns:repeat(3,1fr)"><div class="b g hl" style="gap:10px;border:none;background:linear-gradient(160deg,#CF3358,#5B3DF0)"><div class="ph" style="height:110px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);color:#fff">Cover</div><span class="t">Software Engineering</span><h3>[Judul proyek]</h3><span class="m">[Ringkasan 1 kalimat + hasil terukur]</span><div class="r"><span class="chip">[Stack]</span><span class="chip">[Stack]</span></div><a href="#">Lihat studi kasus</a></div><div class="b g" style="gap:10px"><div class="ph" style="height:110px">Cover</div><span class="t">Data Science</span><h3>[Judul proyek]</h3><span class="m">[Ringkasan 1 kalimat + hasil terukur]</span><div class="r"><span class="chip">[Stack]</span><span class="chip">[Stack]</span></div><a href="#">Lihat studi kasus</a></div><div class="b g" style="gap:10px"><div class="ph" style="height:110px">Cover</div><span class="t">Control Systems</span><h3>[Judul proyek]</h3><span class="m">[Ringkasan 1 kalimat + hasil terukur]</span><div class="r"><span class="chip">[Stack]</span><span class="chip">[Stack]</span></div><a href="#">Lihat studi kasus</a></div></div><p><a href="#">Lihat semua proyek</a></p></div>
+<div class="sec"><span class="t">Skill</span><h2>Keahlian</h2><div class="g" style="grid-template-columns:repeat(3,1fr)"><div class="b"><h3>Software Engineering</h3><p class="r"><span class="chip">[Stack]</span><span class="chip">[Stack]</span><span class="chip">[Stack]</span></p></div><div class="b"><h3>Data Science / ML</h3><p class="r"><span class="chip">[Stack]</span><span class="chip">[Stack]</span><span class="chip">[Stack]</span></p></div><div class="b"><h3>Control Systems</h3><p class="r"><span class="chip">[Tool]</span><span class="chip">[Tool]</span><span class="chip">[Tool]</span></p></div></div></div>
+<div class="sec"><span class="t">FR-03 Pengalaman &amp; pendidikan</span><h2>Perjalanan</h2><div class="g" style="grid-template-columns:1fr 1fr;gap:32px"><div class="g"><div class="b"><strong>[Peran] · [Perusahaan]</strong><br><span class="m">[Tahun] – [Tahun]. [1 baris dampak]</span></div><div class="b"><strong>[Peran] · [Perusahaan]</strong><br><span class="m">[Tahun] – [Tahun]. [1 baris dampak]</span></div></div><div class="b"><strong>S1 Teknik Elektro, Sistem Kontrol</strong><br><span class="m">[Universitas, tahun]</span><p>[Kaitan: dari teori kontrol ke software dan data]</p></div></div></div>
+<div class="sec"><span class="t">FR-01 Catatan teknis</span><h2>Catatan terbaru</h2><div class="g" style="gap:8px"><div class="b" style="display:flex"><span>[Judul catatan]</span><span class="sp"></span><span class="m">[Tanggal]</span></div><div class="b" style="display:flex"><span>[Judul catatan]</span><span class="sp"></span><span class="m">[Tanggal]</span></div></div></div>
+<div class="sec"><div class="b" style="text-align:center;padding:36px"><h2>Punya lowongan atau proyek?</h2><a class="btn p" href="#">Hubungi saya</a></div></div></div>
+<div class="w"><div class="foot"><span>© [Nama Anda]</span><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Email</a></div></div>
+</div>
+</body>
+</html>

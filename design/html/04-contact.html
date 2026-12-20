@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe — Kontak (/contact)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Spline+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Spline Sans',system-ui,sans-serif;color:#EDEBF5;background:#100E17;font-size:14px;line-height:1.5}
+a{color:#9C8CFF}a:hover{color:#fff}
+.w{max-width:1180px;margin:0 auto;padding:0 32px}
+.nav{display:flex;align-items:center;gap:26px;padding:18px 0;border-bottom:1px solid #25223A}
+.nav a{color:#CFCBE3;text-decoration:none;font-size:13px}.nav a:hover{color:#fff}.sp{flex:1}
+.logo{font:600 22px 'Playfair Display',Georgia,serif;color:#fff}.logo i{font-style:normal;color:#F0587A}
+.b{border:1px solid #2A2740;background:#1A1827;border-radius:10px;padding:18px}
+.ph{background:#221F36;border:1.5px dashed #4A4570;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#A7A3B8;text-align:center}
+.btn{display:inline-block;padding:10px 20px;border:1.5px solid #7C63FF;border-radius:6px;background:transparent;color:#EDEBF5;text-decoration:none;font:600 13px 'Spline Sans',system-ui,sans-serif;cursor:pointer}
+.btn.p{background:linear-gradient(90deg,#CF3358,#5B3DF0);border-color:transparent;color:#fff}
+.t{font:600 11px 'Spline Sans',system-ui,sans-serif;color:#B9ABFF;background:#2A2450;padding:2px 8px;border-radius:4px;display:inline-block}
+.chip{border:1px solid #3A3660;border-radius:12px;padding:1px 10px;font-size:12px;background:#221F36;color:#CFCBE3;display:inline-block}
+.sec{padding:40px 0;border-bottom:1px solid #25223A}
+.m{color:#A7A3B8}.g{display:grid;gap:16px}.r{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gt{background:linear-gradient(90deg,#F0587A,#8F7BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,h3{margin:0;font-weight:600}h2{font-size:22px;margin:10px 0 18px}h3{font-size:16px}
+h2::before{content:"";display:inline-block;width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,#CF3358,#5B3DF0);margin-right:10px;vertical-align:-2px}
+label{display:block;font-weight:600;margin-bottom:5px;color:#EDEBF5}
+input,select,textarea{width:100%;box-sizing:border-box;padding:10px;border:1.5px solid #3A3660;border-radius:6px;background:#14121C;font:14px 'Spline Sans',system-ui,sans-serif;color:#EDEBF5}
+.foot{padding:26px 0;display:flex;gap:20px;color:#A7A3B8}
+</style>
+</head>
+<body>
+<div>
+<div class="w"><div class="nav"><span class="logo"><i>[Nama</i> Anda]</span><span class="sp"></span><a href="#">Proyek</a><a href="#">Lab</a><a href="#">Catatan</a><a href="#">Kontak</a><button class="btn" type="button">EN | ID</button></div></div>
+<div class="w"><div class="sec"><span class="t">FR-12–FR-14 Kontak</span><h2>Kontak &amp; project brief</h2>
+<div class="g" style="grid-template-columns:1.4fr 1fr;gap:40px"><div class="g" style="gap:14px"><div><label for="n">Nama</label><input id="n" placeholder="[Nama lengkap]"></div><div><label for="e">Email</label><input id="e" placeholder="[email@contoh.com]"></div><div><label for="c">Kategori</label><select id="c"><option>Hiring</option><option>Freelance Project</option><option>NDA Request</option></select></div><div><label for="b">Estimasi budget / timeline (opsional, muncul untuk Freelance)</label><input id="b" placeholder="[Rentang budget atau tenggat]"></div><div><label for="m">Pesan</label><textarea id="m" rows="5" placeholder="[Ceritakan kebutuhan Anda]"></textarea></div><div><button class="btn p" type="button">Kirim</button> <span class="m">Honeypot tersembunyi + rate limit di server</span></div></div>
+<div class="g"><div class="b"><strong>Langsung</strong><p>[email@anda]<br>GitHub · LinkedIn</p><span class="m">[Perkiraan waktu balasan]</span></div><div class="b g" style="gap:8px"><strong>State form</strong><span class="chip">Mengirim: "Menghubungkan ke server API..."</span><span class="chip">Sukses: pesan konfirmasi (bahasa aktif)</span><span class="chip">422: galat per field</span><span class="chip">429: coba lagi dalam [waktu]</span></div></div></div></div></div>
+<div class="w"><div class="foot"><span>© [Nama Anda]</span><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Email</a></div></div>
+</div>
+</body>
+</html>

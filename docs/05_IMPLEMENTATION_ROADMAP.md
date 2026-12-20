@@ -1,0 +1,785 @@
+# Rencana Implementasi & Backlog
+
+**Personal Engineering Portfolio Platform — Versi 1.0**
+Dokumen 05 • Tanggal: 21 Desember 2026 • Status: Final Draft • Revisi: struktur folder ditambahkan
+Acuan: dokumen 00–04 di folder ini.
+
+Dokumen ini adalah rencana kerja berfase untuk **AI eksekutor** (dan pemilik). Setiap tugas punya ID, rujukan kebutuhan, dan ukuran. Setiap fase punya kriteria selesai yang harus terpenuhi sebelum lanjut.
+
+## Aturan untuk AI eksekutor
+
+1. Baca `00_README.md` sampai `04_DB_SCHEMA_API_CONTRACT.md` sebelum menulis kode. Jika dokumen bertentangan, ikuti aturan prioritas di README.
+2. Jangan mengarang kebutuhan. Jika sesuatu tidak ada di dokumen, tulis `TODO(owner)` dan tanyakan ke pemilik, jangan berasumsi.
+3. Jangan mengerjakan tugas yang bergantung pada keputusan D1–D4 (Fase 0) sebelum keputusan itu dicatat. Nilai default di Fase 0 berstatus **usulan**, bukan keputusan.
+4. Kerjakan per tugas. Satu branch per tugas (`feat/P2-T06-inquiries`), pesan commit memuat ID tugas dan ID kebutuhan, mis. `P2-T06: validasi inquiry (FR-13, NFR-06)`.
+5. Tulis test lebih dulu untuk aturan keamanan dan visibilitas (field `restricted`, rate limit, auth admin). Aturan ini tidak boleh hanya diverifikasi manual.
+6. Jangan commit secret, `.env`, kredensial, atau IP/email asli pengunjung. Gunakan `.env.example`.
+7. Anggaran Rp 0: jangan menambah layanan berbayar atau yang butuh kartu kredit tanpa persetujuan pemilik.
+8. Setelah satu fase selesai: centang kriteria selesai, tulis ringkasan singkat (apa dibuat, apa ditunda, risiko), lalu minta tinjauan pemilik sebelum fase berikutnya.
+9. Ikuti bagian **Struktur folder**. Buat berkas di lokasi yang tertera dan jangan membuat folder tingkat atas baru. Jika perlu menyimpang, catat alasannya di `docs/decisions.md` lebih dulu.
+
+## Struktur folder
+
+Proyek terdiri dari **dua repositori terpisah** (Tech Stack §2). Struktur di bawah adalah patokan penempatan berkas untuk AI eksekutor. Buat berkas di lokasi yang tertera. Jika harus menyimpang, catat alasannya di `docs/decisions.md` sebelum melanjutkan. Setiap fase di bawah memuat bagian **Struktur folder fase ini** yang menunjukkan berkas apa yang lahir di fase itu, beserta ID tugasnya.
+
+### A. Repositori `portfolio-api` (Laravel)
+
+```
+portfolio-api/
+├── .github/workflows/ci.yml          # P1-T11 (+ secret scan P8-T05)
+├── api-contract/                     # P2-T10 koleksi Bruno/Postman atau openapi.yaml
+├── app/
+│   ├── Enums/                        # ProjectStatus, NoteStatus, InquiryStatus, Category
+│   ├── Http/
+│   │   ├── Controllers/Api/V1/
+│   │   │   ├── HealthController.php          # P1-T09
+│   │   │   ├── ProjectController.php         # P2-T02 (publik)
+│   │   │   ├── NoteController.php            # P2-T03
+│   │   │   ├── SettingController.php         # P2-T04
+│   │   │   ├── InquiryController.php         # P2-T06
+│   │   │   └── Admin/
+│   │   │       ├── AuthController.php        # P3-T01
+│   │   │       ├── ProjectController.php     # P3-T02, P3-T04
+│   │   │       ├── NoteController.php        # P3-T05
+│   │   │       ├── InquiryController.php     # P3-T06
+│   │   │       ├── SettingController.php     # P3-T07
+│   │   │       └── ExportController.php      # P3-T08
+│   │   ├── Middleware/
+│   │   │   ├── AssignRequestId.php           # P1-T04
+│   │   │   ├── ForceJsonResponse.php         # P1-T04
+│   │   │   └── PublicCacheHeaders.php        # P2-T05
+│   │   ├── Requests/
+│   │   │   ├── StoreInquiryRequest.php       # P2-T06
+│   │   │   └── Admin/                        # Login, Store/UpdateProject, Store/UpdateNote,
+│   │   │                                     # UpdateInquiry, UpdateSetting, Reorder
+│   │   └── Resources/                        # aturan visibilitas `restricted` hidup di sini
+│   │       ├── ProjectListResource.php       # P2-T01, P2-T02
+│   │       ├── ProjectResource.php           # P2-T01
+│   │       ├── NoteListResource.php, NoteResource.php        # P2-T03
+│   │       ├── Admin/                        # P3: resource tanpa penyaringan `restricted`
+│   │       └── ...
+│   ├── Models/                       # P1-T06: User, Project, ProjectTranslation, Note,
+│   │                                 #         NoteTranslation, Inquiry, SiteSetting
+│   ├── Providers/AppServiceProvider.php  # RateLimiter::for('inquiries'), ('admin-login')
+│   ├── Services/
+│   │   ├── IpHasher.php                      # P2-T07 (HMAC-SHA256)
+│   │   ├── TelegramNotifier.php              # P2-T08 (D3)
+│   │   ├── SiteRebuildTrigger.php            # P3-T09 (D1)
+│   │   └── ExportService.php                 # P3-T08
+│   └── Support/ApiResponse.php       # P1-T04: pembentuk envelope data/meta/error
+├── bootstrap/app.php                 # P1-T03/T04: trusted proxies, statefulApi, middleware,
+│                                     #   exception -> envelope `error`
+├── config/
+│   ├── cors.php, sanctum.php, logging.php   # P1-T02/T03 (log JSON ke stderr)
+│   └── portfolio.php                 # SITE_URL, kunci ip_hash, token Telegram, deploy hook
+├── database/
+│   ├── factories/                    # P1-T06
+│   ├── migrations/                   # P1-T05: 7 berkas, urutan 04 §9
+│   └── seeders/                      # P1-T07: AdminUser, SiteSetting, SampleProject
+├── docker/                           # P1-T08: nginx.conf, php.ini, entrypoint.sh
+├── docs/                             # salinan dokumen 00-05, decisions.md, addendum-v1.1.md
+├── routes/
+│   ├── api.php                       # grup /api/v1 (publik, lalu admin dengan auth:sanctum)
+│   └── web.php                       # minimal; /sanctum/csrf-cookie disediakan Sanctum
+├── tests/
+│   ├── Feature/Public/               # P2-T09
+│   ├── Feature/Admin/                # P3-T10
+│   ├── Feature/Security/             # visibilitas, throttle, honeypot, 401/419
+│   └── Unit/
+├── Dockerfile, .dockerignore         # P1-T08
+├── .env.example                      # P1-T02
+└── pint.json, phpunit.xml (atau Pest.php)   # P1-T01
+```
+
+### B. Repositori `portfolio-web` (React + Vite)
+
+```
+portfolio-web/
+├── .github/workflows/ci.yml          # lint, test, build, Lighthouse CI (P8-T02)
+├── design/                           # P0-T08: html/ (ekspor), png/ (ekspor), DESIGN_TOKENS.md
+├── docs/                             # salinan dokumen 00-05, decisions.md, addendum-v1.1.md
+├── e2e/                              # Playwright (P5-T08, P7-T09)
+├── public/
+│   ├── cv/                           # P9-T02: cv-en-v1.pdf, cv-id-v1.pdf (berversi)
+│   ├── images/                       # foto profil, cover proyek
+│   └── favicon.svg
+├── scripts/
+│   ├── build-snapshot.ts             # P4-T06: ambil data publik -> snapshot (hanya field publik)
+│   └── prerender.ts                  # P8-T01 (jika D1 = prerender; jika tidak, api/og.ts)
+├── src/
+│   ├── main.tsx, App.tsx, router.tsx # P4-T01, P4-T03
+│   ├── pages/                        # komponen rute, tipis; merakit komponen dari features/
+│   │   ├── HomePage.tsx              # P5-T01, P5-T02
+│   │   ├── ProjectsPage.tsx          # P5-T03
+│   │   ├── ProjectDetailPage.tsx     # P5-T04
+│   │   ├── NotesPage.tsx, NoteDetailPage.tsx   # P5-T05
+│   │   ├── ContactPage.tsx           # P5-T06
+│   │   ├── PrivacyPage.tsx           # P8-T07
+│   │   ├── LabPage.tsx               # P6 (lazy)
+│   │   ├── NotFoundPage.tsx          # P4-T03
+│   │   └── admin/                    # P7 (lazy): LoginPage, ProjectsAdminPage, ProjectEditorPage,
+│   │                                 #   NotesAdminPage, NoteEditorPage, InquiriesPage, SettingsPage
+│   ├── components/
+│   │   ├── ui/                       # P4-T02: Button, Card, Chip, Tag, Field, SectionHeading
+│   │   └── layout/                   # P4-T08: Header, Footer, LanguageToggle, SkipLink,
+│   │                                 #   ApiStatusNotice (cold start, P4-T06)
+│   ├── features/                     # logika + komponen per fitur
+│   │   ├── home/                     # Hero, FeaturedProjects, Skills, Journey, LatestNotes
+│   │   ├── projects/                 # ProjectCard, DomainFilter, CaseStudy, RestrictedNotice, hooks
+│   │   ├── notes/                    # NoteCard, MarkdownView (sanitasi)
+│   │   ├── contact/                  # ContactForm, schema validasi, hooks
+│   │   ├── lab/                      # P6: rate-limiter/, threshold-explorer/, shared/ (RNG ber-seed)
+│   │   └── admin/                    # P7: guard sesi, editor, tabel (hanya dimuat lewat lazy)
+│   ├── lib/
+│   │   ├── api/                      # P4-T05: client.ts, errors.ts, types.ts, endpoints/
+│   │   ├── i18n/                     # P4-T04: locales/en.json, locales/id.json, useLocale.ts
+│   │   ├── seo/                      # head/meta, hreflang (P8-T01)
+│   │   └── utils/
+│   ├── data/
+│   │   ├── snapshot.seed.json        # P4-T06: cadangan placeholder (di-commit)
+│   │   └── snapshot.generated.json   # hasil build-snapshot.ts (jangan diedit tangan)
+│   ├── styles/index.css              # P4-T02: token desain, font
+│   └── test/                         # setup Vitest
+├── .env.example                      # VITE_*, SITE_URL
+├── vercel.json                       # P4-T07: rewrite /api/v1/*, /sanctum/*, fallback SPA
+└── tailwind.config.ts (atau @theme di CSS), vite.config.ts, tsconfig.json, eslint, prettier
+```
+
+### C. Aturan penempatan
+
+| Area | Aturan |
+|------|--------|
+| API: controller | Tipis. Validasi di Form Request, bentuk respons di API Resource, logika non-HTTP di `Services/`. Tidak ada Policy (single-admin). |
+| API: visibilitas NDA | Penyaringan field `restricted` hanya di API Resource publik. Resource admin sengaja terpisah di `Resources/Admin/`. |
+| API: route | Semua di `routes/api.php` dalam grup `/api/v1`. Grup admin memakai `auth:sanctum`. Daftarkan `projects/reorder` sebelum `projects/{id}`. |
+| Web: pages vs features | `pages/` hanya merakit; logika dan komponen fitur ada di `features/<fitur>/`. |
+| Web: arah impor | `components/` dan `lib/` tidak boleh mengimpor dari `features/`. `features/` tidak saling mengimpor, kecuali lewat `lib/` atau `components/`. |
+| Web: lazy loading | `features/lab/` dan `features/admin/` hanya boleh diimpor lewat `React.lazy` / dynamic import di `router.tsx` (NFR-02). Jangan diimpor statis dari kode publik. |
+| Web: teks UI | Semua teks antarmuka di `lib/i18n/locales/`. Tidak ada string UI di komponen. |
+| Web: tipe API | Satu sumber di `lib/api/types.ts`, diturunkan dari `api-contract/`. |
+| Web: data snapshot | Hanya field publik. Berkas `snapshot.generated.json` tidak boleh memuat field `restricted`. |
+| Penamaan | Komponen React `PascalCase.tsx`; hook `useXxx.ts`; berkas lain `kebab-case` atau `camelCase` secara konsisten per repo. PHP mengikuti PSR-12/Pint. Field API `snake_case`. |
+| Berkas hasil generate | Jangan diedit tangan; ubah skrip pembuatnya. |
+| Tes | Web: berdampingan dengan kode (`*.test.ts(x)`), e2e di `e2e/`. API: `tests/Feature` dan `tests/Unit`. |
+
+### D. Hubungan antar repositori
+
+| Penghubung | Di `portfolio-api` | Di `portfolio-web` |
+|------------|--------------------|--------------------|
+| Kontrak API | `api-contract/` (P2-T10) | `src/lib/api/types.ts` (P4-T05) |
+| Proxy dan cookie | `SANCTUM_STATEFUL_DOMAINS`, trusted proxies (P1-T03) | `vercel.json` rewrite (P4-T07) |
+| Rebuild konten (D1) | `Services/SiteRebuildTrigger.php` (P3-T09) | deploy hook Vercel, `scripts/prerender.ts` (P8-T01) |
+| URL situs | `config/portfolio.php` dari `SITE_URL` | `SITE_URL` di `.env.example` dan `vercel.json` |
+
+---
+
+## Ringkasan fase
+
+| Fase | Nama | Fokus | Perkiraan | Prasyarat |
+|------|------|-------|-----------|-----------|
+| 0 | Keputusan & Persiapan | Kunci keputusan terbuka, siapkan akun dan repo | 0,5–1 minggu | Dokumen 01–04 selesai (sudah). |
+| 1 | Fondasi Backend (Laravel API) | Skeleton API, database, deploy ke container gratis | 1–1,5 minggu | Fase 0 (akun, repo, D4 untuk `SITE_URL`). |
+| 2 | API Publik & Inquiry | Katalog, catatan, pengaturan, form kontak | 1 minggu | Fase 1. |
+| 3 | Autentikasi Admin & CMS API | Login single-admin, CRUD, inbox, ekspor | 1–1,5 minggu | Fase 2 (model, resource, penanganan galat). |
+| 4 | Fondasi Frontend (React + Vite) | Shell, i18n, klien API, design tokens, deploy | 1 minggu | Fase 1 (API hidup); desain di `design/`; D2 untuk routing. |
+| 5 | Halaman Publik | Beranda, katalog, detail, catatan, kontak | 2 minggu | Fase 2 dan Fase 4. |
+| 6 | Lab Interaktif (/lab) | Dua simulasi sisi klien dan fallback statis | 1 minggu | Fase 4. |
+| 7 | Panel Admin (/admin) | Login, editor konten, inbox, pengaturan, ekspor | 1,5–2 minggu | Fase 3 dan Fase 4. |
+| 8 | Hardening: SEO, Performa, A11y, Keamanan | Verifikasi semua NFR sebelum rilis | 1 minggu | Fase 5, 6, dan 7. |
+| 9 | Konten & Peluncuran | Isi konten final, uji produksi, rilis v1.0 | 1–2 minggu (bergantung kesiapan konten) | Fase 8; konten dari P0-T09. |
+
+Ukuran: **S** kurang dari 2 jam, **M** 2–6 jam, **L** lebih dari 6 jam. Perkiraan waktu mengandaikan satu orang bekerja paruh waktu (sekitar 10–15 jam per minggu) dan hanya indikatif. Total perkiraan: sekitar 11–14 minggu.
+
+**Jalur paralel:** konten (P0-T09 dan P9-T01) berjalan sejak Fase 0. Fase 4 dapat dimulai setelah Fase 1 dan berjalan bersama Fase 2–3. Fase 6 dapat berjalan bersama Fase 5 atau 7.
+
+---
+
+## FASE 0 — Keputusan & Persiapan
+
+- **Tujuan:** Menutup keputusan yang masih terbuka (Addendum v1.1), menyiapkan akun, repositori, dan memulai pengumpulan konten.
+- **Perkiraan:** 0,5–1 minggu
+- **Prasyarat:** Dokumen 01–04 selesai (sudah).
+
+### Tugas
+
+- [x] **P0-T01 — Putuskan D1: SEO / Open Graph di SPA** `[S]` • Ref: NFR-09
+  Diputuskan: prerender halaman proyek dan catatan saat build, lalu Laravel memanggil deploy hook Vercel setiap konten publik berubah. Tercatat di `docs/decisions.md`.
+- [x] **P0-T02 — Putuskan D2: URL per bahasa** `[S]` • Ref: FR-04, FR-05, NFR-09
+  Diputuskan: prefix `/en/...` dan `/id/...`; `/` mengarahkan berdasarkan `localStorage`, lalu `Accept-Language`; pasang `hreflang` + `x-default`. Tercatat di `docs/decisions.md`.
+- [x] **P0-T03 — Putuskan D3: notifikasi inquiry baru** `[S]` • Ref: FR-14
+  Diputuskan: bot Telegram (gratis, satu HTTP call). Email dan auto-reply ditunda sampai ada domain terverifikasi. Tercatat di `docs/decisions.md`.
+- [x] **P0-T04 — Putuskan D4: domain** `[S]` • Ref: NFR-09
+  Diputuskan: mulai di `*.vercel.app`; semua URL absolut (canonical, OG, sitemap, cookie) dibaca dari satu variabel `SITE_URL`. Tercatat di `docs/decisions.md`.
+- [x] **P0-T05 — Tulis Addendum v1.1** `[M]` • Ref: —
+  Selesai di `docs/addendum-v1.1.md` dan diterapkan ke dokumen `00`–`04` (prefix `/api/v1` di dokumen 03, jumlah proyek, rute `/notes/{slug}`, rate limit 5/jam, NFR-03/NFR-07 CDN + pengecualian cold start, trusted proxy, validasi `notes`, keputusan D1–D4).
+- [x] **P0-T06 — Tetapkan retensi data lead dan kebijakan privasi** `[S]` • Ref: NFR-06, NFR-11
+  Diputuskan: arsipkan atau hapus inquiry lebih dari 12 bulan. Draf kebijakan & halaman privasi EN/ID ditulis di `docs/data-retention.md` (`TODO(owner)` untuk email kontak publik & nama penyedia final).
+- [ ] **P0-T07 — Buat akun dan repositori** `[S]` • Ref: Tech Stack §3
+  Sub-repo lokal `portfolio-api/` dan `portfolio-web/` sudah diinisialisasi (`git init`, branch `main`) dengan `user.email=aryaganendra16@gmail.com` dan commit Fase 0. `TODO(owner)`: buat akun/repo eksternal GitHub (`portfolio-web`, `portfolio-api`), Vercel Hobby, Render atau Koyeb, Neon atau Supabase, dan bot Telegram.
+- [~] **P0-T08 — Siapkan struktur dokumen di repo** `[S]` • Ref: —
+  Dokumen Markdown (`00`–`05`, `decisions.md`, `addendum-v1.1.md`, `data-retention.md`, `content-inventory.md`) disalin ke `docs/` di kedua repo; kerangka folder + `.gitkeep` dibuat; `design/html/` (bundel asli + 5 HTML statis) dan `design/DESIGN_TOKENS.md` disiapkan di `portfolio-web/`. **Belum:** ekspor PNG 5 halaman di `portfolio-web/design/png/` (`TODO(owner)`).
+- [ ] **P0-T09 — Inventaris konten (berjalan paralel sepanjang proyek)** `[L]` • Ref: FR-02, FR-03, FR-08
+  Template tersedia di `docs/content-inventory.md`. `TODO(owner)`: isi 4–8 proyek, bio EN/ID, pengalaman/pendidikan, foto profil, dan CV PDF EN/ID.
+
+### Struktur folder fase ini
+
+Fase ini hanya menyiapkan dokumen dan akun; belum ada kode aplikasi.
+
+```
+(kedua repo)
+├── docs/
+│   ├── 00_README.md ... 05_IMPLEMENTATION_ROADMAP.md   # P0-T08
+│   ├── decisions.md                  # P0-T01 s.d. P0-T04 (D1-D4), cold start (P1-T10)
+│   ├── addendum-v1.1.md              # P0-T05
+│   ├── data-retention.md             # P0-T06 (isi halaman privasi EN/ID)
+│   └── content-inventory.md          # P0-T09 (daftar proyek, bio, status public/restricted)
+└── README.md                         # cara menjalankan lokal, diisi bertahap
+
+portfolio-web/
+└── design/
+    ├── html/                         # ekspor HTML lima halaman
+    └── png/                          # ekspor PNG lima halaman
+```
+
+### Kriteria selesai
+
+- [x] Keputusan D1–D4 tercatat dan disetujui pemilik.
+- [x] Addendum v1.1 tersedia dan dokumen Markdown diperbarui.
+- [ ] Akun dan kedua repositori siap; `git config` sudah benar. *(Repo lokal sudah siap; akun eksternal, bot Telegram, dan verifikasi email GitHub/Vercel menunggu pemilik.)*
+- [ ] Daftar proyek final dan draf bio tersedia. *(Template siap di `docs/content-inventory.md`; menunggu isi dari pemilik.)*
+
+### Catatan
+
+- Tugas yang bergantung pada keputusan: P3-T09 (D1), P4-T03 (D2), P2-T08 (D3), P8-T01 (D1, D2, D4).
+
+---
+
+## FASE 1 — Fondasi Backend (Laravel API)
+
+- **Tujuan:** API Laravel kosong tetapi sehat berjalan di produksi dengan database termigrasi, penanganan galat standar, dan CI.
+- **Perkiraan:** 1–1,5 minggu
+- **Prasyarat:** Fase 0 (akun, repo, D4 untuk `SITE_URL`).
+
+### Tugas
+
+- [ ] **P1-T01 — Scaffold Laravel (API mode)** `[S]` • Ref: Tech Stack §1
+  PHP 8.3+, Pest atau PHPUnit, Laravel Pint, struktur `app/` per fitur sederhana.
+- [ ] **P1-T02 — Konfigurasi lingkungan container** `[S]` • Ref: NFR-12
+  `SESSION_DRIVER=database`, `CACHE_STORE=database`, `LOG_CHANNEL=stderr` (JSON), `SESSION_SECURE_COOKIE=true`, `DB_SSLMODE=require`. Lengkapi `.env.example`.
+- [ ] **P1-T03 — Trusted proxies dan konfigurasi origin** `[S]` • Ref: 04 §5.3
+  Percayai proxy Vercel agar IP pengunjung terbaca; set `SANCTUM_STATEFUL_DOMAINS`, `SITE_URL`; CORS ketat sebagai cadangan.
+- [ ] **P1-T04 — Middleware dan penanganan galat** `[M]` • Ref: NFR-12
+  `X-Request-Id` (masuk konteks log), pemaksa respons JSON, exception handler yang memetakan ke envelope `error` dengan kode di 04 §5.2. Sertakan test.
+- [ ] **P1-T05 — Migrasi database** `[M]` • Ref: 04 §3
+  Tujuh migrasi sesuai urutan 04 §9: `CHECK` constraint, indeks 04 §3.7, `deleted_at`, `timestamptz`, kolom JSONB.
+- [ ] **P1-T06 — Model Eloquent** `[M]` • Ref: 04 §3
+  Relasi, casts JSONB, scope visibilitas (`public`, `restricted`), soft delete.
+- [ ] **P1-T07 — Seeder** `[S]` • Ref: FR-15
+  Admin dari `ADMIN_EMAIL`/`ADMIN_PASSWORD`, `site_settings` awal (`cv`, `profile`), 2–3 proyek contoh berlabel placeholder.
+- [ ] **P1-T08 — Dockerfile** `[M]` • Ref: Tech Stack §1
+  PHP-FPM + Nginx atau FrankenPHP, healthcheck, tanpa menulis ke disk lokal.
+- [ ] **P1-T09 — Endpoint `GET /api/v1/health`** `[S]` • Ref: NFR-07
+  Ringan, tanpa query berat: `{ data: { status, time } }`.
+- [ ] **P1-T10 — Deploy ke container gratis** `[M]` • Ref: NFR-03, NFR-07
+  Hubungkan ke PostgreSQL gratis, jalankan migrasi dan seeder, ukur dan catat waktu cold start (container dan database).
+- [ ] **P1-T11 — CI GitHub Actions** `[S]` • Ref: —
+  Jalankan Pint dan test pada setiap pull request.
+
+### Struktur folder fase ini
+
+```
+portfolio-api/
+├── app/Models/ ...                   # P1-T06
+├── app/Http/Middleware/AssignRequestId.php, ForceJsonResponse.php   # P1-T04
+├── app/Http/Controllers/Api/V1/HealthController.php                 # P1-T09
+├── app/Support/ApiResponse.php       # P1-T04
+├── bootstrap/app.php                 # P1-T03, P1-T04
+├── config/cors.php, sanctum.php, logging.php, portfolio.php         # P1-T02, P1-T03
+├── database/migrations/              # P1-T05 (7 berkas)
+├── database/factories/, seeders/     # P1-T06, P1-T07
+├── docker/, Dockerfile, .dockerignore                               # P1-T08
+├── routes/api.php                    # baru berisi GET /api/v1/health
+├── tests/Feature/HealthTest.php, ErrorEnvelopeTest.php              # P1-T04, P1-T09
+├── .github/workflows/ci.yml          # P1-T11
+└── .env.example, pint.json           # P1-T01, P1-T02
+```
+
+### Kriteria selesai
+
+- [ ] `GET /api/v1/health` 200 di produksi.
+- [ ] Migrasi dan seeder berjalan di produksi; login admin belum diperlukan.
+- [ ] Galat tak tertangani menghasilkan envelope `error` dengan `request_id`.
+- [ ] CI hijau; waktu cold start tercatat di `docs/decisions.md`.
+
+### Catatan
+
+- Jika Neon menidurkan compute saat idle, catat jeda tambahannya; jangan menjalankan `SELECT 1` pada setiap request publik.
+
+---
+
+## FASE 2 — API Publik & Inquiry
+
+- **Tujuan:** Seluruh endpoint publik berfungsi sesuai kontrak, termasuk penyaringan NDA dan perlindungan form kontak.
+- **Perkiraan:** 1 minggu
+- **Prasyarat:** Fase 1.
+
+### Tugas
+
+- [ ] **P2-T01 — API Resource proyek dengan aturan visibilitas** `[M]` • Ref: FR-09, 04 §4
+  `draft` → 404; `public` → semua field; `restricted` → hanya `title`, `summary`, `restricted_summary`, `domain`, `tech_stack`. Penyaringan di server.
+- [ ] **P2-T02 — `GET /projects` dan `GET /projects/{slug}`** `[M]` • Ref: FR-07, FR-08
+  Filter `domain` dan `featured`; urut `is_featured` desc lalu `sort_order`; list hanya `title` dan `summary` per bahasa; objek `translations`.
+- [ ] **P2-T03 — `GET /notes` dan `GET /notes/{slug}`** `[S]` • Ref: FR-01
+  Hanya `public`; urut `published_at` desc; detail memuat `body`.
+- [ ] **P2-T04 — `GET /settings/public`** `[S]` • Ref: FR-02
+  Kembalikan `cv` dan `profile`.
+- [ ] **P2-T05 — Header cache publik** `[S]` • Ref: NFR-03
+  `Cache-Control: public, s-maxage=60, stale-while-revalidate=300` dan `ETag` pada GET publik.
+- [ ] **P2-T06 — `POST /inquiries`: validasi dan penyimpanan** `[M]` • Ref: FR-12–FR-14, NFR-06
+  Form Request sesuai 04 §7.1: sanitasi HTML, `budget_range` hanya untuk `freelance`, `project_slug` → `project_id`, honeypot `website` (201 tanpa simpan), deduplikasi email+pesan 10 menit.
+- [ ] **P2-T07 — `ip_hash`, user agent, dan rate limit** `[M]` • Ref: NFR-06
+  `ip_hash` = HMAC-SHA256(IP, kunci server); `user_agent` dipotong 255; rate limiter `inquiries` 5/jam per IP; 429 dengan `Retry-After`.
+- [ ] **P2-T08 — Notifikasi Telegram (bergantung D3)** `[M]` • Ref: FR-14
+  Kirim ringkasan inquiry ke bot. Kegagalan kirim hanya dicatat di log dan tidak menggagalkan respons 201. Jangan menulis isi pesan ke log.
+- [ ] **P2-T09 — Feature test** `[M]` • Ref: NFR-06
+  Visibilitas `restricted` (tidak ada kebocoran field), filter domain, 422, honeypot, dedupe, 429.
+- [ ] **P2-T10 — Dokumentasi kontrak untuk frontend** `[S]` • Ref: —
+  Koleksi Bruno atau Postman, atau OpenAPI ringan, di repo API. Dipakai untuk membuat tipe TypeScript.
+
+### Struktur folder fase ini
+
+```
+portfolio-api/
+├── app/Http/Controllers/Api/V1/ProjectController.php, NoteController.php,
+│                               SettingController.php, InquiryController.php   # P2-T02..T06
+├── app/Http/Resources/ProjectListResource.php, ProjectResource.php,
+│                       NoteListResource.php, NoteResource.php                  # P2-T01, P2-T03
+├── app/Http/Requests/StoreInquiryRequest.php                                   # P2-T06
+├── app/Http/Middleware/PublicCacheHeaders.php                                  # P2-T05
+├── app/Services/IpHasher.php, TelegramNotifier.php                             # P2-T07, P2-T08
+├── app/Providers/AppServiceProvider.php   # RateLimiter 'inquiries'          # P2-T07
+├── tests/Feature/Public/             # ProjectVisibilityTest, ProjectFilterTest, InquiryTest,
+│                                     # HoneypotTest, DedupeTest, RateLimitTest   # P2-T09
+└── api-contract/                     # P2-T10
+```
+
+### Kriteria selesai
+
+- [ ] Semua endpoint publik di 04 §6.1 lulus test.
+- [ ] Test membuktikan field NDA tidak pernah terkirim.
+- [ ] Inquiry yang valid tersimpan dan memicu notifikasi.
+- [ ] Koleksi kontrak tersedia untuk frontend.
+
+---
+
+## FASE 3 — Autentikasi Admin & CMS API
+
+- **Tujuan:** Pemilik dapat mengelola semua konten dan lead lewat API yang terlindungi.
+- **Perkiraan:** 1–1,5 minggu
+- **Prasyarat:** Fase 2 (model, resource, penanganan galat).
+
+### Tugas
+
+- [ ] **P3-T01 — Login admin dengan Sanctum SPA** `[M]` • Ref: FR-15, NFR-04, NFR-05
+  `GET /sanctum/csrf-cookie`, `POST /admin/login` (throttle 5 gagal/15 menit per IP+email, pesan generik 401), `POST /admin/logout`, `GET /admin/me`.
+- [ ] **P3-T02 — CRUD proyek admin** `[L]` • Ref: FR-16
+  index (filter `status`, `domain`, `trashed`), store dengan `translations` bersarang, show, update (upsert per `locale`), destroy (soft), restore.
+- [ ] **P3-T03 — Validasi bersyarat proyek** `[M]` • Ref: FR-09, 04 §7.2
+  `public` wajib `context`, `architecture`, `tradeoffs`, `results` (EN); `restricted` wajib `restricted_summary`; slug kebab-case unik termasuk yang terhapus; URL `https`; `published_at` otomatis.
+- [ ] **P3-T04 — Ubah status dan urutan** `[S]` • Ref: FR-16
+  `PATCH /projects/{id}/status`; `PUT /projects/reorder` dalam satu transaksi. Daftarkan route `reorder` sebelum `/{id}`.
+- [ ] **P3-T05 — CRUD catatan admin** `[M]` • Ref: FR-16
+  Pola sama dengan proyek, tanpa status `restricted` dan tanpa reorder.
+- [ ] **P3-T06 — Manajemen inquiry** `[M]` • Ref: FR-17
+  List dengan filter, pencarian, paginasi; detail; `PATCH` status dan `internal_notes`; soft delete.
+- [ ] **P3-T07 — Pengaturan situs** `[S]` • Ref: FR-02
+  `GET /admin/settings`, `PUT /admin/settings/{key}` dengan validasi struktur `cv` dan `profile`.
+- [ ] **P3-T08 — Ekspor data** `[S]` • Ref: NFR-07
+  `GET /admin/export/{resource}` JSON; CSV untuk `inquiries`.
+- [ ] **P3-T09 — Pemicu rebuild situs (bergantung D1)** `[M]` • Ref: NFR-09
+  Setelah konten publik berubah, panggil deploy hook Vercel dengan debounce. Lewati jika D1 memilih Vercel Function.
+- [ ] **P3-T10 — Test keamanan admin** `[M]` • Ref: NFR-04, NFR-05
+  Semua rute `/admin/*` menolak tanpa sesi (401) dan tanpa CSRF (419); throttle login; validasi status.
+
+### Struktur folder fase ini
+
+```
+portfolio-api/
+├── app/Http/Controllers/Api/V1/Admin/
+│   ├── AuthController.php            # P3-T01
+│   ├── ProjectController.php         # P3-T02, P3-T04
+│   ├── NoteController.php            # P3-T05
+│   ├── InquiryController.php         # P3-T06
+│   ├── SettingController.php         # P3-T07
+│   └── ExportController.php          # P3-T08
+├── app/Http/Requests/Admin/          # P3-T01..T07 (termasuk validasi bersyarat P3-T03)
+├── app/Http/Resources/Admin/         # tanpa penyaringan `restricted`
+├── app/Services/SiteRebuildTrigger.php, ExportService.php   # P3-T09, P3-T08
+├── routes/api.php                    # grup admin `auth:sanctum`; reorder sebelum {id}
+└── tests/Feature/Admin/, Feature/Security/   # P3-T10
+```
+
+### Kriteria selesai
+
+- [ ] Seluruh endpoint 04 §6.2–6.3 lulus test.
+- [ ] Tidak ada rute mutasi yang dapat dipanggil tanpa sesi admin.
+- [ ] Ekspor JSON/CSV menghasilkan berkas valid.
+
+### Catatan
+
+- Frontend (Fase 4) dapat dimulai paralel dengan Fase 2–3 menggunakan koleksi kontrak dan snapshot data.
+
+---
+
+## FASE 4 — Fondasi Frontend (React + Vite)
+
+- **Tujuan:** Kerangka frontend yang sudah mengikuti desain, dwibahasa, terhubung ke API lewat proxy, dan ter-deploy.
+- **Perkiraan:** 1 minggu
+- **Prasyarat:** Fase 1 (API hidup); desain di `design/`; D2 untuk routing.
+
+### Tugas
+
+- [ ] **P4-T01 — Scaffold Vite + React + TypeScript + Tailwind** `[S]` • Ref: Tech Stack §1
+  ESLint, Prettier, Vitest, aliran impor `@/`.
+- [ ] **P4-T02 — Terapkan design tokens dan komponen dasar** `[M]` • Ref: Desain
+  Palet, font, radius, gradien dari bagian Referensi Desain; komponen Button, Card, Chip, Tag, Field, SectionHeading.
+- [ ] **P4-T03 — Routing dengan prefix bahasa (bergantung D2)** `[M]` • Ref: FR-01, FR-05, NFR-02
+  React Router, `/` mengarah ke bahasa pilihan, halaman 404, lazy route untuk `/lab` dan `/admin`.
+- [ ] **P4-T04 — Lapisan i18n** `[M]` • Ref: FR-04, FR-05, FR-13
+  Kamus EN/ID, hook `useLocale`, toggle yang mempertahankan query string dan isian form, simpan ke `localStorage`, pesan validasi dwibahasa.
+- [ ] **P4-T05 — Klien API** `[M]` • Ref: 04 §5
+  Parsing envelope, kelas galat berdasarkan `error.code`, timeout, retry/backoff sesuai 04 §5.4, `credentials: include` + CSRF untuk admin. Tipe TypeScript dari kontrak.
+- [ ] **P4-T06 — Snapshot data dan indikator cold start** `[M]` • Ref: NFR-03, 03 §3
+  Snapshot JSON dibuat saat build (hanya field publik), fallback bila API lambat, komponen status "Menghubungkan ke server API...".
+- [ ] **P4-T07 — Konfigurasi Vercel** `[S]` • Ref: 04 §5.3
+  `vercel.json`: rewrite `/api/v1/:path*` dan `/sanctum/:path*` ke Laravel, fallback SPA, variabel `SITE_URL`.
+- [ ] **P4-T08 — Layout global** `[M]` • Ref: NFR-08, NFR-11
+  Nav, footer, toggle `EN`/`ID`, skip link, gaya fokus, analitik privacy-first.
+- [ ] **P4-T09 — Deploy pratinjau dan uji end-to-end** `[S]` • Ref: —
+  Panggil `/api/v1/health` lewat proxy dari frontend yang ter-deploy.
+
+### Struktur folder fase ini
+
+```
+portfolio-web/
+├── package.json, vite.config.ts, tsconfig.json, eslint, prettier     # P4-T01
+├── tailwind.config.ts (atau @theme di CSS), src/styles/index.css      # P4-T02
+├── src/
+│   ├── main.tsx, App.tsx, router.tsx          # P4-T01, P4-T03
+│   ├── components/ui/                         # P4-T02
+│   ├── components/layout/                     # P4-T08 (+ ApiStatusNotice P4-T06)
+│   ├── lib/i18n/{locales/en.json, id.json, useLocale.ts}    # P4-T04
+│   ├── lib/api/{client.ts, errors.ts, types.ts, endpoints/} # P4-T05
+│   ├── data/snapshot.seed.json                # P4-T06
+│   ├── pages/NotFoundPage.tsx                 # P4-T03
+│   └── test/setup.ts
+├── scripts/build-snapshot.ts                  # P4-T06
+├── vercel.json, .env.example                  # P4-T07
+└── .github/workflows/ci.yml
+```
+
+### Kriteria selesai
+
+- [ ] Shell ter-deploy di Vercel dengan tampilan sesuai token desain.
+- [ ] Toggle bahasa tidak mereset filter atau isian form.
+- [ ] Panggilan API lewat proxy berhasil dari produksi/pratinjau.
+- [ ] Snapshot dan indikator cold start berfungsi saat API dimatikan.
+
+---
+
+## FASE 5 — Halaman Publik
+
+- **Tujuan:** Semua halaman yang dilihat rekruter dan klien selesai dan sesuai wireframe/desain.
+- **Perkiraan:** 2 minggu
+- **Prasyarat:** Fase 2 dan Fase 4.
+
+### Tugas
+
+- [ ] **P5-T01 — Beranda: hero dan proyek unggulan** `[L]` • Ref: FR-02, FR-07
+  Status ketersediaan, urutan CTA (CV EN/ID, GitHub/LinkedIn, diskusi proyek), foto, 3 proyek unggulan dari API.
+- [ ] **P5-T02 — Beranda: keahlian, perjalanan, catatan, CTA akhir** `[M]` • Ref: FR-03
+  Linimasa pengalaman dan S1 Teknik Elektro (Sistem Kontrol) dari berkas i18n; kaitan ke kompetensi software dan data.
+- [ ] **P5-T03 — Katalog `/projects`** `[L]` • Ref: FR-06, FR-07, FR-09
+  Filter domain tersinkron dengan `?domain=`, kartu, penanda fallback `EN`, kartu `restricted`, state memuat dan galat.
+- [ ] **P5-T04 — Detail studi kasus** `[L]` • Ref: FR-08, FR-09
+  Empat bagian baku, metrik, tech stack, tautan repo/demo; varian `restricted` dengan tombol *Request NDA walkthrough* ke `/contact` dengan kategori dan proyek terisi.
+- [ ] **P5-T05 — Catatan teknis** `[M]` • Ref: FR-01
+  Daftar dan detail; render Markdown dengan sanitasi.
+- [ ] **P5-T06 — Form kontak** `[L]` • Ref: FR-12, FR-13
+  Lima field, budget bersyarat, honeypot tersembunyi, validasi klien, semua state (mengirim, sukses, 422, 429, 503), tidak reset saat ganti bahasa.
+- [ ] **P5-T07 — Responsif** `[M]` • Ref: NFR-10
+  360 hingga 1920 px tanpa overflow horizontal; uji 360/768/1280/1440.
+- [ ] **P5-T08 — Test komponen dan e2e dasar** `[M]` • Ref: —
+  Playwright: filter, toggle bahasa, kirim form (dengan mock), varian `restricted`.
+
+### Struktur folder fase ini
+
+```
+portfolio-web/src/
+├── pages/HomePage.tsx, ProjectsPage.tsx, ProjectDetailPage.tsx,
+│         NotesPage.tsx, NoteDetailPage.tsx, ContactPage.tsx
+├── features/home/        # Hero, FeaturedProjects, Skills, Journey, LatestNotes   # P5-T01, P5-T02
+├── features/projects/    # ProjectCard, DomainFilter, CaseStudy, RestrictedNotice # P5-T03, P5-T04
+├── features/notes/       # NoteCard, MarkdownView (sanitasi)                      # P5-T05
+├── features/contact/     # ContactForm, validasi, state kirim                     # P5-T06
+└── lib/i18n/locales/     # teks beranda, linimasa, validasi form (EN dan ID)
+
+portfolio-web/e2e/        # filter, toggle bahasa, form, varian restricted        # P5-T08
+```
+
+### Kriteria selesai
+
+- [ ] FR-01 s.d. FR-09 dan FR-12 s.d. FR-14 dapat didemonstrasikan di lingkungan pratinjau.
+- [ ] Tidak ada field `restricted` yang muncul di HTML, snapshot, atau jaringan.
+- [ ] Halaman layak dibaca di 360 px.
+
+### Catatan
+
+- Gunakan konten placeholder dari desain bila konten final belum siap; konten final masuk di Fase 9.
+
+---
+
+## FASE 6 — Lab Interaktif (/lab)
+
+- **Tujuan:** Dua simulasi yang berjalan sepenuhnya di browser, dapat diakses, dan tidak membebani beranda.
+- **Perkiraan:** 1 minggu
+- **Prasyarat:** Fase 4.
+
+### Tugas
+
+- [ ] **P6-T01 — Setujui spesifikasi simulasi (usulan, perlu persetujuan pemilik)** `[S]` • Ref: FR-10
+  Rate limiter token bucket: parameter laju request, kapasitas, laju isi ulang; arrival acak ber-seed; keluaran diterima/ditolak/latensi. Threshold explorer: dataset sintetis ber-seed, slider threshold, TP/FP/FN/TN, precision, recall, F1.
+- [ ] **P6-T02 — Logika murni dan unit test** `[M]` • Ref: FR-10
+  Fungsi TypeScript tanpa efek samping dan deterministik.
+- [ ] **P6-T03 — Antarmuka dan visual** `[L]` • Ref: FR-10, NFR-02
+  SVG atau Canvas ringan; dimuat lewat dynamic import.
+- [ ] **P6-T04 — Mode hemat gerak dan fallback statis** `[M]` • Ref: FR-11, NFR-08
+  Saat `prefers-reduced-motion: reduce`: tanpa animasi, tampil ringkasan statis (skenario, rumus, hasil contoh).
+- [ ] **P6-T05 — Aksesibilitas kontrol** `[S]` • Ref: NFR-08
+  Label slider, `aria-live` untuk hasil, operasi keyboard.
+
+### Struktur folder fase ini
+
+```
+portfolio-web/src/
+├── pages/LabPage.tsx                          # lazy                              # P6-T03
+└── features/lab/
+    ├── shared/                                # RNG ber-seed, komponen slider/kontrol
+    ├── rate-limiter/
+    │   ├── logic.ts, logic.test.ts            # P6-T02 (fungsi murni)
+    │   ├── RateLimiterSim.tsx                 # P6-T03
+    │   └── StaticSummary.tsx                  # P6-T04
+    └── threshold-explorer/
+        ├── logic.ts, logic.test.ts            # P6-T02
+        ├── ThresholdExplorer.tsx              # P6-T03
+        └── StaticSummary.tsx                  # P6-T04
+```
+Spesifikasi simulasi dicatat di `docs/lab-spec.md` setelah P6-T01 disetujui.
+
+### Kriteria selesai
+
+- [ ] Kode lab tidak ada di bundle awal beranda (diverifikasi dengan analisis bundle).
+- [ ] Kedua simulasi dapat dipakai dengan keyboard.
+- [ ] Fallback statis tampil saat gerak dikurangi.
+
+### Catatan
+
+- Fase ini dapat dikerjakan paralel dengan Fase 5 atau 7.
+
+---
+
+## FASE 7 — Panel Admin (/admin)
+
+- **Tujuan:** Pemilik dapat mengelola seluruh konten dan lead tanpa menyentuh database.
+- **Perkiraan:** 1,5–2 minggu
+- **Prasyarat:** Fase 3 dan Fase 4.
+
+### Tugas
+
+- [ ] **P7-T01 — Login dan guard sesi** `[M]` • Ref: FR-15
+  Alur CSRF, pengecekan `/admin/me`, penanganan 401/419/429, indikator cold start.
+- [ ] **P7-T02 — Shell admin lazy-loaded** `[S]` • Ref: NFR-02
+  Navigasi, tata letak, tidak masuk bundle publik.
+- [ ] **P7-T03 — Editor proyek dwibahasa** `[L]` • Ref: FR-16
+  Tab EN/ID, field studi kasus, status, tech stack, tautan, featured; validasi mencerminkan aturan server.
+- [ ] **P7-T04 — Daftar proyek** `[M]` • Ref: FR-16
+  Ubah urutan, ubah status cepat, soft delete dan restore.
+- [ ] **P7-T05 — Editor catatan** `[M]` • Ref: FR-16
+  Markdown dengan pratinjau.
+- [ ] **P7-T06 — Inbox inquiry** `[M]` • Ref: FR-17
+  Filter kategori/status, detail, ubah status, catatan internal.
+- [ ] **P7-T07 — Pengaturan** `[S]` • Ref: FR-02
+  URL CV EN/ID dan versi, profil (ketersediaan, tautan).
+- [ ] **P7-T08 — Ekspor dan rebuild** `[S]` • Ref: NFR-07
+  Tombol ekspor JSON/CSV; tombol rebuild situs bila D1 membutuhkannya.
+- [ ] **P7-T09 — Uji e2e alur admin** `[M]` • Ref: FR-15, FR-16
+  Login → buat proyek → publish → tampil di halaman publik.
+
+### Struktur folder fase ini
+
+```
+portfolio-web/src/
+├── pages/admin/                  # lazy: LoginPage, ProjectsAdminPage, ProjectEditorPage,
+│                                 #   NotesAdminPage, NoteEditorPage, InquiriesPage, SettingsPage
+├── features/admin/
+│   ├── AdminShell.tsx, RequireSession.tsx     # P7-T01, P7-T02
+│   ├── projects/                              # editor dwibahasa, daftar, reorder   # P7-T03, P7-T04
+│   ├── notes/                                 # editor + pratinjau Markdown          # P7-T05
+│   ├── inquiries/                             # inbox, detail, catatan internal      # P7-T06
+│   └── settings/                              # CV dan profil, ekspor, rebuild       # P7-T07, P7-T08
+└── e2e/admin.spec.ts                          # P7-T09
+```
+
+### Kriteria selesai
+
+- [ ] Pemilik dapat membuat, menerbitkan, mengurutkan, dan menyembunyikan proyek dari UI.
+- [ ] Inquiry dapat ditinjau dan diubah statusnya.
+- [ ] Panel tidak dapat diakses tanpa login.
+
+### Catatan
+
+- Antarmuka admin tidak ada di wireframe. Gunakan komponen dan token yang sama, tampilan fungsional lebih penting daripada dekoratif.
+
+---
+
+## FASE 8 — Hardening: SEO, Performa, A11y, Keamanan
+
+- **Tujuan:** Membuktikan bahwa target NFR terpenuhi dan menutup celah keamanan sebelum konten final dimasukkan.
+- **Perkiraan:** 1 minggu
+- **Prasyarat:** Fase 5, 6, dan 7.
+
+### Tugas
+
+- [ ] **P8-T01 — SEO dan Open Graph sesuai D1** `[L]` • Ref: NFR-09
+  Prerender atau fungsi bot untuk proyek dan catatan; OG dan Twitter Card dinamis; `sitemap.xml`, `robots.txt`, canonical dari `SITE_URL`, `hreflang` + `x-default`.
+- [ ] **P8-T02 — Core Web Vitals** `[M]` • Ref: NFR-01, NFR-02
+  Lighthouse CI untuk `/`, `/projects`, `/lab` di mobile dan desktop: LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1, skor ≥ 90.
+- [ ] **P8-T03 — Aksesibilitas** `[M]` • Ref: NFR-08
+  axe, navigasi keyboard penuh, kontras, ARIA pada toggle bahasa dan form.
+- [ ] **P8-T04 — Keamanan** `[M]` • Ref: NFR-04–NFR-06
+  CSP dan header, verifikasi flag cookie, uji brute force, honeypot, payload XSS/SQLi, dan pastikan hasil prerender/snapshot tidak memuat data `restricted`.
+- [ ] **P8-T05 — Audit dependensi dan secret** `[S]` • Ref: NFR-12
+  `npm audit`, `composer audit`, secret scanning di CI.
+- [ ] **P8-T06 — Backup dan pemantauan** `[S]` • Ref: NFR-07, NFR-12
+  Checklist ekspor mingguan, snapshot dari penyedia database, UptimeRobot ke `/health` (hanya pemantau), log terstruktur tanpa PII.
+- [ ] **P8-T07 — Privasi dan retensi** `[S]` • Ref: NFR-06
+  Halaman privasi, prosedur penghapusan/arsip lead, verifikasi tidak ada IP mentah di database.
+- [ ] **P8-T08 — Uji lintas browser dan viewport** `[M]` • Ref: NFR-10
+  Dua versi terbaru Chrome, Safari, Firefox, Edge; 360/768/1280/1440 px.
+- [ ] **P8-T09 — Validasi preview sosial** `[S]` • Ref: NFR-09
+  LinkedIn Post Inspector dan debugger X untuk beberapa URL proyek.
+
+### Struktur folder fase ini
+
+```
+portfolio-web/
+├── scripts/prerender.ts (atau api/og.ts bila D1 = Vercel Function)   # P8-T01
+├── public/robots.txt, sitemap.xml (dibuat saat build dari SITE_URL)   # P8-T01
+├── src/lib/seo/                  # meta, canonical, hreflang + x-default # P8-T01
+├── src/pages/PrivacyPage.tsx     # P8-T07
+├── lighthouserc.json             # P8-T02
+├── e2e/a11y.spec.ts              # P8-T03 (axe)
+└── vercel.json                   # header keamanan, CSP                 # P8-T04
+
+portfolio-api/
+├── .github/workflows/ci.yml      # tambah composer audit + secret scan  # P8-T05
+└── docs/backup-checklist.md      # P8-T06 (ekspor mingguan, snapshot DB)
+```
+Catat bukti NFR-01 s.d. NFR-12 di `docs/nfr-evidence.md` (kedua repo atau satu repo, tentukan di `decisions.md`).
+
+### Kriteria selesai
+
+- [ ] Tabel NFR-01–NFR-12 terisi dengan bukti (skor, tangkapan layar, hasil test).
+- [ ] Tidak ada temuan keamanan tingkat tinggi yang terbuka.
+- [ ] Preview LinkedIn menampilkan judul dan gambar yang benar.
+
+### Catatan
+
+- Target p95 ≤ 300 ms dan uptime 99,5% berlaku untuk halaman statis di CDN. Request API pertama setelah cold start dikecualikan (lihat Addendum v1.1).
+
+---
+
+## FASE 9 — Konten & Peluncuran
+
+- **Tujuan:** Situs berisi konten final dan diluncurkan dengan aman.
+- **Perkiraan:** 1–2 minggu (bergantung kesiapan konten)
+- **Prasyarat:** Fase 8; konten dari P0-T09.
+
+### Tugas
+
+- [ ] **P9-T01 — Masukkan konten final** `[L]` • Ref: FR-02, FR-03, FR-08
+  4–8 proyek EN/ID dengan metrik terukur, cover, tautan; bio; linimasa; 1–3 catatan awal. Hasil terukur wajib angka nyata, bukan klaim umum.
+- [ ] **P9-T02 — Unggah CV EN dan ID** `[S]` • Ref: FR-02
+  Nama berkas berversi (`cv-en-v1.pdf`); perbarui `site_settings`.
+- [ ] **P9-T03 — Rapikan GitHub dan LinkedIn** `[M]` • Ref: —
+  Pin repo terbaik, README jelas, headline LinkedIn selaras dengan positioning.
+- [ ] **P9-T04 — Konfigurasi produksi** `[S]` • Ref: NFR-04
+  Variabel lingkungan produksi, ganti password admin, `APP_DEBUG=false`, rotasi secret yang pernah dipakai saat pengembangan.
+- [ ] **P9-T05 — Domain dan redirect (jika D4 berubah)** `[S]` • Ref: NFR-09
+  Ganti `SITE_URL`, atur redirect dari alamat lama, bangun ulang sitemap dan canonical.
+- [ ] **P9-T06 — Smoke test produksi** `[M]` • Ref: —
+  Semua halaman, form → notifikasi diterima, login admin, publish proyek, ekspor.
+- [ ] **P9-T07 — Soft launch** `[M]` • Ref: —
+  Kirim ke 2–3 orang tepercaya, kumpulkan umpan balik, perbaiki yang menghambat.
+- [ ] **P9-T08 — Rilis v1.0** `[S]` • Ref: —
+  Tag `v1.0.0` di kedua repo, tautkan di CV/LinkedIn/GitHub, pantau analitik dan inbox selama 2 minggu.
+
+### Struktur folder fase ini
+
+```
+portfolio-web/
+├── public/cv/cv-en-v1.pdf, cv-id-v1.pdf       # P9-T02
+├── public/images/                             # foto profil, cover proyek final
+└── src/lib/i18n/locales/                      # bio, linimasa final                  # P9-T01
+
+(konten proyek dan catatan masuk lewat /admin ke database, bukan berkas)
+(kedua repo)  tag v1.0.0                       # P9-T08
+```
+
+### Kriteria selesai
+
+- [ ] Konten final tayang di produksi.
+- [ ] Smoke test lulus dan notifikasi inquiry diterima.
+- [ ] Tag `v1.0.0` dibuat; tautan situs dipasang di profil.
+
+---
+
+## Risiko dan mitigasi
+
+| Risiko | Mitigasi |
+|--------|----------|
+| Cold start API membuat form dan login terasa rusak | Snapshot data, indikator status jujur, retry terbatas (04 §5.4). Cold start diterima sebagai trade-off. |
+| Cookie login gagal lintas domain (Safari/ITP) | Proxy lewat Vercel (04 §5.3, Opsi A); uji login admin di Safari pada Fase 4 dan 7. |
+| Preview LinkedIn/WhatsApp kosong karena SPA | Keputusan D1 di Fase 0; verifikasi di P8-T09. |
+| Kuota free tier habis atau database tidur | Pantau penggunaan; `/health` sebagai pemantau; siapkan opsi migrasi ke penyedia lain. |
+| Konten terlambat sehingga peluncuran tertunda | P0-T09 berjalan paralel sejak awal; gunakan placeholder sampai konten siap. |
+| Cakupan melebar | Tahan semua ide baru di Backlog pasca v1.0. |
+
+## Backlog pasca v1.0 (jangan dikerjakan sebelum rilis)
+
+- Autentikasi dua faktor untuk admin (NFR-04).
+- Unggah berkas CV dan gambar langsung dari `/admin` (v1.0 hanya menyimpan URL).
+- Widget testimoni (ditunda di FRD).
+- RSS feed dan sinkronisasi eksternal; metrik GitHub real-time (di luar ruang lingkup v1.0).
+- Email notifikasi dan auto-reply ke pengirim (butuh domain terverifikasi).
+- Generator CV dinamis dari database.
+- Pencarian dan tag pada daftar catatan.
+- Bahasa tambahan di luar EN/ID.
+
+## Lampiran: referensi desain
+
+Sumber utama visual adalah berkas di `design/` (di `portfolio-web`) (ekspor HTML dan PNG dari canvas wireframe). Nilai berikut diekstrak agar tidak perlu ditebak dari gambar. Tata letak mengikuti desain, bukan hanya warna.
+
+| Elemen | Nilai |
+|--------|-------|
+| Latar halaman | `#100E17` |
+| Permukaan kartu | `#1A1827` dengan border `#2A2740`, radius 10 px |
+| Teks utama / redup | `#EDEBF5` / `#A7A3B8` |
+| Tautan dan aksen teks | `#9C8CFF` |
+| Gradien utama (tombol, ikon judul) | `#CF3358` ke `#5B3DF0` |
+| Gradien teks sorotan | `#F0587A` ke `#8F7BFF` |
+| Tombol sekunder | outline `#7C63FF`, teks `#EDEBF5`, radius 6 px |
+| Font | Spline Sans 400–700 (isi dan judul); Playfair Display 600 hanya untuk logo (kata pertama `#F0587A`) |
+| Ciri khas | kotak gradien kecil di depan judul bagian; foto profil berbentuk blob bergradien; kartu proyek pertama bergradien |
+
+Teks redup `#A7A3B8` dan aksen `#9C8CFF` hanya untuk latar gelap; teks putih di atas gradien harus tetap memenuhi kontras 4,5:1. Halaman `/admin` belum ada di desain.
