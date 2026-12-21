@@ -193,7 +193,7 @@
     "lab": {
       "eyebrow": "Lab Interaktif (Lazy-loaded)",
       "title": "Lab",
-      "description": "Simulasi rate limiter token bucket dan threshold explorer ML akan dibangun pada Fase 6."
+      "description": "Semua simulasi berjalan langsung di browser dengan seed deterministik. Saat prefers-reduced-motion aktif, tampil ringkasan statis otomatis."
     },
     "admin": {
       "eyebrow": "Admin (Lazy-loaded)",
@@ -204,6 +204,61 @@
       "eyebrow": "404",
       "title": "Halaman tidak ditemukan",
       "description": "Halaman yang Anda cari tidak tersedia atau telah dipindahkan."
+    }
+  },
+  "lab": {
+    "reducedMotionBanner": "Mode hemat gerak aktif — menampilkan ringkasan skenario statis dan hasil contoh (FR-11).",
+    "fallbackNote": "Fallback FR-11: ringkasan statis tiap simulasi (skenario, rumus, hasil contoh) tersedia untuk pengguna yang mengurangi gerakan.",
+    "showStatic": "Lihat ringkasan statis",
+    "showInteractive": "Lihat simulator interaktif",
+    "rateLimiter": {
+      "title": "Simulator rate limiter",
+      "subtitle": "Token bucket pada jendela trafik ber-seed selama 20 detik.",
+      "requestRate": "Laju request",
+      "requestRateUnit": "{value} req/dtk",
+      "bucketSize": "Ukuran bucket",
+      "bucketSizeUnit": "{value} token",
+      "refillRate": "Laju isi ulang",
+      "refillRateUnit": "{value} tok/dtk",
+      "chartAria": "Grafik batang request diterima dan ditolak per detik selama 20 detik.",
+      "legendAccepted": "Diterima",
+      "legendRejected": "Ditolak",
+      "accepted": "Diterima: {count}",
+      "rejected": "Ditolak: {count}",
+      "latency": "Latensi: {ms} ms",
+      "reset": "Reset",
+      "staticTitle": "Token bucket — ringkasan statis",
+      "staticScenario": "Skenario default: kedatangan rata-rata 12 req/dtk, kapasitas bucket 10 token, isi ulang 8 token/dtk selama 20 detik.",
+      "staticFormula": "tokens = min(kapasitas, tokens + lajuIsiUlang × Δt). Jika tokens ≥ 1, terima dan kurangi 1; selain itu tolak (429).",
+      "colSetting": "Profil",
+      "colAccepted": "Diterima",
+      "colRejected": "Ditolak",
+      "colLatency": "Latensi (ms)",
+      "profileDefault": "12 req/dtk · kap 10 · isi 8",
+      "profileGenerous": "10 req/dtk · kap 20 · isi 12",
+      "profileStrict": "20 req/dtk · kap 6 · isi 6"
+    },
+    "threshold": {
+      "title": "Threshold & confusion matrix",
+      "subtitle": "Dataset sintetis ber-seed (100 sampel positif, 100 sampel negatif).",
+      "sliderLabel": "Threshold keputusan",
+      "chartAria": "Histogram distribusi skor kelas negatif dan positif dengan garis threshold vertikal.",
+      "legendNegative": "Negatif Aktual",
+      "legendPositive": "Positif Aktual",
+      "tp": "TP",
+      "fp": "FP",
+      "fn": "FN",
+      "tn": "TN",
+      "precision": "Precision: {value}",
+      "recall": "Recall: {value}",
+      "f1": "F1: {value}",
+      "staticTitle": "Threshold explorer — ringkasan statis",
+      "staticScenario": "200 sampel sintetis deterministik (negatif μ=0,34, positif μ=0,68, σ=0,16).",
+      "staticFormula": "Precision = TP/(TP+FP) · Recall = TP/(TP+FN) · F1 = 2×P×R/(P+R)",
+      "colThreshold": "Threshold",
+      "colPrecision": "Precision",
+      "colRecall": "Recall",
+      "colF1": "F1"
     }
   }
 }

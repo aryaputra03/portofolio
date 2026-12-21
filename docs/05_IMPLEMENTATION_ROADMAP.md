@@ -547,16 +547,16 @@ portfolio-web/e2e/        # filter, toggle bahasa, form, varian restricted      
 
 ### Tugas
 
-- [ ] **P6-T01 — Setujui spesifikasi simulasi (usulan, perlu persetujuan pemilik)** `[S]` • Ref: FR-10
-  Rate limiter token bucket: parameter laju request, kapasitas, laju isi ulang; arrival acak ber-seed; keluaran diterima/ditolak/latensi. Threshold explorer: dataset sintetis ber-seed, slider threshold, TP/FP/FN/TN, precision, recall, F1.
-- [ ] **P6-T02 — Logika murni dan unit test** `[M]` • Ref: FR-10
-  Fungsi TypeScript tanpa efek samping dan deterministik.
-- [ ] **P6-T03 — Antarmuka dan visual** `[L]` • Ref: FR-10, NFR-02
-  SVG atau Canvas ringan; dimuat lewat dynamic import.
-- [ ] **P6-T04 — Mode hemat gerak dan fallback statis** `[M]` • Ref: FR-11, NFR-08
-  Saat `prefers-reduced-motion: reduce`: tanpa animasi, tampil ringkasan statis (skenario, rumus, hasil contoh).
-- [ ] **P6-T05 — Aksesibilitas kontrol** `[S]` • Ref: NFR-08
-  Label slider, `aria-live` untuk hasil, operasi keyboard.
+- [x] **P6-T01 — Setujui spesifikasi simulasi (usulan, perlu persetujuan pemilik)** `[S]` • Ref: FR-10
+  Spesifikasi final dicatat di `docs/lab-spec.md` (token bucket ber-seed 20 detik & dataset sintetis biner 200 sampel ber-seed).
+- [x] **P6-T02 — Logika murni dan unit test** `[M]` • Ref: FR-10
+  `src/features/lab/shared/rng.ts` (Mulberry32, Box-Muller, Poisson Knuth), `rate-limiter/logic.ts` (+ `logic.test.ts`), `threshold-explorer/logic.ts` (+ `logic.test.ts`). Deterministik tanpa efek samping.
+- [x] **P6-T03 — Antarmuka dan visual** `[L]` • Ref: FR-10, NFR-02
+  `RateLimiterSim.tsx` (grafik batang SVG diterima/ditolak + Reset), `ThresholdExplorer.tsx` (histogram distribusi SVG + garis threshold + matriks 2×2 TP/FP/FN/TN), `LabPage.tsx` dimuat via `React.lazy` (chunk `LabPage-*.js` 14,22 kB, gzip 3,68 kB; diverifikasi tidak masuk bundle awal).
+- [x] **P6-T04 — Mode hemat gerak dan fallback statis** `[M]` • Ref: FR-11, NFR-08
+  `usePrefersReducedMotion.ts`, `rate-limiter/StaticSummary.tsx`, dan `threshold-explorer/StaticSummary.tsx` (skenario, rumus, tabel hasil contoh); otomatis aktif saat `prefers-reduced-motion: reduce` dan dapat di-toggle manual.
+- [x] **P6-T05 — Aksesibilitas kontrol** `[S]` • Ref: NFR-08
+  `RangeControl.tsx` (`<label htmlFor>`, `<output>`, `aria-valuetext`, keyboard penuh), `aria-live="polite"` pada chip hasil & confusion matrix, `role="img"` + `<title>` pada SVG. Teruji di `LabPage.test.tsx`.
 
 ### Struktur folder fase ini
 
@@ -578,9 +578,9 @@ Spesifikasi simulasi dicatat di `docs/lab-spec.md` setelah P6-T01 disetujui.
 
 ### Kriteria selesai
 
-- [ ] Kode lab tidak ada di bundle awal beranda (diverifikasi dengan analisis bundle).
-- [ ] Kedua simulasi dapat dipakai dengan keyboard.
-- [ ] Fallback statis tampil saat gerak dikurangi.
+- [x] Kode lab tidak ada di bundle awal beranda (diverifikasi dengan pemeriksaan chunk `dist/assets/index-*.js` vs `LabPage-*.js`).
+- [x] Kedua simulasi dapat dipakai dengan keyboard (`<input type="range">` berlabel eksplisit & `<button>` native).
+- [x] Fallback statis tampil saat gerak dikurangi (teruji di `LabPage.test.tsx`).
 
 ### Catatan
 

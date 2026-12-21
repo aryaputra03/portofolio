@@ -193,7 +193,7 @@
     "lab": {
       "eyebrow": "Interactive Lab (Lazy-loaded)",
       "title": "Lab",
-      "description": "Token bucket rate limiter and ML threshold explorer simulations will be built in Phase 6."
+      "description": "All simulations run locally in your browser with deterministic seeds. Users with prefers-reduced-motion automatically see static summaries."
     },
     "admin": {
       "eyebrow": "Admin (Lazy-loaded)",
@@ -204,6 +204,61 @@
       "eyebrow": "404",
       "title": "Page not found",
       "description": "The page you are looking for does not exist or has moved."
+    }
+  },
+  "lab": {
+    "reducedMotionBanner": "Reduced motion is enabled — showing static scenario summaries and example results (FR-11).",
+    "fallbackNote": "FR-11 fallback: static summary (scenario, formulas, and example results) is available for reduced-motion users.",
+    "showStatic": "Show static summary",
+    "showInteractive": "Show interactive simulator",
+    "rateLimiter": {
+      "title": "Rate limiter simulator",
+      "subtitle": "Token bucket over a 20-second seeded traffic window.",
+      "requestRate": "Request rate",
+      "requestRateUnit": "{value} req/s",
+      "bucketSize": "Bucket size",
+      "bucketSizeUnit": "{value} tokens",
+      "refillRate": "Refill rate",
+      "refillRateUnit": "{value} tok/s",
+      "chartAria": "Bar chart showing accepted and rejected requests per second over 20 seconds.",
+      "legendAccepted": "Accepted",
+      "legendRejected": "Rejected",
+      "accepted": "Accepted: {count}",
+      "rejected": "Rejected: {count}",
+      "latency": "Latency: {ms} ms",
+      "reset": "Reset",
+      "staticTitle": "Token bucket — static summary",
+      "staticScenario": "Default scenario: 12 req/s average arrival, bucket capacity 10 tokens, refill rate 8 tokens/s over 20 seconds.",
+      "staticFormula": "tokens = min(capacity, tokens + refillRate × Δt). If tokens ≥ 1, accept and consume 1 token; else reject (429).",
+      "colSetting": "Profile",
+      "colAccepted": "Accepted",
+      "colRejected": "Rejected",
+      "colLatency": "Latency (ms)",
+      "profileDefault": "12 req/s · cap 10 · refill 8",
+      "profileGenerous": "10 req/s · cap 20 · refill 12",
+      "profileStrict": "20 req/s · cap 6 · refill 6"
+    },
+    "threshold": {
+      "title": "Threshold & confusion matrix",
+      "subtitle": "Synthetic seeded dataset (100 positive, 100 negative samples).",
+      "sliderLabel": "Decision threshold",
+      "chartAria": "Histogram showing negative and positive score distributions with vertical threshold marker.",
+      "legendNegative": "Actual Negative",
+      "legendPositive": "Actual Positive",
+      "tp": "TP",
+      "fp": "FP",
+      "fn": "FN",
+      "tn": "TN",
+      "precision": "Precision: {value}",
+      "recall": "Recall: {value}",
+      "f1": "F1: {value}",
+      "staticTitle": "Threshold explorer — static summary",
+      "staticScenario": "200 deterministic synthetic samples (negative μ=0.34, positive μ=0.68, σ=0.16).",
+      "staticFormula": "Precision = TP/(TP+FP) · Recall = TP/(TP+FN) · F1 = 2×P×R/(P+R)",
+      "colThreshold": "Threshold",
+      "colPrecision": "Precision",
+      "colRecall": "Recall",
+      "colF1": "F1"
     }
   }
 }
