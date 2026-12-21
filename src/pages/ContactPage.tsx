@@ -3,11 +3,19 @@ import { Tag } from '@/components/ui/Tag';
 import { ContactForm } from '@/features/contact/ContactForm';
 import { usePublicSettingsData } from '@/lib/api/usePublicData';
 import { useLocale } from '@/lib/i18n/useLocale';
+import { useSeoMeta } from '@/lib/seo/useSeoMeta';
 import { safeHttpUrl } from '@/lib/utils/format';
 
 export function ContactPage() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const settings = usePublicSettingsData();
+
+  useSeoMeta({
+    title: t('seo.contactTitle'),
+    description: t('seo.contactDescription'),
+    locale,
+    path: '/contact',
+  });
 
   const email =
     settings.profile?.contact_email && !settings.profile.contact_email.includes('TODO-owner')

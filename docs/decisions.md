@@ -17,6 +17,7 @@ Dokumen ini mencatat keputusan proyek (termasuk D1–D4 dari Fase 0) serta catat
 | D4 | P0-T04 | Mulai di `*.vercel.app` dengan satu variabel `SITE_URL` | Disetujui | 2026-12-21 |
 | D5 | P0-T06 | Retensi data lead/inquiry maksimal 12 bulan (arsip/hapus setelah > 12 bulan) | Disetujui | 2026-12-21 |
 | D6 | P0-T08 | Sub-repo lokal `portfolio-api/` dan `portfolio-web/` di dalam folder `project/` | Disetujui | 2026-12-21 |
+| D7 | P8 | `docs/nfr-evidence.md` disimpan di `docs/` utama dan disinkronkan ke kedua repo (mengikuti pola D6) | Disetujui | 2026-12-22 |
 
 ---
 
@@ -86,4 +87,4 @@ Dokumen ini mencatat keputusan proyek (termasuk D1–D4 dari Fase 0) serta catat
 | Inventaris konten | P0-T09 | Template di [content-inventory.md](./content-inventory.md). `TODO(owner)`: isi proyek nyata, bio EN/ID, foto profil, pengalaman/pendidikan, CV PDF EN/ID. | Berjalan paralel |
 | Waktu cold start | P1-T10 | Catat waktu cold start container Laravel dan database (Neon/Supabase) setelah deploy Fase 1. | Menunggu Fase 1 |
 | Spesifikasi simulasi `/lab` | P6-T01 | Usulan rate limiter token bucket & threshold explorer dicatat di `docs/lab-spec.md` setelah disetujui pemilik. | Menunggu Fase 6 |
-| Lokasi `docs/nfr-evidence.md` | P8 | Tentukan apakah bukti NFR-01 s.d. NFR-12 disimpan di satu repo (`portfolio-web` / `portfolio-api`) atau keduanya. `TODO(owner)` | Menunggu Fase 8 |
+| Lokasi `docs/nfr-evidence.md` | P8 | Diputuskan mengikuti pola D6: master di `docs/nfr-evidence.md`, disalin ke `portfolio-api/docs/` dan `portfolio-web/docs/`. | Selesai (D7) |

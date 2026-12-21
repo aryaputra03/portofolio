@@ -10,6 +10,7 @@ import { getNoteBySlug } from '@/lib/api/endpoints/public';
 import { ApiError } from '@/lib/api/errors';
 import type { NoteDetail } from '@/lib/api/types';
 import { useLocale } from '@/lib/i18n/useLocale';
+import { useSeoMeta } from '@/lib/seo/useSeoMeta';
 import { formatPublishedDate, pickTranslation } from '@/lib/utils/format';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
@@ -64,6 +65,18 @@ export function NoteDetailPage() {
 
     return () => controller.abort();
   }, [slug, reloadTick]);
+
+  const seoLocalized = state.note ? pickTranslation(state.note.translations, locale) : null;
+  useSeoMeta({
+    title: seoLocalized
+      ? `${seoLocalized.value.title} — ${t('seo.noteSuffix')}`
+      : t('seo.notesTitle'),
+    description: seoLocalized ? seoLocalized.value.excerpt : t('seo.notesDescription'),
+    locale,
+    path: `/notes/${slug}`,
+    ogType: 'article',
+    noindex: state.notFound,
+  });
 
   if (state.notFound) {
     return <NotFoundPage />;

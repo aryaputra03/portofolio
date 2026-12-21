@@ -184,6 +184,67 @@
     "privacyLinkPrefix": "Read how inquiry data is handled in the ",
     "privacyLinkText": "Privacy Policy"
   },
+  "seo": {
+    "homeTitle": "Portfolio — Software Engineering, Data Science & Control Systems",
+    "homeDescription": "Software engineer with hands-on data science capabilities and an Electrical Engineering (Control Systems) background.",
+    "projectsTitle": "Projects — Portfolio",
+    "projectsDescription": "Filterable catalog of software engineering, data science, and control systems case studies.",
+    "notesTitle": "Notes — Portfolio",
+    "notesDescription": "Technical engineering notes covering software, data pipelines, and control systems.",
+    "labTitle": "Interactive Lab — Portfolio",
+    "labDescription": "Browser-only simulations for token bucket rate limiting and classifier threshold exploration.",
+    "contactTitle": "Contact & Project Brief — Portfolio",
+    "contactDescription": "Get in touch regarding full-time roles, freelance builds, or NDA walkthrough requests.",
+    "privacyTitle": "Privacy Policy — Portfolio",
+    "privacyDescription": "How contact inquiries, hashed IP metadata, privacy-first analytics, and the 12-month retention policy work.",
+    "notFoundTitle": "Page Not Found — Portfolio",
+    "adminTitle": "Admin Panel — Portfolio",
+    "projectSuffix": "Portfolio",
+    "noteSuffix": "Engineering Notes"
+  },
+  "privacy": {
+    "eyebrow": "Privacy & Retention",
+    "title": "Privacy Policy",
+    "updatedLabel": "Last updated: TODO(owner): v1.0 release date",
+    "summary": "This portfolio website respects your privacy and collects only the minimum data needed to respond to your inquiries and keep the site secure.",
+    "sections": [
+      {
+        "heading": "1. Data collected via the contact form",
+        "items": [
+          "Your name, email address, inquiry category (Hiring, Freelance Project, or NDA Request), optional budget/timeline estimate (for freelance inquiries), message, active language preference, and the related project when requesting an NDA walkthrough.",
+          "To prevent spam and enforce rate limiting, the server stores a keyed one-way hash (HMAC-SHA256) of your IP address — not your raw IP address — and a truncated browser user agent (up to 255 characters)."
+        ]
+      },
+      {
+        "heading": "2. Purpose & notifications",
+        "items": [
+          "Submitted information is used strictly to reply to job inquiries, project briefs, or NDA walkthrough requests.",
+          "Your data is never sold or shared for advertising. A brief metadata notification about new inquiries is sent to the site owner through a private Telegram bot so messages can be answered promptly."
+        ]
+      },
+      {
+        "heading": "3. Storage & retention",
+        "items": [
+          "Inquiry records are stored in a managed database for up to 12 months from submission, after which they are privately archived or deleted.",
+          "Core infrastructure relies on third-party providers (Vercel for frontend hosting, a container host for the API, a managed PostgreSQL provider, and Telegram for owner notifications). TODO(owner): confirm final provider names (Render/Koyeb, Neon/Supabase) at deploy."
+        ]
+      },
+      {
+        "heading": "4. Analytics & cookies",
+        "items": [
+          "This site uses privacy-friendly analytics (Vercel Web Analytics — no cross-site tracking, no cookie banner) to understand aggregate visits and clicks on key calls to action.",
+          "Your selected language is stored locally in your browser (localStorage). Session cookies are used solely on /admin for owner authentication."
+        ]
+      },
+      {
+        "heading": "5. Your rights",
+        "items": [
+          "You may request access to, correction of, or deletion of any inquiry you submitted by contacting: TODO(owner): public contact email."
+        ]
+      }
+    ],
+    "contactCta": "Go to contact form"
+  },
   "pages": {
     "privacy": {
       "eyebrow": "Privacy",

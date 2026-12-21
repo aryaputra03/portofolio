@@ -10,11 +10,20 @@ import { NotesAdminPage } from '@/pages/admin/NotesAdminPage';
 import { ProjectEditorPage } from '@/pages/admin/ProjectEditorPage';
 import { ProjectsAdminPage } from '@/pages/admin/ProjectsAdminPage';
 import { SettingsPage } from '@/pages/admin/SettingsPage';
+import { useSeoMeta } from '@/lib/seo/useSeoMeta';
 
 /**
  * Single lazy-loaded entry point for the entire `/admin/*` panel (NFR-02).
  */
 export default function AdminApp() {
+  useSeoMeta({
+    title: 'Admin Panel',
+    description: 'Private admin panel.',
+    locale: 'en',
+    path: '/admin',
+    noindex: true,
+  });
+
   return (
     <AdminLocaleProvider>
       <AdminSessionProvider>

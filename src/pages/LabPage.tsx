@@ -8,11 +8,19 @@ import { usePrefersReducedMotion } from '@/features/lab/shared/usePrefersReduced
 import { ThresholdStaticSummary } from '@/features/lab/threshold-explorer/StaticSummary';
 import { ThresholdExplorer } from '@/features/lab/threshold-explorer/ThresholdExplorer';
 import { useLocale } from '@/lib/i18n/useLocale';
+import { useSeoMeta } from '@/lib/seo/useSeoMeta';
 
 export default function LabPage() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const prefersReducedMotion = usePrefersReducedMotion();
   const [showStatic, setShowStatic] = useState(prefersReducedMotion);
+
+  useSeoMeta({
+    title: t('seo.labTitle'),
+    description: t('seo.labDescription'),
+    locale,
+    path: '/lab',
+  });
 
   useEffect(() => {
     setShowStatic(prefersReducedMotion);

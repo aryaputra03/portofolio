@@ -43,7 +43,9 @@ export function CaseStudy({ title, coverImageUrl, translation }: CaseStudyProps)
           <img
             src={coverUrl}
             alt={title}
-            className="max-h-[360px] w-full rounded-[10px] border border-border-card object-cover"
+            decoding="async"
+            loading="lazy"
+            className="aspect-video max-h-[360px] w-full rounded-[10px] border border-border-card object-cover"
           />
         ) : (
           <div className="flex h-[220px] items-center justify-center rounded-[10px] border-[1.5px] border-dashed border-border-placeholder bg-bg-surface-alt text-text-muted sm:h-[240px]">

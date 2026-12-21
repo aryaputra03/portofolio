@@ -8,6 +8,7 @@ import { ProjectCard } from '@/features/projects/ProjectCard';
 import type { ProjectDomain } from '@/lib/api/types';
 import { useProjectsData } from '@/lib/api/usePublicData';
 import { useLocale } from '@/lib/i18n/useLocale';
+import { useSeoMeta } from '@/lib/seo/useSeoMeta';
 
 const VALID_DOMAINS = new Set<ProjectDomain>([
   'software-engineering',
@@ -23,9 +24,16 @@ function parseDomainParam(raw: string | null): ProjectDomain | 'all' {
 }
 
 export function ProjectsPage() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const [searchParams, setSearchParams] = useSearchParams();
   const activeDomain = parseDomainParam(searchParams.get('domain'));
+
+  useSeoMeta({
+    title: t('seo.projectsTitle'),
+    description: t('seo.projectsDescription'),
+    locale,
+    path: '/projects',
+  });
 
   const projectsState = useProjectsData({
     domain: activeDomain === 'all' ? undefined : activeDomain,

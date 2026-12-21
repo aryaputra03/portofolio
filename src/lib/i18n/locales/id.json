@@ -184,6 +184,67 @@
     "privacyLinkPrefix": "Pelajari pengelolaan data inquiry di ",
     "privacyLinkText": "Kebijakan Privasi"
   },
+  "seo": {
+    "homeTitle": "Portofolio — Software Engineering, Data Science & Sistem Kontrol",
+    "homeDescription": "Software engineer dengan kemampuan data science dan latar belakang S1 Teknik Elektro (Sistem Kontrol).",
+    "projectsTitle": "Proyek — Portofolio",
+    "projectsDescription": "Katalog studi kasus software engineering, data science, dan sistem kontrol dengan filter domain.",
+    "notesTitle": "Catatan Teknis — Portofolio",
+    "notesDescription": "Catatan rekayasa seputar software, pipeline data, dan sistem kontrol.",
+    "labTitle": "Lab Interaktif — Portofolio",
+    "labDescription": "Simulasi sisi klien untuk token bucket rate limiter dan eksplorasi threshold klasifikasi.",
+    "contactTitle": "Kontak & Project Brief — Portofolio",
+    "contactDescription": "Hubungi untuk peluang kerja penuh waktu, proyek freelance, atau permintaan NDA walkthrough.",
+    "privacyTitle": "Kebijakan Privasi — Portofolio",
+    "privacyDescription": "Pengelolaan data formulir kontak, hash IP satu arah, analitik ramah privasi, dan retensi lead 12 bulan.",
+    "notFoundTitle": "Halaman Tidak Ditemukan — Portofolio",
+    "adminTitle": "Panel Admin — Portofolio",
+    "projectSuffix": "Portofolio",
+    "noteSuffix": "Catatan Teknis"
+  },
+  "privacy": {
+    "eyebrow": "Privasi & Retensi",
+    "title": "Kebijakan Privasi",
+    "updatedLabel": "Terakhir diperbarui: TODO(owner): tanggal rilis v1.0",
+    "summary": "Situs portofolio ini menghormati privasi pengunjung dan hanya mengumpulkan data minimal yang diperlukan untuk membalas pesan Anda serta menjaga keamanan situs.",
+    "sections": [
+      {
+        "heading": "1. Data yang dikumpulkan lewat formulir kontak",
+        "items": [
+          "Nama, alamat email, kategori keperluan (Hiring, Freelance Project, atau NDA Request), estimasi budget/timeline (opsional untuk proyek freelance), pesan Anda, preferensi bahasa aktif, serta nama proyek bila Anda meminta NDA walkthrough.",
+          "Untuk mencegah spam dan penyalahgunaan (rate limiting), server menyimpan hash satu arah (HMAC-SHA256) dari alamat IP — bukan alamat IP mentah — dan informasi ringkas browser (user agent, maks. 255 karakter)."
+        ]
+      },
+      {
+        "heading": "2. Tujuan penggunaan & notifikasi",
+        "items": [
+          "Data formulir hanya dipakai untuk menanggapi pertanyaan, peluang kerja, diskusi proyek, atau permintaan NDA walkthrough.",
+          "Data tidak dijual atau dibagikan untuk iklan. Ringkasan metadata singkat inquiry baru diteruskan ke pemilik situs melalui bot Telegram privat agar pesan segera ditanggapi."
+        ]
+      },
+      {
+        "heading": "3. Penyimpanan & masa retensi",
+        "items": [
+          "Pesan disimpan pada database terkelola selama maksimal 12 bulan sejak diterima, lalu diarsipkan secara privat atau dihapus.",
+          "Infrastruktur inti menggunakan layanan pihak ketiga (Vercel untuk hosting web, layanan container untuk API, penyedia PostgreSQL terkelola, serta Telegram untuk notifikasi pemilik). TODO(owner): konfirmasi nama penyedia final (Render/Koyeb, Neon/Supabase) saat deploy."
+        ]
+      },
+      {
+        "heading": "4. Analitik & cookie",
+        "items": [
+          "Situs ini menggunakan analitik ramah privasi (Vercel Web Analytics — tanpa pelacakan lintas situs dan tanpa banner cookie) untuk memantau agregat kunjungan serta klik tombol utama.",
+          "Preferensi bahasa disimpan secara lokal di browser Anda (localStorage). Cookie sesi hanya digunakan pada halaman /admin untuk autentikasi pemilik situs."
+        ]
+      },
+      {
+        "heading": "5. Hak Anda",
+        "items": [
+          "Anda dapat meminta akses, koreksi, atau penghapusan pesan yang pernah Anda kirim dengan menghubungi: TODO(owner): email kontak publik."
+        ]
+      }
+    ],
+    "contactCta": "Buka formulir kontak"
+  },
   "pages": {
     "privacy": {
       "eyebrow": "Privasi",

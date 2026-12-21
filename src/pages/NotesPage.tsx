@@ -4,10 +4,18 @@ import { Tag } from '@/components/ui/Tag';
 import { NoteCard } from '@/features/notes/NoteCard';
 import { useNotesData } from '@/lib/api/usePublicData';
 import { useLocale } from '@/lib/i18n/useLocale';
+import { useSeoMeta } from '@/lib/seo/useSeoMeta';
 
 export function NotesPage() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const notesState = useNotesData();
+
+  useSeoMeta({
+    title: t('seo.notesTitle'),
+    description: t('seo.notesDescription'),
+    locale,
+    path: '/notes',
+  });
 
   return (
     <section className="flex flex-col gap-5 pb-6">

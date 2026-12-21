@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build:snapshot": "tsx scripts/build-snapshot.ts",
-    "build": "npm run build:snapshot && tsc -b && vite build",
-    "build:no-snapshot": "tsc -b && vite build",
+    "prerender": "tsx scripts/prerender.ts",
+    "check:bundle": "tsx scripts/check-bundle.ts",
+    "build": "npm run build:snapshot && tsc -b && vite build && npm run prerender && npm run check:bundle",
+    "build:no-snapshot": "tsc -b && vite build && npm run prerender && npm run check:bundle",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",

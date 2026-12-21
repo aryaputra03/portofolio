@@ -10,6 +10,7 @@ import { getProjectBySlug } from '@/lib/api/endpoints/public';
 import { ApiError } from '@/lib/api/errors';
 import type { ProjectDetail } from '@/lib/api/types';
 import { useLocale } from '@/lib/i18n/useLocale';
+import { useSeoMeta } from '@/lib/seo/useSeoMeta';
 import { pickTranslation, safeHttpUrl } from '@/lib/utils/format';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
@@ -64,6 +65,40 @@ export function ProjectDetailPage() {
 
     return () => controller.abort();
   }, [slug, reloadTick]);
+
+  let seoTitle = t('seo.projectsTitle');
+  let seoDescription = t('seo.projectsDescription');
+  let seoImage: string | null = null;
+  if (state.project) {
+    if (state.project.status === 'restricted') {
+      const restrictedLocalized = pickTranslation(state.project.translations, locale);
+      if (restrictedLocalized) {
+        const ndaSuffix = /\bnda\b/i.test(restrictedLocalized.value.title)
+          ? ''
+          : ` (${t('projects.ndaSuffix')})`;
+        seoTitle = `${restrictedLocalized.value.title}${ndaSuffix} — ${t('seo.projectSuffix')}`;
+        seoDescription =
+          restrictedLocalized.value.restricted_summary ?? restrictedLocalized.value.summary;
+      }
+    } else {
+      const publicLocalized = pickTranslation(state.project.translations, locale);
+      if (publicLocalized) {
+        seoTitle = `${publicLocalized.value.title} — ${t('seo.projectSuffix')}`;
+        seoDescription = publicLocalized.value.summary;
+      }
+      seoImage = state.project.cover_image_url;
+    }
+  }
+
+  useSeoMeta({
+    title: seoTitle,
+    description: seoDescription,
+    locale,
+    path: `/projects/${slug}`,
+    ogType: 'article',
+    ogImage: seoImage,
+    noindex: state.notFound,
+  });
 
   if (state.notFound) {
     return <NotFoundPage />;

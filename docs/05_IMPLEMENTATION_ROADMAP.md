@@ -650,24 +650,24 @@ portfolio-web/src/
 
 ### Tugas
 
-- [ ] **P8-T01 — SEO dan Open Graph sesuai D1** `[L]` • Ref: NFR-09
-  Prerender atau fungsi bot untuk proyek dan catatan; OG dan Twitter Card dinamis; `sitemap.xml`, `robots.txt`, canonical dari `SITE_URL`, `hreflang` + `x-default`.
-- [ ] **P8-T02 — Core Web Vitals** `[M]` • Ref: NFR-01, NFR-02
-  Lighthouse CI untuk `/`, `/projects`, `/lab` di mobile dan desktop: LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1, skor ≥ 90.
-- [ ] **P8-T03 — Aksesibilitas** `[M]` • Ref: NFR-08
-  axe, navigasi keyboard penuh, kontras, ARIA pada toggle bahasa dan form.
-- [ ] **P8-T04 — Keamanan** `[M]` • Ref: NFR-04–NFR-06
-  CSP dan header, verifikasi flag cookie, uji brute force, honeypot, payload XSS/SQLi, dan pastikan hasil prerender/snapshot tidak memuat data `restricted`.
-- [ ] **P8-T05 — Audit dependensi dan secret** `[S]` • Ref: NFR-12
-  `npm audit`, `composer audit`, secret scanning di CI.
-- [ ] **P8-T06 — Backup dan pemantauan** `[S]` • Ref: NFR-07, NFR-12
-  Checklist ekspor mingguan, snapshot dari penyedia database, UptimeRobot ke `/health` (hanya pemantau), log terstruktur tanpa PII.
-- [ ] **P8-T07 — Privasi dan retensi** `[S]` • Ref: NFR-06
-  Halaman privasi, prosedur penghapusan/arsip lead, verifikasi tidak ada IP mentah di database.
-- [ ] **P8-T08 — Uji lintas browser dan viewport** `[M]` • Ref: NFR-10
-  Dua versi terbaru Chrome, Safari, Firefox, Edge; 360/768/1280/1440 px.
+- [x] **P8-T01 — SEO dan Open Graph sesuai D1** `[L]` • Ref: NFR-09
+  `src/lib/seo/{meta.ts,useSeoMeta.ts}` terpasang di seluruh halaman publik (`noindex, nofollow` di `/admin/*` & `404`), `scripts/prerender.ts` + `prerender-core.ts` menghasilkan 18 HTML routes, `sitemap.xml`, dan `robots.txt` dari `SITE_URL` (`hreflang` `en`/`id`/`x-default`). Teruji di `meta.test.ts`, `prerender.test.ts`, dan inspeksi `dist/`.
+- [~] **P8-T02 — Core Web Vitals** `[M]` • Ref: NFR-01, NFR-02
+  `lighthouserc.json`, job Lighthouse CI di `.github/workflows/ci.yml`, `scripts/check-bundle.ts` (lulus isolasi `LabPage` & `AdminApp`), `aspect-video`/`decoding="async"`/`loading="lazy"` pada gambar cover. **Belum:** eksekusi angka Lighthouse live menunggu Chrome / GitHub Actions runner (`P0-T07`).
+- [~] **P8-T03 — Aksesibilitas** `[M]` • Ref: NFR-08
+  `e2e/a11y.spec.ts` (skip-link, keyboard, ARIA toggle bahasa, `prefers-reduced-motion`, integrasi `@axe-core/playwright`), audit rasio kontras `DESIGN_TOKENS.md` ≥ 4,5:1. **Belum:** eksekusi browser axe menunggu instalasi `@axe-core/playwright` + Chromium / CI.
+- [x] **P8-T04 — Keamanan** `[M]` • Ref: NFR-04–NFR-06
+  `vercel.json` CSP ketat (tanpa `unsafe-inline`/`unsafe-eval` pada `script-src`), HSTS, `Permissions-Policy`, `COOP`, `X-Robots-Tag: noindex, nofollow` di `/admin`; `nginx.conf` `Permissions-Policy`; `config/session.php` `secure` default `true` di produksi; uji brute force/CSRF/honeypot/XSS/SQLi/NDA (47/47 PHPUnit) serta `check-bundle.ts` & `prerender.test.ts` memastikan snapshot/prerender bebas field `restricted`.
+- [x] **P8-T05 — Audit dependensi dan secret** `[S]` • Ref: NFR-12
+  34 advisory Composer (8 high, 21 medium, 5 low) ditutup via patch upgrade (Laravel `13.48.0`, Symfony `8.2.2`, Guzzle `8.8.1`) → **0 advisories**; `npm audit --omit=dev --audit-level=high` → **0 vulnerabilities** (3 advisory dev-only `vitest` 3.x dicatat jujur di `docs/nfr-evidence.md`); secret scan lulus di kedua repo dan ditambahkan ke CI.
+- [~] **P8-T06 — Backup dan pemantauan** `[S]` • Ref: NFR-07, NFR-12
+  `portfolio-api/docs/backup-checklist.md` (ekspor mingguan, snapshot DB, restore drill, audit log tanpa PII). **Belum:** konfigurasi UptimeRobot `/api/v1/health` & cek snapshot penyedia DB produksi menunggu `P1-T10`.
+- [x] **P8-T07 — Privasi dan retensi** `[S]` • Ref: NFR-06
+  `src/pages/PrivacyPage.tsx` dwibahasa EN/ID dari `docs/data-retention.md` (`PrivacyPage.test.tsx`); `grep` mengonfirmasi tabel `inquiries` tidak menyimpan IP mentah (`ip_address` hanya di tabel `sessions` Laravel untuk sesi login admin).
+- [~] **P8-T08 — Uji lintas browser dan viewport** `[M]` • Ref: NFR-10
+  Matriks `chromium`/`firefox`/`webkit` di `playwright.config.ts` dan test overflow 360/768/1280/1440 px di `e2e/a11y.spec.ts`. **Belum:** eksekusi browser nyata menunggu Playwright browsers & pratinjau deploy.
 - [ ] **P8-T09 — Validasi preview sosial** `[S]` • Ref: NFR-09
-  LinkedIn Post Inspector dan debugger X untuk beberapa URL proyek.
+  `TODO(owner)`: jalankan LinkedIn Post Inspector & debugger X pada URL proyek publik & `restricted` setelah deploy publik (`P1-T10`, `P4-T09`). Tag OG/Twitter lokal sudah terverifikasi di `dist/`.
 
 ### Struktur folder fase ini
 
@@ -689,9 +689,9 @@ Catat bukti NFR-01 s.d. NFR-12 di `docs/nfr-evidence.md` (kedua repo atau satu r
 
 ### Kriteria selesai
 
-- [ ] Tabel NFR-01–NFR-12 terisi dengan bukti (skor, tangkapan layar, hasil test).
-- [ ] Tidak ada temuan keamanan tingkat tinggi yang terbuka.
-- [ ] Preview LinkedIn menampilkan judul dan gambar yang benar.
+- [~] Tabel NFR-01–NFR-12 terisi dengan bukti (lokal terverifikasi di `docs/nfr-evidence.md`; item browser/Lighthouse/UptimeRobot/social preview menunggu Chrome/CI & deploy `P1-T10`/`P4-T09`).
+- [x] Tidak ada temuan keamanan tingkat tinggi yang terbuka di kode & dependensi produksi (`composer audit` 0 advisories, `npm audit --omit=dev` 0 vulnerabilities; 3 advisory dev-only `vitest` 3.x dicatat jujur di `docs/nfr-evidence.md`).
+- [ ] Preview LinkedIn menampilkan judul dan gambar yang benar. *(Tag OG/Twitter lokal terverifikasi; inspeksi live `P8-T09` menunggu deploy publik.)*
 
 ### Catatan
 
