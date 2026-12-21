@@ -596,24 +596,24 @@ Spesifikasi simulasi dicatat di `docs/lab-spec.md` setelah P6-T01 disetujui.
 
 ### Tugas
 
-- [ ] **P7-T01 — Login dan guard sesi** `[M]` • Ref: FR-15
-  Alur CSRF, pengecekan `/admin/me`, penanganan 401/419/429, indikator cold start.
-- [ ] **P7-T02 — Shell admin lazy-loaded** `[S]` • Ref: NFR-02
-  Navigasi, tata letak, tidak masuk bundle publik.
-- [ ] **P7-T03 — Editor proyek dwibahasa** `[L]` • Ref: FR-16
-  Tab EN/ID, field studi kasus, status, tech stack, tautan, featured; validasi mencerminkan aturan server.
-- [ ] **P7-T04 — Daftar proyek** `[M]` • Ref: FR-16
-  Ubah urutan, ubah status cepat, soft delete dan restore.
-- [ ] **P7-T05 — Editor catatan** `[M]` • Ref: FR-16
-  Markdown dengan pratinjau.
-- [ ] **P7-T06 — Inbox inquiry** `[M]` • Ref: FR-17
-  Filter kategori/status, detail, ubah status, catatan internal.
-- [ ] **P7-T07 — Pengaturan** `[S]` • Ref: FR-02
-  URL CV EN/ID dan versi, profil (ketersediaan, tautan).
-- [ ] **P7-T08 — Ekspor dan rebuild** `[S]` • Ref: NFR-07
-  Tombol ekspor JSON/CSV; tombol rebuild situs bila D1 membutuhkannya.
-- [ ] **P7-T09 — Uji e2e alur admin** `[M]` • Ref: FR-15, FR-16
-  Login → buat proyek → publish → tampil di halaman publik.
+- [x] **P7-T01 — Login dan guard sesi** `[M]` • Ref: FR-15
+  `AdminSessionContext.tsx` + `sessionContext.ts`, `RequireSession.tsx`, `LoginPage.tsx`: alur `fetchCsrfCookie()` → `loginAdmin()`, auto-refresh CSRF sekali pada `419`, pengecekan `/admin/me`, penanganan `401`/`429` (`Retry-After`), indikator cold start `2s`.
+- [x] **P7-T02 — Shell admin lazy-loaded** `[S]` • Ref: NFR-02
+  `AdminApp.tsx` (satu entry `React.lazy` di `router.tsx`), `AdminShell.tsx`, `AdminLocaleProvider.tsx`. Seluruh kode admin terisolasi di chunk `AdminApp-*.js` (46,43 kB, gzip 10,11 kB; diverifikasi tidak masuk bundle awal).
+- [x] **P7-T03 — Editor proyek dwibahasa** `[L]` • Ref: FR-16
+  `ProjectEditorPage.tsx` & `ProjectEditorForm.tsx`: tab EN/ID, peringatan perubahan slug proyek publik, validasi bersyarat `public`/`restricted` mencerminkan server, metrik dinamis tambah/hapus, tautan `https`, `is_featured`.
+- [x] **P7-T04 — Daftar proyek** `[M]` • Ref: FR-16
+  `ProjectsAdminPage.tsx`: filter `status`/`domain`/`trashed`, tombol naik/turun + checkbox featured + `Save order` (`PUT /projects/reorder`), ubah status cepat, soft delete dengan konfirmasi inline, dan restore.
+- [x] **P7-T05 — Editor catatan** `[M]` • Ref: FR-16
+  `NotesAdminPage.tsx`, `NoteEditorPage.tsx`, `NoteEditorForm.tsx`: tab EN/ID, toggle Write/Preview memakai `MarkdownView` tersanitasi (dipindah ke `src/components/ui/MarkdownView.tsx` agar batas impor antar fitur tetap bersih).
+- [x] **P7-T06 — Inbox inquiry** `[M]` • Ref: FR-17
+  `InquiriesPage.tsx`: filter kategori/status, pencarian `q`, panel detail, ringkasan proyek terkait, ubah status & catatan internal, soft delete.
+- [x] **P7-T07 — Pengaturan** `[S]` • Ref: FR-02
+  `SettingsPage.tsx`: form URL CV EN/ID berversi & form profil (`availability`, GitHub, LinkedIn, email kontak).
+- [x] **P7-T08 — Ekspor dan rebuild** `[S]` • Ref: NFR-07
+  Unduhan backup terautentikasi (`downloadAdminExport` Blob URL) untuk Projects/Notes/Inquiries/Settings (JSON) dan Inquiries (CSV). Catatan D1: rebuild prerender Vercel berjalan otomatis dari backend (debounce 60s) tanpa endpoint manual tambahan.
+- [x] **P7-T09 — Uji e2e alur admin** `[M]` • Ref: FR-15, FR-16
+  Vitest: `AdminAuth.test.tsx`, `ProjectEditor.test.tsx`, `InquiriesInbox.test.tsx` (33/33 lulus bersama suite sebelumnya). Spec Playwright: `e2e/admin.spec.ts` (login → buat proyek → publish → tampil di `/en/projects`; eksekusi browser menunggu instalasi `@playwright/test` + Chromium / CI).
 
 ### Struktur folder fase ini
 
@@ -632,9 +632,9 @@ portfolio-web/src/
 
 ### Kriteria selesai
 
-- [ ] Pemilik dapat membuat, menerbitkan, mengurutkan, dan menyembunyikan proyek dari UI.
-- [ ] Inquiry dapat ditinjau dan diubah statusnya.
-- [ ] Panel tidak dapat diakses tanpa login.
+- [x] Pemilik dapat membuat, menerbitkan, mengurutkan, dan menyembunyikan proyek dari UI (terverifikasi via Vitest; e2e browser di `e2e/admin.spec.ts`).
+- [x] Inquiry dapat ditinjau dan diubah statusnya (`InquiriesInbox.test.tsx`).
+- [x] Panel tidak dapat diakses tanpa login (`RequireSession` + `AdminAuth.test.tsx`, diperkuat auth server `401` di Fase 3).
 
 ### Catatan
 

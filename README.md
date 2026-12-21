@@ -2,7 +2,7 @@
 
 Frontend SPA untuk **Personal Engineering Portfolio Platform** (React 19, Vite 6, TypeScript, Tailwind CSS v4, React Router 7, Vercel Hobby).
 
-Status saat ini: **Fase 6 selesai di lokal** (`P4-T01`–`P4-T08`, `P5-T01`–`P5-T08`, `P6-T01`–`P6-T05`); tinggal **`P4-T09`** (deploy pratinjau Vercel & uji proxy `/api/v1/health`) serta eksekusi browser Playwright (`e2e/public.spec.ts`).
+Status saat ini: **Fase 7 selesai di lokal** (`P4-T01`–`P4-T08`, `P5-T01`–`P5-T08`, `P6-T01`–`P6-T05`, `P7-T01`–`P7-T09`); tinggal **`P4-T09`** (deploy pratinjau Vercel & uji proxy `/api/v1/health`) serta eksekusi browser Playwright (`e2e/`).
 
 ## Dokumen acuan
 

@@ -1,7 +1,7 @@
 import { ButtonLink } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { MarkdownView } from '@/features/notes/MarkdownView';
+import { MarkdownView } from '@/components/ui/MarkdownView';
 import type { ProjectPublicTranslation } from '@/lib/api/types';
 import { useLocale } from '@/lib/i18n/useLocale';
 import { safeHttpUrl } from '@/lib/utils/format';

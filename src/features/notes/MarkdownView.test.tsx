@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { MarkdownView } from '@/features/notes/MarkdownView';
+import { MarkdownView } from '@/components/ui/MarkdownView';
 
 describe('MarkdownView XSS safety (NFR-06)', () => {
   it('renders safe markdown elements properly', () => {

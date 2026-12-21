@@ -245,6 +245,47 @@ export interface AdminInquiry {
   deleted_at: string | null;
 }
 
+export interface AdminProjectSaveRequest {
+  slug: string;
+  domain: ProjectDomain;
+  status: ProjectStatus;
+  is_featured: boolean;
+  sort_order: number;
+  tech_stack: string[];
+  repo_url: string | null;
+  demo_url: string | null;
+  cover_image_url: string | null;
+  year: number | null;
+  translations: {
+    en: AdminProjectTranslation;
+    id?: AdminProjectTranslation;
+  };
+}
+
+export interface AdminReorderItem {
+  id: number;
+  sort_order: number;
+  is_featured: boolean;
+}
+
+export interface AdminNoteSaveRequest {
+  slug: string;
+  status: NoteStatus;
+  tags: string[];
+  translations: {
+    en: NoteDetailTranslation;
+    id?: NoteDetailTranslation;
+  };
+}
+
+export interface AdminInquiryUpdateRequest {
+  status?: InquiryStatus;
+  internal_notes?: string | null;
+}
+
+export type ExportResource = 'projects' | 'notes' | 'inquiries' | 'settings';
+export type ExportFormat = 'json' | 'csv';
+
 export interface SnapshotData {
   generated_at: string;
   source: 'api' | 'seed';

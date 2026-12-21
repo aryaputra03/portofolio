@@ -1,5 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { vi } from 'vitest';
+import * as adminApi from '@/lib/api/endpoints/admin';
+import { ApiError } from '@/lib/api/errors';
 import { LOCALE_STORAGE_KEY } from '@/lib/i18n/types';
 import { AppRoutes } from '@/router';
 
@@ -36,6 +39,10 @@ describe('AppRoutes (P4-T03, D2, NFR-02)', () => {
   });
 
   it('lazy-loads /en/lab and /admin routes', async () => {
+    vi.spyOn(adminApi, 'getAdminMe').mockRejectedValue(
+      new ApiError({ code: 'UNAUTHENTICATED', status: 401, message: 'Unauthenticated.' }),
+    );
+
     const { unmount } = render(
       <MemoryRouter initialEntries={['/en/lab']}>
         <AppRoutes />
@@ -50,7 +57,7 @@ describe('AppRoutes (P4-T03, D2, NFR-02)', () => {
       </MemoryRouter>,
     );
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Admin Panel' }),
+      await screen.findByRole('heading', { level: 1, name: 'Admin Login' }),
     ).toBeInTheDocument();
   });
 });

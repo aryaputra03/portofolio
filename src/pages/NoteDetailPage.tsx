@@ -5,7 +5,7 @@ import { buttonClasses } from '@/components/ui/buttonStyles';
 import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
 import { Tag } from '@/components/ui/Tag';
-import { MarkdownView } from '@/features/notes/MarkdownView';
+import { MarkdownView } from '@/components/ui/MarkdownView';
 import { getNoteBySlug } from '@/lib/api/endpoints/public';
 import { ApiError } from '@/lib/api/errors';
 import type { NoteDetail } from '@/lib/api/types';

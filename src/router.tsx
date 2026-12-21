@@ -15,7 +15,7 @@ import { useLocale } from '@/lib/i18n/useLocale';
 
 // Lazy-loaded heavy modules kept out of the initial home bundle (NFR-02).
 const LabPage = lazy(() => import('@/pages/LabPage'));
-const AdminPlaceholderPage = lazy(() => import('@/pages/admin/AdminPlaceholderPage'));
+const AdminApp = lazy(() => import('@/pages/admin/AdminApp'));
 
 function RootRedirect() {
   return <Navigate to={`/${resolveInitialLocale()}`} replace />;
@@ -85,7 +85,7 @@ export function AppRoutes() {
         path="/admin/*"
         element={
           <Suspense fallback={null}>
-            <AdminPlaceholderPage />
+            <AdminApp />
           </Suspense>
         }
       />
