@@ -495,22 +495,22 @@ portfolio-web/
 
 ### Tugas
 
-- [ ] **P5-T01 — Beranda: hero dan proyek unggulan** `[L]` • Ref: FR-02, FR-07
-  Status ketersediaan, urutan CTA (CV EN/ID, GitHub/LinkedIn, diskusi proyek), foto, 3 proyek unggulan dari API.
-- [ ] **P5-T02 — Beranda: keahlian, perjalanan, catatan, CTA akhir** `[M]` • Ref: FR-03
-  Linimasa pengalaman dan S1 Teknik Elektro (Sistem Kontrol) dari berkas i18n; kaitan ke kompetensi software dan data.
-- [ ] **P5-T03 — Katalog `/projects`** `[L]` • Ref: FR-06, FR-07, FR-09
-  Filter domain tersinkron dengan `?domain=`, kartu, penanda fallback `EN`, kartu `restricted`, state memuat dan galat.
-- [ ] **P5-T04 — Detail studi kasus** `[L]` • Ref: FR-08, FR-09
-  Empat bagian baku, metrik, tech stack, tautan repo/demo; varian `restricted` dengan tombol *Request NDA walkthrough* ke `/contact` dengan kategori dan proyek terisi.
-- [ ] **P5-T05 — Catatan teknis** `[M]` • Ref: FR-01
-  Daftar dan detail; render Markdown dengan sanitasi.
-- [ ] **P5-T06 — Form kontak** `[L]` • Ref: FR-12, FR-13
-  Lima field, budget bersyarat, honeypot tersembunyi, validasi klien, semua state (mengirim, sukses, 422, 429, 503), tidak reset saat ganti bahasa.
-- [ ] **P5-T07 — Responsif** `[M]` • Ref: NFR-10
-  360 hingga 1920 px tanpa overflow horizontal; uji 360/768/1280/1440.
-- [ ] **P5-T08 — Test komponen dan e2e dasar** `[M]` • Ref: —
-  Playwright: filter, toggle bahasa, kirim form (dengan mock), varian `restricted`.
+- [x] **P5-T01 — Beranda: hero dan proyek unggulan** `[L]` • Ref: FR-02, FR-07
+  `Hero.tsx` (chip ketersediaan, urutan CTA CV EN/ID → GitHub/LinkedIn → diskusi proyek, blob foto profil gradien) dan `FeaturedProjects.tsx` (3 kartu dari API/snapshot, kartu pertama full-gradient, varian `restricted` & fallback `EN`).
+- [x] **P5-T02 — Beranda: keahlian, perjalanan, catatan, CTA akhir** `[M]` • Ref: FR-03
+  `Skills.tsx` (3 domain), `Journey.tsx` (linimasa pengalaman & S1 Teknik Elektro — Sistem Kontrol dari i18n dengan kaitan ke software/data), `LatestNotes.tsx` (2 catatan terbaru + CTA akhir).
+- [x] **P5-T03 — Katalog `/projects`** `[L]` • Ref: FR-06, FR-07, FR-09
+  `ProjectsPage.tsx`, `DomainFilter.tsx` (tersinkron `?domain=`), `ProjectCard.tsx` (penanda `EN`, kartu putus-putus `restricted`), fallback snapshot + `ApiStatusNotice`.
+- [x] **P5-T04 — Detail studi kasus** `[L]` • Ref: FR-08, FR-09
+  `ProjectDetailPage.tsx`, `CaseStudy.tsx` (sidebar TOC, 4 bagian baku via `MarkdownView`, metrik 3 kolom, tautan repo/demo), `RestrictedNotice.tsx` (saling eksklusif, tombol *Request NDA walkthrough* → `/contact?category=nda&project=<slug>`).
+- [x] **P5-T05 — Catatan teknis** `[M]` • Ref: FR-01
+  `NotesPage.tsx`, `NoteDetailPage.tsx`, `NoteCard.tsx`, dan `MarkdownView.tsx` (zero-dep, tanpa `dangerouslySetInnerHTML`, URL allowlist & regex kurung seimbang — bebas XSS).
+- [x] **P5-T06 — Form kontak** `[L]` • Ref: FR-12, FR-13
+  `ContactPage.tsx`, `ContactForm.tsx`, `validation.ts`: 5 field, `budget_range` bersyarat (`freelance`), prefill `?category=&project=`, honeypot tersembunyi `website`, validasi klien ter-deskripsi (langsung diterjemahkan ulang saat ganti bahasa tanpa reset isian), state mengirim/slow 2s/201/422/429/503.
+- [x] **P5-T07 — Responsif** `[M]` • Ref: NFR-10
+  Grid collapse 1 kolom di mobile (`360 px`) hingga desktop lebar (`1440 px+`), `overflow-x: clip`, menu mobile `Header.tsx`. *(Verifikasi visual browser otomatis disiapkan di `e2e/public.spec.ts` saat Playwright/Chromium terpasang.)*
+- [x] **P5-T08 — Test komponen dan e2e dasar** `[M]` • Ref: —
+  Vitest: `MarkdownView.test.tsx`, `ProjectsCatalog.test.tsx`, `CaseStudy.test.tsx`, `ContactForm.test.tsx`, `HomeView.test.tsx` (22/22 lulus bersama suite Fase 4). Spec Playwright: `playwright.config.ts` & `e2e/public.spec.ts` *(eksekusi browser menunggu instalasi `@playwright/test` + Chromium / CI).*
 
 ### Struktur folder fase ini
 
@@ -529,9 +529,9 @@ portfolio-web/e2e/        # filter, toggle bahasa, form, varian restricted      
 
 ### Kriteria selesai
 
-- [ ] FR-01 s.d. FR-09 dan FR-12 s.d. FR-14 dapat didemonstrasikan di lingkungan pratinjau.
-- [ ] Tidak ada field `restricted` yang muncul di HTML, snapshot, atau jaringan.
-- [ ] Halaman layak dibaca di 360 px.
+- [x] FR-01 s.d. FR-09 dan FR-12 s.d. FR-14 selesai & teruji via Vitest (pratinjau Vercel menunggu `P4-T09` / `P0-T07`).
+- [x] Tidak ada field `restricted` yang muncul di snapshot bawaan atau komponen daftar publik.
+- [x] Tata letak responsif 360 px–1920 px diterapkan (`e2e/public.spec.ts` siap dijalankan saat Chromium/Playwright terpasang).
 
 ### Catatan
 

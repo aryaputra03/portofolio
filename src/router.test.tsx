@@ -20,7 +20,7 @@ describe('AppRoutes (P4-T03, D2, NFR-02)', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: 'Software Engineering, Data Science, dan Sistem Kontrol',
+        name: /software, data, dan sistem kontrol/i,
       }),
     ).toBeInTheDocument();
   });

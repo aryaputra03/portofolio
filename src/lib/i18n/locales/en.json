@@ -51,39 +51,140 @@
   "common": {
     "loading": "Loading...",
     "backHome": "Back to home",
-    "phaseNotice": "Phase 4 frontend foundation shell — full page content arrives in the next phase."
+    "backProjects": "Back to projects",
+    "backNotes": "Back to notes",
+    "phaseNotice": "This page will be completed in a later phase.",
+    "fallbackBadge": "EN",
+    "fallbackTitle": "Showing English original because Indonesian translation is not available yet."
+  },
+  "domains": {
+    "all": "All",
+    "software-engineering": "Software Engineering",
+    "data-science": "Data Science",
+    "control-systems": "Control Systems"
+  },
+  "availability": {
+    "open": "Available for roles and freelance projects",
+    "limited": "Limited availability for new projects",
+    "closed": "Currently unavailable for new engagements"
+  },
+  "home": {
+    "heroEyebrow": "Software · Data · Control",
+    "heroTitlePrefix": "Building reliable systems across ",
+    "heroTitleHighlight": "software, data, and control systems",
+    "heroSubtitle": "Software engineer with hands-on data science capabilities and a B.Eng. in Electrical Engineering (Control Systems). Open to full-time engineering roles and focused freelance builds.",
+    "downloadCvEn": "Download CV (EN)",
+    "downloadCvId": "Download CV (ID)",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "discussProject": "Discuss your project",
+    "photoPlaceholder": "Profile photo (TODO)",
+    "featuredHeading": "Featured projects",
+    "viewAllProjects": "View all projects",
+    "skillsHeading": "Skills",
+    "skills": {
+      "software": ["Backend REST APIs", "Web Applications", "Databases & SQL"],
+      "data": ["Predictive Modeling", "Data Pipelines", "Evaluation & Metrics"],
+      "control": ["Control Theory", "Modeling & Simulation", "Signal Analysis"]
+    },
+    "journeyHeading": "Journey",
+    "experience": [
+      {
+        "role": "Role & Company (TODO)",
+        "period": "Year – Year",
+        "impact": "Replace with one concise line of measurable impact."
+      },
+      {
+        "role": "Previous Role & Company (TODO)",
+        "period": "Year – Year",
+        "impact": "Replace with one concise line of measurable impact."
+      }
+    ],
+    "education": {
+      "degree": "B.Eng. Electrical Engineering — Control Systems",
+      "institution": "University & Graduation Year (TODO)",
+      "bridge": "Systems thinking from feedback control — stability, trade-offs, and measurement — directly informs how I architect software services and evaluate machine learning models."
+    },
+    "notesHeading": "Latest notes",
+    "notesEmpty": "Technical notes will appear here once published.",
+    "viewAllNotes": "View all notes",
+    "ctaHeading": "Hiring or planning a project?",
+    "ctaButton": "Get in touch"
+  },
+  "projects": {
+    "eyebrow": "Catalog & Filter",
+    "heading": "Projects",
+    "filterAria": "Filter projects by domain",
+    "urlSyncNote": "Synced with URL (?domain=...)",
+    "coverPlaceholder": "Cover image",
+    "coverAnonymous": "Anonymous cover",
+    "ndaSuffix": "NDA",
+    "viewCaseStudy": "View case study",
+    "requestNda": "Request NDA walkthrough",
+    "empty": "No projects match the selected domain yet.",
+    "loadError": "Could not load projects right now.",
+    "legend": "EN badge = Indonesian translation is not available yet (shows English original). Dashed card = restricted client project under NDA."
+  },
+  "projectDetail": {
+    "breadcrumbRoot": "Projects",
+    "repoLink": "GitHub Repo",
+    "demoLink": "Live Demo",
+    "tocTitle": "Contents",
+    "diagramPlaceholder": "Main diagram / image",
+    "architecturePlaceholder": "Architecture diagram",
+    "sections": {
+      "context": "Context & Problem",
+      "architecture": "Architecture & Technical Decisions",
+      "tradeoffs": "Trade-offs",
+      "results": "Results & Metrics"
+    },
+    "restrictedBadge": "RESTRICTED · NDA",
+    "restrictedTitle": "Anonymous project summary",
+    "restrictedNote": "Full case study details, metrics, repository, and live demo links are intentionally withheld under NDA. Request a private walkthrough to discuss this work.",
+    "ctaHeading": "Need a similar solution?",
+    "ctaButton": "Discuss a project"
+  },
+  "notes": {
+    "eyebrow": "Engineering Notes",
+    "heading": "Notes",
+    "readMore": "Read note",
+    "empty": "No engineering notes have been published yet.",
+    "loadError": "Could not load notes right now."
+  },
+  "contact": {
+    "eyebrow": "Inquiry & Brief",
+    "heading": "Contact & project brief",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your full name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "categoryLabel": "Category",
+    "categories": {
+      "hiring": "Hiring",
+      "freelance": "Freelance Project",
+      "nda": "NDA Request"
+    },
+    "budgetLabel": "Estimated budget / timeline (optional)",
+    "budgetPlaceholder": "e.g., 2–4 weeks or budget range",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Tell me about the role, project scope, or NDA request.",
+    "messageCount": "{count} / 2000",
+    "ndaProjectLabel": "Requested project: {slug}",
+    "clearProject": "Remove",
+    "websiteLabel": "Website",
+    "submit": "Send message",
+    "submitting": "Sending...",
+    "antiSpamNote": "Protected by honeypot and server-side rate limiting (5/hour).",
+    "successTitle": "Message received",
+    "successBody": "Thank you for reaching out. Your inquiry has been saved and I will respond as soon as possible.",
+    "sendAnother": "Send another message",
+    "directTitle": "Direct",
+    "directEmailFallback": "Contact email (TODO)",
+    "responseTime": "Typical response time (TODO)",
+    "privacyLinkPrefix": "Read how inquiry data is handled in the ",
+    "privacyLinkText": "Privacy Policy"
   },
   "pages": {
-    "home": {
-      "eyebrow": "Phase 4 Shell",
-      "title": "Software Engineering, Data Science, and Control Systems",
-      "description": "Bilingual portfolio platform foundation is live with design tokens, routing, i18n, API client, and cold-start snapshot fallback."
-    },
-    "projects": {
-      "eyebrow": "Catalog",
-      "title": "Projects",
-      "description": "Project catalog and URL-synced domain filter will be built in Phase 5."
-    },
-    "projectDetail": {
-      "eyebrow": "Case Study",
-      "title": "Project Detail",
-      "description": "Structured case study view and NDA walkthrough variant will be built in Phase 5."
-    },
-    "notes": {
-      "eyebrow": "Engineering Notes",
-      "title": "Notes",
-      "description": "Published engineering notes list will be built in Phase 5."
-    },
-    "noteDetail": {
-      "eyebrow": "Engineering Note",
-      "title": "Note Detail",
-      "description": "Sanitized Markdown note reader will be built in Phase 5."
-    },
-    "contact": {
-      "eyebrow": "Contact",
-      "title": "Contact & Project Brief",
-      "description": "Inquiry form with client/server validation and cold-start UX will be built in Phase 5."
-    },
     "privacy": {
       "eyebrow": "Privacy",
       "title": "Privacy Policy",

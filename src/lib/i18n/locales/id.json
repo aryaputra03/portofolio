@@ -51,39 +51,140 @@
   "common": {
     "loading": "Memuat...",
     "backHome": "Kembali ke beranda",
-    "phaseNotice": "Kerangka fondasi frontend Fase 4 — konten lengkap tiap halaman dibangun pada fase berikutnya."
+    "backProjects": "Kembali ke proyek",
+    "backNotes": "Kembali ke catatan",
+    "phaseNotice": "Halaman ini akan dilengkapi pada fase berikutnya.",
+    "fallbackBadge": "EN",
+    "fallbackTitle": "Menampilkan teks asli bahasa Inggris karena terjemahan bahasa Indonesia belum tersedia."
+  },
+  "domains": {
+    "all": "Semua",
+    "software-engineering": "Software Engineering",
+    "data-science": "Data Science",
+    "control-systems": "Control Systems"
+  },
+  "availability": {
+    "open": "Tersedia untuk pekerjaan dan proyek freelance",
+    "limited": "Ketersediaan terbatas untuk proyek baru",
+    "closed": "Saat ini tidak menerima proyek baru"
+  },
+  "home": {
+    "heroEyebrow": "Software · Data · Kontrol",
+    "heroTitlePrefix": "Membangun sistem andal di bidang ",
+    "heroTitleHighlight": "software, data, dan sistem kontrol",
+    "heroSubtitle": "Software engineer dengan kemampuan data science dan latar belakang S1 Teknik Elektro (Sistem Kontrol). Terbuka untuk peran penuh waktu maupun proyek freelance terfokus.",
+    "downloadCvEn": "Unduh CV (EN)",
+    "downloadCvId": "Unduh CV (ID)",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "discussProject": "Diskusikan proyek Anda",
+    "photoPlaceholder": "Foto profil (TODO)",
+    "featuredHeading": "Proyek unggulan",
+    "viewAllProjects": "Lihat semua proyek",
+    "skillsHeading": "Keahlian",
+    "skills": {
+      "software": ["Backend REST API", "Aplikasi Web", "Database & SQL"],
+      "data": ["Pemodelan Prediktif", "Pipeline Data", "Evaluasi & Metrik"],
+      "control": ["Teori Kontrol", "Pemodelan & Simulasi", "Analisis Sinyal"]
+    },
+    "journeyHeading": "Perjalanan",
+    "experience": [
+      {
+        "role": "Peran & Perusahaan (TODO)",
+        "period": "Tahun – Tahun",
+        "impact": "Ganti dengan satu baris dampak yang terukur."
+      },
+      {
+        "role": "Peran & Perusahaan Sebelumnya (TODO)",
+        "period": "Tahun – Tahun",
+        "impact": "Ganti dengan satu baris dampak yang terukur."
+      }
+    ],
+    "education": {
+      "degree": "S1 Teknik Elektro — Sistem Kontrol",
+      "institution": "Universitas & Tahun Lulus (TODO)",
+      "bridge": "Pola pikir sistem dari teori kontrol umpan balik — stabilitas, trade-off, dan pengukuran — mendasari cara saya merancang layanan software dan mengevaluasi model machine learning."
+    },
+    "notesHeading": "Catatan terbaru",
+    "notesEmpty": "Catatan teknis akan tampil di sini setelah diterbitkan.",
+    "viewAllNotes": "Lihat semua catatan",
+    "ctaHeading": "Punya lowongan atau proyek?",
+    "ctaButton": "Hubungi saya"
+  },
+  "projects": {
+    "eyebrow": "Katalog & Filter",
+    "heading": "Proyek",
+    "filterAria": "Filter proyek berdasarkan domain",
+    "urlSyncNote": "Tersinkron dengan URL (?domain=...)",
+    "coverPlaceholder": "Cover",
+    "coverAnonymous": "Cover anonim",
+    "ndaSuffix": "NDA",
+    "viewCaseStudy": "Lihat studi kasus",
+    "requestNda": "Request NDA walkthrough",
+    "empty": "Belum ada proyek yang cocok dengan domain ini.",
+    "loadError": "Belum dapat memuat daftar proyek saat ini.",
+    "legend": "Kartu \"EN\" = terjemahan ID belum ada, tampil bahasa utama dengan penanda. Kartu putus-putus = proyek klien berstatus RESTRICTED (NDA)."
+  },
+  "projectDetail": {
+    "breadcrumbRoot": "Proyek",
+    "repoLink": "Repo GitHub",
+    "demoLink": "Live demo",
+    "tocTitle": "Isi",
+    "diagramPlaceholder": "Gambar/diagram utama",
+    "architecturePlaceholder": "Diagram arsitektur",
+    "sections": {
+      "context": "Konteks & Masalah",
+      "architecture": "Arsitektur / Keputusan Teknis",
+      "tradeoffs": "Trade-off",
+      "results": "Hasil / Metrik"
+    },
+    "restrictedBadge": "RESTRICTED · NDA",
+    "restrictedTitle": "Ringkasan proyek anonim",
+    "restrictedNote": "Detail studi kasus, metrik, tautan repo, dan live demo tidak ditampilkan karena berada di bawah NDA. Ajukan sesi walkthrough privat untuk berdiskusi lebih lanjut.",
+    "ctaHeading": "Butuh solusi serupa?",
+    "ctaButton": "Diskusikan proyek"
+  },
+  "notes": {
+    "eyebrow": "Catatan Teknis",
+    "heading": "Catatan",
+    "readMore": "Baca catatan",
+    "empty": "Belum ada catatan teknis yang diterbitkan.",
+    "loadError": "Belum dapat memuat daftar catatan saat ini."
+  },
+  "contact": {
+    "eyebrow": "Inquiry & Brief",
+    "heading": "Kontak & project brief",
+    "nameLabel": "Nama",
+    "namePlaceholder": "Nama lengkap Anda",
+    "emailLabel": "Email",
+    "emailPlaceholder": "email@contoh.com",
+    "categoryLabel": "Kategori",
+    "categories": {
+      "hiring": "Hiring",
+      "freelance": "Freelance Project",
+      "nda": "NDA Request"
+    },
+    "budgetLabel": "Estimasi budget / timeline (opsional)",
+    "budgetPlaceholder": "Mis. 2–4 minggu atau rentang budget",
+    "messageLabel": "Pesan",
+    "messagePlaceholder": "Ceritakan kebutuhan lowongan, ruang lingkup proyek, atau permintaan NDA.",
+    "messageCount": "{count} / 2000",
+    "ndaProjectLabel": "Proyek yang diminta: {slug}",
+    "clearProject": "Hapus",
+    "websiteLabel": "Website",
+    "submit": "Kirim",
+    "submitting": "Mengirim...",
+    "antiSpamNote": "Dilindungi honeypot dan rate limit di server (5/jam).",
+    "successTitle": "Pesan diterima",
+    "successBody": "Terima kasih telah menghubungi. Pesan Anda sudah tersimpan dan akan segera saya tanggapi.",
+    "sendAnother": "Kirim pesan lain",
+    "directTitle": "Langsung",
+    "directEmailFallback": "Email kontak (TODO)",
+    "responseTime": "Perkiraan waktu balasan (TODO)",
+    "privacyLinkPrefix": "Pelajari pengelolaan data inquiry di ",
+    "privacyLinkText": "Kebijakan Privasi"
   },
   "pages": {
-    "home": {
-      "eyebrow": "Kerangka Fase 4",
-      "title": "Software Engineering, Data Science, dan Sistem Kontrol",
-      "description": "Fondasi portofolio dwibahasa sudah aktif dengan token desain, routing, i18n, klien API, dan fallback snapshot cold start."
-    },
-    "projects": {
-      "eyebrow": "Katalog",
-      "title": "Proyek",
-      "description": "Katalog proyek dan filter domain tersinkron URL akan dibangun pada Fase 5."
-    },
-    "projectDetail": {
-      "eyebrow": "Studi Kasus",
-      "title": "Detail Proyek",
-      "description": "Struktur studi kasus dan varian NDA walkthrough akan dibangun pada Fase 5."
-    },
-    "notes": {
-      "eyebrow": "Catatan Teknis",
-      "title": "Catatan",
-      "description": "Daftar catatan teknis terpublikasi akan dibangun pada Fase 5."
-    },
-    "noteDetail": {
-      "eyebrow": "Catatan Teknis",
-      "title": "Detail Catatan",
-      "description": "Pembaca Markdown tersanitasi akan dibangun pada Fase 5."
-    },
-    "contact": {
-      "eyebrow": "Kontak",
-      "title": "Kontak & Project Brief",
-      "description": "Form inquiry dengan validasi klien/server dan UX cold start akan dibangun pada Fase 5."
-    },
     "privacy": {
       "eyebrow": "Privasi",
       "title": "Kebijakan Privasi",
