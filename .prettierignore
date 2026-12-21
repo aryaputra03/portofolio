@@ -1,0 +1,7 @@
+dist
+node_modules
+coverage
+design
+docs
+src/data/snapshot.generated.json
+package-lock.json

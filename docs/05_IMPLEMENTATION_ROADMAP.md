@@ -439,24 +439,24 @@ portfolio-api/
 
 ### Tugas
 
-- [ ] **P4-T01 — Scaffold Vite + React + TypeScript + Tailwind** `[S]` • Ref: Tech Stack §1
-  ESLint, Prettier, Vitest, aliran impor `@/`.
-- [ ] **P4-T02 — Terapkan design tokens dan komponen dasar** `[M]` • Ref: Desain
-  Palet, font, radius, gradien dari bagian Referensi Desain; komponen Button, Card, Chip, Tag, Field, SectionHeading.
-- [ ] **P4-T03 — Routing dengan prefix bahasa (bergantung D2)** `[M]` • Ref: FR-01, FR-05, NFR-02
-  React Router, `/` mengarah ke bahasa pilihan, halaman 404, lazy route untuk `/lab` dan `/admin`.
-- [ ] **P4-T04 — Lapisan i18n** `[M]` • Ref: FR-04, FR-05, FR-13
-  Kamus EN/ID, hook `useLocale`, toggle yang mempertahankan query string dan isian form, simpan ke `localStorage`, pesan validasi dwibahasa.
-- [ ] **P4-T05 — Klien API** `[M]` • Ref: 04 §5
-  Parsing envelope, kelas galat berdasarkan `error.code`, timeout, retry/backoff sesuai 04 §5.4, `credentials: include` + CSRF untuk admin. Tipe TypeScript dari kontrak.
-- [ ] **P4-T06 — Snapshot data dan indikator cold start** `[M]` • Ref: NFR-03, 03 §3
-  Snapshot JSON dibuat saat build (hanya field publik), fallback bila API lambat, komponen status "Menghubungkan ke server API...".
-- [ ] **P4-T07 — Konfigurasi Vercel** `[S]` • Ref: 04 §5.3
-  `vercel.json`: rewrite `/api/v1/:path*` dan `/sanctum/:path*` ke Laravel, fallback SPA, variabel `SITE_URL`.
-- [ ] **P4-T08 — Layout global** `[M]` • Ref: NFR-08, NFR-11
-  Nav, footer, toggle `EN`/`ID`, skip link, gaya fokus, analitik privacy-first.
+- [x] **P4-T01 — Scaffold Vite + React + TypeScript + Tailwind** `[S]` • Ref: Tech Stack §1
+  React 19, Vite 6, TypeScript 5.8, Tailwind CSS v4 (`@tailwindcss/vite`), ESLint 9, Prettier 3, Vitest 3 + Testing Library, alias impor `@/`, workflow CI `.github/workflows/ci.yml`.
+- [x] **P4-T02 — Terapkan design tokens dan komponen dasar** `[M]` • Ref: Desain
+  `src/styles/index.css` (`@theme` dari `design/DESIGN_TOKENS.md`, gradien, skip-link, `:focus-visible`, `prefers-reduced-motion`); komponen `Button`/`ButtonLink` (`buttonStyles.ts`), `Card`, `Chip`, `Tag`, `Field`/`Input`/`Textarea`/`Select`, `SectionHeading`.
+- [x] **P4-T03 — Routing dengan prefix bahasa (bergantung D2)** `[M]` • Ref: FR-01, FR-05, NFR-02
+  `src/router.tsx`: `/` mengarahkan dari `localStorage` → `navigator.languages` → `en`; redirect path lama tanpa prefix (`/projects`, `/notes`, `/lab`, `/contact`, `/privacy`); halaman 404; lazy chunk terpisah (`React.lazy`) untuk `/en/lab` (`LabPage`) dan `/admin/*` (`AdminPlaceholderPage`).
+- [x] **P4-T04 — Lapisan i18n** `[M]` • Ref: FR-04, FR-05, FR-13
+  Kamus `locales/en.json` & `locales/id.json`, `LocaleProvider` + `useLocale` + `context.ts`, penyimpanan `portfolio_locale_v1` di `localStorage`, sinkronisasi `<html lang>`, toggle yang mempertahankan query string (`?domain=`) dan state form aktif (parameterized `/:locale` tanpa `key={locale}`).
+- [x] **P4-T05 — Klien API** `[M]` • Ref: 04 §5
+  `src/lib/api/types.ts` (diturunkan dari `api-contract/openapi.yaml` v1.2.0), `errors.ts` (`ApiError` + terjemahan dwibahasa `error.code`), `client.ts` (timeout 6s GET / 20s mutasi, retry backoff 2s/4s untuk GET publik, tanpa auto-retry pada `429` + parsing `Retry-After`, `credentials: 'include'`, `X-XSRF-TOKEN`, callback `onSlow` 2s), wrapper `endpoints/public.ts` & `endpoints/admin.ts`.
+- [x] **P4-T06 — Snapshot data dan indikator cold start** `[M]` • Ref: NFR-03, 03 §3
+  `scripts/build-snapshot.ts` (allowlist field publik saja, fallback ke `src/data/snapshot.seed.json`), `src/lib/api/snapshot.ts`, dan `ApiStatusNotice.tsx` (`role="status"`, `aria-live="polite"`, `"Menghubungkan ke server API..."` / snapshot notice).
+- [x] **P4-T07 — Konfigurasi Vercel** `[S]` • Ref: 04 §5.3
+  `vercel.json` (rewrite `/api/v1/:path*` dan `/sanctum/:path*` ke host Laravel + fallback SPA + security headers dasar), `.env.example` (`SITE_URL`, `VITE_SITE_URL`, `VITE_API_BASE_URL`, `VITE_API_PROXY_TARGET`, `SNAPSHOT_API_URL`), proxy dev di `vite.config.ts`.
+- [x] **P4-T08 — Layout global** `[M]` • Ref: NFR-08, NFR-11
+  `Header` (responsif mobile menu + Playfair Display logo), `Footer`, `LanguageToggle`, `SkipLink`, `PublicLayout`, dan `AnalyticsHost` (`@vercel/analytics/react` di-defer hanya saat produksi).
 - [ ] **P4-T09 — Deploy pratinjau dan uji end-to-end** `[S]` • Ref: —
-  Panggil `/api/v1/health` lewat proxy dari frontend yang ter-deploy.
+  `TODO(owner)`: ganti `YOUR_BACKEND_HOST_HERE` di `vercel.json` setelah `P1-T10` live, hubungkan repo `portfolio-web` ke Vercel Hobby, lalu verifikasi `GET /api/v1/health` lewat proxy dari pratinjau ter-deploy.
 
 ### Struktur folder fase ini
 
@@ -480,10 +480,10 @@ portfolio-web/
 
 ### Kriteria selesai
 
-- [ ] Shell ter-deploy di Vercel dengan tampilan sesuai token desain.
-- [ ] Toggle bahasa tidak mereset filter atau isian form.
-- [ ] Panggilan API lewat proxy berhasil dari produksi/pratinjau.
-- [ ] Snapshot dan indikator cold start berfungsi saat API dimatikan.
+- [x] Shell build lokal sesuai token desain (deploy pratinjau Vercel menunggu `P4-T09` / `P0-T07`).
+- [x] Toggle bahasa tidak mereset filter atau isian form (teruji di `LocaleContext.test.tsx`).
+- [ ] Panggilan API lewat proxy berhasil dari produksi/pratinjau. *(Proxy dev & `vercel.json` siap; menunggu deploy `P1-T10` & `P4-T09`.)*
+- [x] Snapshot dan indikator cold start tersedia dan teruji (`ApiStatusNotice.test.tsx`, `client.test.ts`, `build-snapshot.ts`).
 
 ---
 

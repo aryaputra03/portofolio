@@ -1,0 +1,108 @@
+{
+  "brand": {
+    "first": "Portfolio",
+    "second": "Owner"
+  },
+  "nav": {
+    "primaryAria": "Primary navigation",
+    "skipToContent": "Skip to main content",
+    "home": "Home",
+    "projects": "Projects",
+    "lab": "Lab",
+    "notes": "Notes",
+    "contact": "Contact",
+    "toggleLabel": "EN | ID",
+    "toggleAria": "Switch language to Indonesian",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu"
+  },
+  "footer": {
+    "copyright": "© Owner Name (TODO)",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "Email",
+    "privacy": "Privacy"
+  },
+  "apiStatus": {
+    "connecting": "Connecting to API server...",
+    "usingSnapshot": "Showing bundled snapshot while the API wakes up.",
+    "retry": "Retry",
+    "dismiss": "Dismiss"
+  },
+  "errors": {
+    "UNAUTHENTICATED": "Authentication required or invalid credentials.",
+    "FORBIDDEN": "You do not have permission to perform this action.",
+    "NOT_FOUND": "The requested resource could not be found.",
+    "CSRF_MISMATCH": "Your security session expired. Please refresh and try again.",
+    "VALIDATION_ERROR": "Please check the highlighted fields and try again.",
+    "RATE_LIMITED": "Too many requests. Please try again in {seconds} seconds.",
+    "RATE_LIMITED_GENERIC": "Too many requests. Please wait before trying again.",
+    "INTERNAL_ERROR": "Something went wrong on the server. Please try again later.",
+    "SERVICE_UNAVAILABLE": "The API server is waking up. Please try again shortly.",
+    "NETWORK_ERROR": "Unable to reach the API server. Please check your connection.",
+    "TIMEOUT": "The server took too long to respond."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "invalidEmail": "Please enter a valid email address.",
+    "minLength": "Must be at least {min} characters.",
+    "maxLength": "Must be at most {max} characters."
+  },
+  "common": {
+    "loading": "Loading...",
+    "backHome": "Back to home",
+    "phaseNotice": "Phase 4 frontend foundation shell — full page content arrives in the next phase."
+  },
+  "pages": {
+    "home": {
+      "eyebrow": "Phase 4 Shell",
+      "title": "Software Engineering, Data Science, and Control Systems",
+      "description": "Bilingual portfolio platform foundation is live with design tokens, routing, i18n, API client, and cold-start snapshot fallback."
+    },
+    "projects": {
+      "eyebrow": "Catalog",
+      "title": "Projects",
+      "description": "Project catalog and URL-synced domain filter will be built in Phase 5."
+    },
+    "projectDetail": {
+      "eyebrow": "Case Study",
+      "title": "Project Detail",
+      "description": "Structured case study view and NDA walkthrough variant will be built in Phase 5."
+    },
+    "notes": {
+      "eyebrow": "Engineering Notes",
+      "title": "Notes",
+      "description": "Published engineering notes list will be built in Phase 5."
+    },
+    "noteDetail": {
+      "eyebrow": "Engineering Note",
+      "title": "Note Detail",
+      "description": "Sanitized Markdown note reader will be built in Phase 5."
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Contact & Project Brief",
+      "description": "Inquiry form with client/server validation and cold-start UX will be built in Phase 5."
+    },
+    "privacy": {
+      "eyebrow": "Privacy",
+      "title": "Privacy Policy",
+      "description": "Bilingual privacy notice based on the 12-month lead retention policy will be finalized in Phase 8."
+    },
+    "lab": {
+      "eyebrow": "Interactive Lab (Lazy-loaded)",
+      "title": "Lab",
+      "description": "Token bucket rate limiter and ML threshold explorer simulations will be built in Phase 6."
+    },
+    "admin": {
+      "eyebrow": "Admin (Lazy-loaded)",
+      "title": "Admin Panel",
+      "description": "Single-admin login, bilingual CMS, inquiry inbox, and backup exports will be built in Phase 7."
+    },
+    "notFound": {
+      "eyebrow": "404",
+      "title": "Page not found",
+      "description": "The page you are looking for does not exist or has moved."
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-12-21T00:00:00Z",
+  "source": "seed",
+  "projects": [
+    {
+      "id": 1,
+      "slug": "placeholder-software-platform",
+      "domain": "software-engineering",
+      "status": "public",
+      "is_featured": true,
+      "year": 2026,
+      "tech_stack": ["PHP", "Laravel", "React", "PostgreSQL"],
+      "cover_image_url": null,
+      "translations": {
+        "en": {
+          "title": "[PLACEHOLDER] Sample Software Engineering Platform",
+          "summary": "Placeholder snapshot item used while the API wakes up. Replace with real project data."
+        },
+        "id": {
+          "title": "[PLACEHOLDER] Contoh Platform Rekayasa Perangkat Lunak",
+          "summary": "Item snapshot placeholder saat server API sedang bangun. Ganti dengan data proyek asli."
+        }
+      }
+    },
+    {
+      "id": 2,
+      "slug": "placeholder-data-science-model",
+      "domain": "data-science",
+      "status": "public",
+      "is_featured": true,
+      "year": 2026,
+      "tech_stack": ["Python", "scikit-learn", "FastAPI"],
+      "cover_image_url": null,
+      "translations": {
+        "en": {
+          "title": "[PLACEHOLDER] Sample Prediction Pipeline (EN only)",
+          "summary": "Placeholder item without ID translation to exercise FR-06 fallback."
+        }
+      }
+    },
+    {
+      "id": 3,
+      "slug": "placeholder-control-system-nda",
+      "domain": "control-systems",
+      "status": "restricted",
+      "is_featured": true,
+      "year": 2025,
+      "tech_stack": ["MATLAB", "Python"],
+      "cover_image_url": null,
+      "translations": {
+        "en": {
+          "title": "[PLACEHOLDER] Process Control Optimisation (NDA)",
+          "summary": "Anonymous placeholder summary for a restricted client project."
+        },
+        "id": {
+          "title": "[PLACEHOLDER] Optimasi Sistem Kontrol Proses (NDA)",
+          "summary": "Ringkasan anonim placeholder untuk proyek klien terbatas."
+        }
+      }
+    }
+  ],
+  "notes": [],
+  "settings": {
+    "cv": null,
+    "profile": null
+  }
+}

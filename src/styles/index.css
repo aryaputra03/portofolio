@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Color palette — extracted from design/DESIGN_TOKENS.md */
+  --color-bg-page: #100e17;
+  --color-bg-surface: #1a1827;
+  --color-bg-surface-alt: #221f36;
+  --color-bg-input: #14121c;
+  --color-bg-tag: #2a2450;
+
+  --color-border-subtle: #25223a;
+  --color-border-card: #2a2740;
+  --color-border-control: #3a3660;
+  --color-border-placeholder: #4a4570;
+  --color-border-secondary-btn: #7c63ff;
+
+  --color-text-primary: #edebf5;
+  --color-text-nav: #cfcbe3;
+  --color-text-muted: #a7a3b8;
+  --color-text-tag: #b9abff;
+  --color-text-accent: #9c8cff;
+
+  --color-brand-rose: #f0587a;
+  --color-brand-violet: #8f7bff;
+  --color-grad-start: #cf3358;
+  --color-grad-end: #5b3df0;
+
+  /* Typography */
+  --font-sans: 'Spline Sans', system-ui, -apple-system, sans-serif;
+  --font-logo: 'Playfair Display', Georgia, serif;
+
+  /* Radii */
+  --radius-card: 10px;
+  --radius-control: 6px;
+  --radius-chip: 12px;
+  --radius-tag: 4px;
+  --radius-heading-icon: 5px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--color-text-accent);
+  }
+
+  a:hover {
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-violet);
+    outline-offset: 2px;
+  }
+}
+
+.bg-gradient-primary {
+  background-image: linear-gradient(90deg, var(--color-grad-start), var(--color-grad-end));
+}
+
+.bg-gradient-icon {
+  background-image: linear-gradient(135deg, var(--color-grad-start), var(--color-grad-end));
+}
+
+.bg-gradient-card {
+  background-image: linear-gradient(160deg, var(--color-grad-start), var(--color-grad-end));
+}
+
+.text-gradient-highlight {
+  background-image: linear-gradient(90deg, var(--color-brand-rose), var(--color-brand-violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 50;
+  transform: translateY(-200%);
+  border-radius: var(--radius-control);
+  background-color: var(--color-bg-tag);
+  color: #ffffff;
+  padding: 0.625rem 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid var(--color-border-secondary-btn);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,8 +1,8 @@
 # portfolio-web (React + Vite SPA)
 
-Frontend SPA untuk **Personal Engineering Portfolio Platform** (React, Vite, TypeScript, Tailwind CSS, React Router, Vercel Hobby).
+Frontend SPA untuk **Personal Engineering Portfolio Platform** (React 19, Vite 6, TypeScript, Tailwind CSS v4, React Router 7, Vercel Hobby).
 
-Status saat ini: **Fase 0** (persiapan dokumen, ekspor referensi desain, dan kerangka repositori — belum ada kode aplikasi).
+Status saat ini: **Fase 4 selesai di lokal** (`P4-T01`–`P4-T08`); tinggal **`P4-T09`** (deploy pratinjau Vercel & uji proxy `/api/v1/health` ke backend produksi).
 
 ## Dokumen acuan
 
@@ -20,7 +20,31 @@ Referensi visual & token desain tersedia di [`design/`](./design/).
 
 ## Menjalankan lokal
 
-`TODO`: Akan diisi mulai **Fase 4 (`P4-T01` – `P4-T08`)** setelah Vite + React + TypeScript di-scaffold beserta `.env.example` dan `vercel.json`.
+```bash
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Default dev server berjalan di `http://localhost:5173` dan meneruskan `/api/v1/*` serta `/sanctum/*` ke backend Laravel lokal di `http://127.0.0.1:8000` (dapat diubah lewat `VITE_API_PROXY_TARGET`).
+
+## Perintah kualitas & build
+
+```bash
+npm run lint
+npm run format:check
+npm run typecheck
+npm test
+npm run build
+```
+
+`npm run build` menjalankan `scripts/build-snapshot.ts` lebih dulu (mengambil snapshot data publik dari `SNAPSHOT_API_URL` atau fallback ke `src/data/snapshot.seed.json`), lalu `tsc -b && vite build`.
+
+## Deployment Vercel (`P4-T09`)
+
+1. Ganti placeholder `YOUR_BACKEND_HOST_HERE` di [`vercel.json`](./vercel.json) dengan host container Laravel (`Render/Koyeb`) setelah `P1-T10` aktif.
+2. Atur variabel lingkungan di Vercel: `SITE_URL`, `VITE_SITE_URL`, dan opsional `SNAPSHOT_API_URL`.
+3. Setelah deploy pratinjau aktif, verifikasi `GET /api/v1/health` lewat domain frontend (proxy Opsi A).
 
 ## Konvensi singkat
 

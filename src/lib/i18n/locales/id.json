@@ -1,0 +1,108 @@
+{
+  "brand": {
+    "first": "Portfolio",
+    "second": "Pemilik"
+  },
+  "nav": {
+    "primaryAria": "Navigasi utama",
+    "skipToContent": "Langsung ke konten utama",
+    "home": "Beranda",
+    "projects": "Proyek",
+    "lab": "Lab",
+    "notes": "Catatan",
+    "contact": "Kontak",
+    "toggleLabel": "EN | ID",
+    "toggleAria": "Ganti bahasa ke Inggris",
+    "menuOpen": "Buka menu",
+    "menuClose": "Tutup menu"
+  },
+  "footer": {
+    "copyright": "© Nama Pemilik (TODO)",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "Email",
+    "privacy": "Privasi"
+  },
+  "apiStatus": {
+    "connecting": "Menghubungkan ke server API...",
+    "usingSnapshot": "Menampilkan snapshot bawaan saat server API sedang bangun.",
+    "retry": "Coba lagi",
+    "dismiss": "Tutup"
+  },
+  "errors": {
+    "UNAUTHENTICATED": "Autentikasi diperlukan atau kredensial tidak valid.",
+    "FORBIDDEN": "Anda tidak memiliki izin untuk melakukan aksi ini.",
+    "NOT_FOUND": "Resource yang diminta tidak ditemukan.",
+    "CSRF_MISMATCH": "Sesi keamanan berakhir. Muat ulang halaman lalu coba lagi.",
+    "VALIDATION_ERROR": "Periksa kembali isian yang ditandai lalu coba lagi.",
+    "RATE_LIMITED": "Terlalu banyak permintaan. Coba lagi dalam {seconds} detik.",
+    "RATE_LIMITED_GENERIC": "Terlalu banyak permintaan. Tunggu beberapa saat lalu coba lagi.",
+    "INTERNAL_ERROR": "Terjadi kesalahan pada server. Silakan coba lagi nanti.",
+    "SERVICE_UNAVAILABLE": "Server API sedang bangun. Silakan coba lagi sebentar lagi.",
+    "NETWORK_ERROR": "Tidak dapat menghubungi server API. Periksa koneksi Anda.",
+    "TIMEOUT": "Server membutuhkan waktu terlalu lama untuk merespons."
+  },
+  "validation": {
+    "required": "Kolom ini wajib diisi.",
+    "invalidEmail": "Masukkan alamat email yang valid.",
+    "minLength": "Minimal {min} karakter.",
+    "maxLength": "Maksimal {max} karakter."
+  },
+  "common": {
+    "loading": "Memuat...",
+    "backHome": "Kembali ke beranda",
+    "phaseNotice": "Kerangka fondasi frontend Fase 4 — konten lengkap tiap halaman dibangun pada fase berikutnya."
+  },
+  "pages": {
+    "home": {
+      "eyebrow": "Kerangka Fase 4",
+      "title": "Software Engineering, Data Science, dan Sistem Kontrol",
+      "description": "Fondasi portofolio dwibahasa sudah aktif dengan token desain, routing, i18n, klien API, dan fallback snapshot cold start."
+    },
+    "projects": {
+      "eyebrow": "Katalog",
+      "title": "Proyek",
+      "description": "Katalog proyek dan filter domain tersinkron URL akan dibangun pada Fase 5."
+    },
+    "projectDetail": {
+      "eyebrow": "Studi Kasus",
+      "title": "Detail Proyek",
+      "description": "Struktur studi kasus dan varian NDA walkthrough akan dibangun pada Fase 5."
+    },
+    "notes": {
+      "eyebrow": "Catatan Teknis",
+      "title": "Catatan",
+      "description": "Daftar catatan teknis terpublikasi akan dibangun pada Fase 5."
+    },
+    "noteDetail": {
+      "eyebrow": "Catatan Teknis",
+      "title": "Detail Catatan",
+      "description": "Pembaca Markdown tersanitasi akan dibangun pada Fase 5."
+    },
+    "contact": {
+      "eyebrow": "Kontak",
+      "title": "Kontak & Project Brief",
+      "description": "Form inquiry dengan validasi klien/server dan UX cold start akan dibangun pada Fase 5."
+    },
+    "privacy": {
+      "eyebrow": "Privasi",
+      "title": "Kebijakan Privasi",
+      "description": "Halaman privasi dwibahasa sesuai kebijakan retensi lead 12 bulan akan difinalisasi pada Fase 8."
+    },
+    "lab": {
+      "eyebrow": "Lab Interaktif (Lazy-loaded)",
+      "title": "Lab",
+      "description": "Simulasi rate limiter token bucket dan threshold explorer ML akan dibangun pada Fase 6."
+    },
+    "admin": {
+      "eyebrow": "Admin (Lazy-loaded)",
+      "title": "Panel Admin",
+      "description": "Login single-admin, CMS dwibahasa, inbox inquiry, dan ekspor backup akan dibangun pada Fase 7."
+    },
+    "notFound": {
+      "eyebrow": "404",
+      "title": "Halaman tidak ditemukan",
+      "description": "Halaman yang Anda cari tidak tersedia atau telah dipindahkan."
+    }
+  }
+}
