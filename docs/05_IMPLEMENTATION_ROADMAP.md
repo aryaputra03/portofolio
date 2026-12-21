@@ -380,26 +380,26 @@ portfolio-api/
 
 ### Tugas
 
-- [ ] **P3-T01 — Login admin dengan Sanctum SPA** `[M]` • Ref: FR-15, NFR-04, NFR-05
-  `GET /sanctum/csrf-cookie`, `POST /admin/login` (throttle 5 gagal/15 menit per IP+email, pesan generik 401), `POST /admin/logout`, `GET /admin/me`.
-- [ ] **P3-T02 — CRUD proyek admin** `[L]` • Ref: FR-16
-  index (filter `status`, `domain`, `trashed`), store dengan `translations` bersarang, show, update (upsert per `locale`), destroy (soft), restore.
-- [ ] **P3-T03 — Validasi bersyarat proyek** `[M]` • Ref: FR-09, 04 §7.2
-  `public` wajib `context`, `architecture`, `tradeoffs`, `results` (EN); `restricted` wajib `restricted_summary`; slug kebab-case unik termasuk yang terhapus; URL `https`; `published_at` otomatis.
-- [ ] **P3-T04 — Ubah status dan urutan** `[S]` • Ref: FR-16
-  `PATCH /projects/{id}/status`; `PUT /projects/reorder` dalam satu transaksi. Daftarkan route `reorder` sebelum `/{id}`.
-- [ ] **P3-T05 — CRUD catatan admin** `[M]` • Ref: FR-16
-  Pola sama dengan proyek, tanpa status `restricted` dan tanpa reorder.
-- [ ] **P3-T06 — Manajemen inquiry** `[M]` • Ref: FR-17
-  List dengan filter, pencarian, paginasi; detail; `PATCH` status dan `internal_notes`; soft delete.
-- [ ] **P3-T07 — Pengaturan situs** `[S]` • Ref: FR-02
-  `GET /admin/settings`, `PUT /admin/settings/{key}` dengan validasi struktur `cv` dan `profile`.
-- [ ] **P3-T08 — Ekspor data** `[S]` • Ref: NFR-07
-  `GET /admin/export/{resource}` JSON; CSV untuk `inquiries`.
-- [ ] **P3-T09 — Pemicu rebuild situs (bergantung D1)** `[M]` • Ref: NFR-09
-  Setelah konten publik berubah, panggil deploy hook Vercel dengan debounce. Lewati jika D1 memilih Vercel Function.
-- [ ] **P3-T10 — Test keamanan admin** `[M]` • Ref: NFR-04, NFR-05
-  Semua rute `/admin/*` menolak tanpa sesi (401) dan tanpa CSRF (419); throttle login; validasi status.
+- [x] **P3-T01 — Login admin dengan Sanctum SPA** `[M]` • Ref: FR-15, NFR-04, NFR-05
+  `Admin\AuthController` + `LoginRequest`: `/sanctum/csrf-cookie`, `POST /admin/login` (throttle 5 percobaan gagal/15 menit per `ip_hash`+email dengan key ter-hash, `429 RATE_LIMITED` + `Retry-After`, pesan generik `401 Invalid credentials.`, cookie `HttpOnly` + `SameSite=Lax`), `POST /admin/logout` (`204`), `GET /admin/me`.
+- [x] **P3-T02 — CRUD proyek admin** `[L]` • Ref: FR-16
+  `Admin\ProjectController` & `Admin\ProjectResource` (tanpa penyaringan `restricted`): index (filter `status`, `domain`, `trashed=only`, paginasi), store (transaksi + `translations`), show, update (upsert per `locale`), destroy (soft), restore.
+- [x] **P3-T03 — Validasi bersyarat proyek** `[M]` • Ref: FR-09, 04 §7.2
+  `SaveProjectRequest` & pengecekan di `updateStatus`: `public` wajib `context`/`architecture`/`tradeoffs`/`results` (EN); `restricted` wajib `restricted_summary` (EN); slug kebab-case unik termasuk soft-delete; URL `https`; `published_at` terisi otomatis saat pertama kali keluar dari `draft`.
+- [x] **P3-T04 — Ubah status dan urutan** `[S]` • Ref: FR-16
+  `PATCH /projects/{id}/status`; `PUT /projects/reorder` dalam satu transaksi, didaftarkan sebelum `/{id}` (`->whereNumber('id')`).
+- [x] **P3-T05 — CRUD catatan admin** `[M]` • Ref: FR-16
+  `Admin\NoteController`, `SaveNoteRequest`, `UpdateNoteStatusRequest`, `Admin\NoteResource` sesuai aturan Addendum v1.1 §5 (`draft`/`public`, tanpa reorder).
+- [x] **P3-T06 — Manajemen inquiry** `[M]` • Ref: FR-17
+  `Admin\InquiryController` & `Admin\InquiryResource` (tanpa `ip_hash`, dengan ringkasan proyek terkait): filter `category`/`status`, pencarian `q` dengan wildcard `%`/`_` ter-escape (`ilike` di PostgreSQL), paginasi, `PATCH` status & `internal_notes`, soft delete.
+- [x] **P3-T07 — Pengaturan situs** `[S]` • Ref: FR-02
+  `Admin\SettingController` & `UpdateSettingRequest`: `GET /admin/settings`, `PUT /admin/settings/{key}` (allowlist `cv`, `profile` via `whereIn` → key asing `404`; validasi struktur URL `https`).
+- [x] **P3-T08 — Ekspor data** `[S]` • Ref: NFR-07
+  `Admin\ExportController` & `ExportService`: `GET /admin/export/{resource}` JSON (`projects`, `notes`, `inquiries`, `settings`, termasuk soft-delete) & CSV khusus `inquiries` dengan proteksi *formula injection* (`=`, `+`, `-`, `@`, `\t`, `\r`).
+- [x] **P3-T09 — Pemicu rebuild situs (bergantung D1)** `[M]` • Ref: NFR-09
+  `SiteRebuildTrigger`: dipanggil saat konten publik (`projects`/`notes`/`settings`) berubah, debounce 60 detik via `Cache::add`, kegagalan dicatat warning tanpa URL secret dan tidak menggagalkan mutasi admin.
+- [x] **P3-T10 — Test keamanan admin** `[M]` • Ref: NFR-04, NFR-05
+  `AdminSecurityTest` (401 di 24 rute admin, CSRF 419 aktif, generic 401, lockout 5 gagal/15 menit, lifecycle login/me/logout), `ProjectAdminTest`, `NoteAdminTest`, `InquiryAdminTest`, `SettingAndExportTest` (47/47 lulus di SQLite & PostgreSQL 16.15).
 
 ### Struktur folder fase ini
 
@@ -421,9 +421,9 @@ portfolio-api/
 
 ### Kriteria selesai
 
-- [ ] Seluruh endpoint 04 §6.2–6.3 lulus test.
-- [ ] Tidak ada rute mutasi yang dapat dipanggil tanpa sesi admin.
-- [ ] Ekspor JSON/CSV menghasilkan berkas valid.
+- [x] Seluruh endpoint 04 §6.2–6.3 lulus test (47/47 di SQLite & PostgreSQL 16.15).
+- [x] Tidak ada rute mutasi yang dapat dipanggil tanpa sesi admin (`AdminSecurityTest` memeriksa seluruh 24 rute terproteksi + CSRF 419).
+- [x] Ekspor JSON/CSV menghasilkan berkas valid (CSV khusus `inquiries`, terproteksi formula injection).
 
 ### Catatan
 
