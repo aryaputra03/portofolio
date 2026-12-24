@@ -13,11 +13,11 @@ export function RateLimiterStaticSummary() {
 
   return (
     <Card className="flex min-w-0 flex-col gap-3">
-      <h3 className="m-0 text-[16px] font-semibold text-text-primary">
+      <h3 className="font-heading m-0 text-[18px] font-semibold text-text-primary">
         {t('lab.rateLimiter.staticTitle')}
       </h3>
-      <p className="m-0 text-[13px] text-text-muted">{t('lab.rateLimiter.staticScenario')}</p>
-      <p className="m-0 rounded-[6px] border border-border-card bg-bg-input px-3 py-2 font-mono text-[12px] text-text-tag">
+      <p className="m-0 text-[13.5px] text-text-muted">{t('lab.rateLimiter.staticScenario')}</p>
+      <p className="m-0 rounded-[8px] border border-border-card bg-bg-input px-3.5 py-2.5 font-mono text-[12px] text-text-tag">
         {t('lab.rateLimiter.staticFormula')}
       </p>
 
@@ -39,9 +39,15 @@ export function RateLimiterStaticSummary() {
                   <td className="py-2 pr-3 text-text-primary">
                     {t(`lab.rateLimiter.${scenario.key}`)}
                   </td>
-                  <td className="py-2 pr-3 font-mono text-text-primary">{result.totalAccepted}</td>
-                  <td className="py-2 pr-3 font-mono text-brand-rose">{result.totalRejected}</td>
-                  <td className="py-2 font-mono text-text-muted">{result.avgLatencyMs}</td>
+                  <td className="py-2 pr-3 font-mono text-text-primary tabular-nums">
+                    {result.totalAccepted}
+                  </td>
+                  <td className="py-2 pr-3 font-mono text-brand-rose tabular-nums">
+                    {result.totalRejected}
+                  </td>
+                  <td className="py-2 font-mono text-text-muted tabular-nums">
+                    {result.avgLatencyMs}
+                  </td>
                 </tr>
               );
             })}

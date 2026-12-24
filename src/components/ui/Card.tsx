@@ -2,12 +2,13 @@ import type { HTMLAttributes, ReactNode } from 'react';
 
 export type CardVariant = 'default' | 'highlight' | 'restricted';
 
-const BASE_CLASSES = 'rounded-[10px] p-[18px]';
+const BASE_CLASSES = 'rounded-[12px] p-5';
 
 const VARIANT_CLASSES: Record<CardVariant, string> = {
   default: 'border border-border-card bg-bg-surface text-text-primary',
-  highlight: 'bg-gradient-card border-0 text-white',
-  restricted: 'border border-dashed border-border-placeholder bg-bg-surface text-text-primary',
+  highlight:
+    'border border-border-secondary-btn/45 bg-gradient-card text-text-primary shadow-[0_1px_0_0_rgba(96,165,250,0.22)_inset]',
+  restricted: 'border border-dashed border-border-placeholder bg-bg-surface/80 text-text-primary',
 };
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {

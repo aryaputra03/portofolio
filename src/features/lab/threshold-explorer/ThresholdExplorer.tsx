@@ -33,7 +33,7 @@ export function ThresholdExplorer() {
   return (
     <Card className="flex min-w-0 flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h3 className="m-0 text-[16px] font-semibold text-text-primary">
+        <h3 className="font-heading m-0 text-[18px] font-semibold text-text-primary">
           {t('lab.threshold.title')}
         </h3>
         <p className="m-0 text-[13px] text-text-muted">{t('lab.threshold.subtitle')}</p>
@@ -50,7 +50,7 @@ export function ThresholdExplorer() {
         onChange={setThreshold}
       />
 
-      <div className="rounded-[10px] border border-border-card bg-bg-input p-3">
+      <div className="rounded-[8px] border border-border-card bg-bg-input p-3.5">
         <svg
           role="img"
           aria-label={t('lab.threshold.chartAria')}
@@ -63,7 +63,7 @@ export function ThresholdExplorer() {
             y1={CHART_HEIGHT - PAD_BOTTOM}
             x2={CHART_WIDTH}
             y2={CHART_HEIGHT - PAD_BOTTOM}
-            stroke="#3A3660"
+            stroke="#303A52"
             strokeWidth="1"
           />
           {HISTOGRAM.map((bin, idx) => {
@@ -78,8 +78,9 @@ export function ThresholdExplorer() {
                   width={halfBar}
                   height={negH}
                   rx="2"
-                  fill="#7C63FF"
-                  fillOpacity="0.8"
+                  fill="#3B82F6"
+                  fillOpacity="0.82"
+                  className="lab-bar"
                 />
                 <rect
                   x={x + halfBar + 2}
@@ -87,8 +88,9 @@ export function ThresholdExplorer() {
                   width={halfBar}
                   height={posH}
                   rx="2"
-                  fill="#F0587A"
-                  fillOpacity="0.85"
+                  fill="#34D399"
+                  fillOpacity="0.88"
+                  className="lab-bar"
                 />
               </g>
             );
@@ -98,46 +100,55 @@ export function ThresholdExplorer() {
             y1="2"
             x2={thresholdX}
             y2={CHART_HEIGHT - PAD_BOTTOM}
-            stroke="#FFFFFF"
+            stroke="#F1F5F9"
             strokeWidth="2"
             strokeDasharray="4 3"
+            className="lab-threshold-line"
           />
         </svg>
 
-        <div className="flex flex-wrap items-center gap-4 pt-1 text-[12px] text-text-muted">
+        <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-[11.5px] text-text-muted">
           <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-sm bg-[#7C63FF]" />
+            <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-sm bg-[#3B82F6]" />
             {t('lab.threshold.legendNegative')}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-sm bg-[#F0587A]" />
+            <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-sm bg-[#34D399]" />
             {t('lab.threshold.legendPositive')}
           </span>
         </div>
       </div>
 
       <div aria-live="polite" aria-atomic="true" className="grid grid-cols-2 gap-2">
-        <div className="flex h-[60px] flex-col items-center justify-center rounded-[8px] border border-border-secondary-btn/70 bg-bg-surface-alt">
-          <span className="text-[11px] font-semibold text-text-tag">{t('lab.threshold.tp')}</span>
-          <strong data-testid="cm-tp" className="font-mono text-[18px] text-white">
+        <div className="flex h-[64px] flex-col items-center justify-center rounded-[8px] border border-brand-signal/45 bg-bg-surface-alt">
+          <span className="font-mono text-[11px] font-semibold text-brand-signal">
+            {t('lab.threshold.tp')}
+          </span>
+          <strong data-testid="cm-tp" className="font-mono text-[18px] text-white tabular-nums">
             {metrics.tp}
           </strong>
         </div>
-        <div className="flex h-[60px] flex-col items-center justify-center rounded-[8px] border border-dashed border-brand-rose/70 bg-bg-surface-alt">
-          <span className="text-[11px] font-semibold text-brand-rose">{t('lab.threshold.fp')}</span>
-          <strong data-testid="cm-fp" className="font-mono text-[18px] text-white">
+        <div className="flex h-[64px] flex-col items-center justify-center rounded-[8px] border border-dashed border-brand-rose/65 bg-bg-surface-alt">
+          <span className="font-mono text-[11px] font-semibold text-brand-rose">
+            {t('lab.threshold.fp')}
+          </span>
+          <strong data-testid="cm-fp" className="font-mono text-[18px] text-white tabular-nums">
             {metrics.fp}
           </strong>
         </div>
-        <div className="flex h-[60px] flex-col items-center justify-center rounded-[8px] border border-dashed border-brand-rose/70 bg-bg-surface-alt">
-          <span className="text-[11px] font-semibold text-brand-rose">{t('lab.threshold.fn')}</span>
-          <strong data-testid="cm-fn" className="font-mono text-[18px] text-white">
+        <div className="flex h-[64px] flex-col items-center justify-center rounded-[8px] border border-dashed border-brand-rose/65 bg-bg-surface-alt">
+          <span className="font-mono text-[11px] font-semibold text-brand-rose">
+            {t('lab.threshold.fn')}
+          </span>
+          <strong data-testid="cm-fn" className="font-mono text-[18px] text-white tabular-nums">
             {metrics.fn}
           </strong>
         </div>
-        <div className="flex h-[60px] flex-col items-center justify-center rounded-[8px] border border-border-secondary-btn/70 bg-bg-surface-alt">
-          <span className="text-[11px] font-semibold text-text-tag">{t('lab.threshold.tn')}</span>
-          <strong data-testid="cm-tn" className="font-mono text-[18px] text-white">
+        <div className="flex h-[64px] flex-col items-center justify-center rounded-[8px] border border-border-secondary-btn/55 bg-bg-surface-alt">
+          <span className="font-mono text-[11px] font-semibold text-text-tag">
+            {t('lab.threshold.tn')}
+          </span>
+          <strong data-testid="cm-tn" className="font-mono text-[18px] text-white tabular-nums">
             {metrics.tn}
           </strong>
         </div>

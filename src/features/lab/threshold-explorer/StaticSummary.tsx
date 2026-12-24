@@ -13,11 +13,11 @@ export function ThresholdStaticSummary() {
 
   return (
     <Card className="flex min-w-0 flex-col gap-3">
-      <h3 className="m-0 text-[16px] font-semibold text-text-primary">
+      <h3 className="font-heading m-0 text-[18px] font-semibold text-text-primary">
         {t('lab.threshold.staticTitle')}
       </h3>
-      <p className="m-0 text-[13px] text-text-muted">{t('lab.threshold.staticScenario')}</p>
-      <p className="m-0 rounded-[6px] border border-border-card bg-bg-input px-3 py-2 font-mono text-[12px] text-text-tag">
+      <p className="m-0 text-[13.5px] text-text-muted">{t('lab.threshold.staticScenario')}</p>
+      <p className="m-0 rounded-[8px] border border-border-card bg-bg-input px-3.5 py-2.5 font-mono text-[12px] text-text-tag">
         {t('lab.threshold.staticFormula')}
       </p>
 
@@ -36,12 +36,16 @@ export function ThresholdStaticSummary() {
               const m = evaluateThreshold(SAMPLE_DATA, th);
               return (
                 <tr key={th} className="border-b border-border-subtle last:border-b-0">
-                  <td className="py-2 pr-3 font-mono text-text-primary">{th.toFixed(2)}</td>
-                  <td className="py-2 pr-3 font-mono text-text-primary">
+                  <td className="py-2 pr-3 font-mono text-text-primary tabular-nums">
+                    {th.toFixed(2)}
+                  </td>
+                  <td className="py-2 pr-3 font-mono text-text-primary tabular-nums">
                     {m.precision.toFixed(2)}
                   </td>
-                  <td className="py-2 pr-3 font-mono text-text-primary">{m.recall.toFixed(2)}</td>
-                  <td className="py-2 font-mono text-text-tag">{m.f1.toFixed(2)}</td>
+                  <td className="py-2 pr-3 font-mono text-text-primary tabular-nums">
+                    {m.recall.toFixed(2)}
+                  </td>
+                  <td className="py-2 font-mono text-text-tag tabular-nums">{m.f1.toFixed(2)}</td>
                 </tr>
               );
             })}

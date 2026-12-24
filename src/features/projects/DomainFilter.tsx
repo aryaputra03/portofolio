@@ -18,25 +18,30 @@ export function DomainFilter({ active, onChange }: DomainFilterProps) {
   const { t } = useLocale();
 
   return (
-    <div
-      role="group"
-      aria-label={t('projects.filterAria')}
-      className="flex flex-wrap items-center gap-2.5"
-    >
-      {FILTER_OPTIONS.map((option) => {
-        const isSelected = active === option;
-        return (
-          <Button
-            key={option}
-            variant={isSelected ? 'primary' : 'secondary'}
-            aria-pressed={isSelected}
-            onClick={() => onChange(option)}
-          >
-            {t(`domains.${option}`)}
-          </Button>
-        );
-      })}
-      <span className="text-[13px] text-text-muted">{t('projects.urlSyncNote')}</span>
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-border-card bg-bg-surface p-2">
+      <div
+        role="group"
+        aria-label={t('projects.filterAria')}
+        className="flex flex-wrap items-center gap-1.5"
+      >
+        {FILTER_OPTIONS.map((option) => {
+          const isSelected = active === option;
+          return (
+            <Button
+              key={option}
+              variant={isSelected ? 'primary' : 'ghost'}
+              aria-pressed={isSelected}
+              onClick={() => onChange(option)}
+              className="min-h-[38px] px-3.5 py-2 text-[12.5px]"
+            >
+              {t(`domains.${option}`)}
+            </Button>
+          );
+        })}
+      </div>
+      <span className="px-2 font-mono text-[11.5px] text-text-muted">
+        {t('projects.urlSyncNote')}
+      </span>
     </div>
   );
 }

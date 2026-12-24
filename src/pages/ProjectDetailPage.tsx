@@ -142,31 +142,37 @@ export function ProjectDetailPage() {
 
     return (
       <section className="flex flex-col pb-6">
-        <div className="flex flex-col gap-3 border-b border-border-subtle pb-8">
-          <p className="m-0 text-[13px] text-text-muted">
-            <Link to={localizedPath('/projects')} className="no-underline hover:underline">
-              {t('projectDetail.breadcrumbRoot')}
-            </Link>{' '}
-            / <span>{localized.value.title}</span>
-          </p>
+        <div className="relative -mx-4 border-b border-border-subtle px-4 pb-8 sm:-mx-8 sm:px-8">
+          <div
+            aria-hidden="true"
+            className="bg-swiss-grid pointer-events-none absolute inset-0 -top-8 mask-[radial-gradient(ellipse_70%_90%_at_25%_20%,#000_30%,transparent_100%)]"
+          />
+          <div className="relative flex flex-col gap-3">
+            <p className="m-0 font-mono text-[12px] text-text-muted">
+              <Link to={localizedPath('/projects')} className="no-underline hover:underline">
+                {t('projectDetail.breadcrumbRoot')}
+              </Link>{' '}
+              / <span>{localized.value.title}</span>
+            </p>
 
-          <h1 className="m-0 text-[28px] font-semibold leading-[1.2] text-text-primary sm:text-[34px]">
-            {localized.value.title}
-          </h1>
+            <h1 className="font-heading m-0 text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-text-primary sm:text-[38px]">
+              {localized.value.title}
+            </h1>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
-            <Tag>{`${t(`domains.${project.domain}`)} · ${t('projects.ndaSuffix')}`}</Tag>
-            {localized.isFallback ? (
-              <Chip title={t('common.fallbackTitle')}>{t('common.fallbackBadge')}</Chip>
-            ) : null}
-            {project.year ? <Chip>{project.year}</Chip> : null}
-            {project.tech_stack.map((tech) => (
-              <Chip key={tech}>{tech}</Chip>
-            ))}
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <Tag>{`${t(`domains.${project.domain}`)} · ${t('projects.ndaSuffix')}`}</Tag>
+              {localized.isFallback ? (
+                <Chip title={t('common.fallbackTitle')}>{t('common.fallbackBadge')}</Chip>
+              ) : null}
+              {project.year ? <Chip>{project.year}</Chip> : null}
+              {project.tech_stack.map((tech) => (
+                <Chip key={tech}>{tech}</Chip>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="pt-6">
+        <div className="pt-8">
           <RestrictedNotice
             slug={project.slug}
             restrictedSummary={localized.value.restricted_summary}
@@ -187,47 +193,53 @@ export function ProjectDetailPage() {
 
   return (
     <section className="flex flex-col pb-6">
-      <div className="flex flex-col gap-3 border-b border-border-subtle pb-8">
-        <p className="m-0 text-[13px] text-text-muted">
-          <Link to={localizedPath('/projects')} className="no-underline hover:underline">
-            {t('projectDetail.breadcrumbRoot')}
-          </Link>{' '}
-          / <span>{localized.value.title}</span>
-        </p>
+      <div className="relative -mx-4 border-b border-border-subtle px-4 pb-8 sm:-mx-8 sm:px-8">
+        <div
+          aria-hidden="true"
+          className="bg-swiss-grid pointer-events-none absolute inset-0 -top-8 mask-[radial-gradient(ellipse_70%_90%_at_25%_20%,#000_30%,transparent_100%)]"
+        />
+        <div className="relative flex flex-col gap-3">
+          <p className="m-0 font-mono text-[12px] text-text-muted">
+            <Link to={localizedPath('/projects')} className="no-underline hover:underline">
+              {t('projectDetail.breadcrumbRoot')}
+            </Link>{' '}
+            / <span>{localized.value.title}</span>
+          </p>
 
-        <h1 className="m-0 text-[28px] font-semibold leading-[1.2] text-text-primary sm:text-[34px]">
-          {localized.value.title}
-        </h1>
+          <h1 className="font-heading m-0 text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-text-primary sm:text-[38px]">
+            {localized.value.title}
+          </h1>
 
-        <div className="flex flex-wrap items-center gap-2.5 pt-1">
-          <Tag>{t(`domains.${project.domain}`)}</Tag>
-          {localized.isFallback ? (
-            <Chip title={t('common.fallbackTitle')}>{t('common.fallbackBadge')}</Chip>
-          ) : null}
-          {project.year ? <Chip>{project.year}</Chip> : null}
-          {project.tech_stack.map((tech) => (
-            <Chip key={tech}>{tech}</Chip>
-          ))}
-          {repoUrl ? (
-            <a
-              href={repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClasses('secondary', 'py-1.5 text-[12px]')}
-            >
-              {t('projectDetail.repoLink')}
-            </a>
-          ) : null}
-          {demoUrl ? (
-            <a
-              href={demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClasses('secondary', 'py-1.5 text-[12px]')}
-            >
-              {t('projectDetail.demoLink')}
-            </a>
-          ) : null}
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <Tag>{t(`domains.${project.domain}`)}</Tag>
+            {localized.isFallback ? (
+              <Chip title={t('common.fallbackTitle')}>{t('common.fallbackBadge')}</Chip>
+            ) : null}
+            {project.year ? <Chip>{project.year}</Chip> : null}
+            {project.tech_stack.map((tech) => (
+              <Chip key={tech}>{tech}</Chip>
+            ))}
+            {repoUrl ? (
+              <a
+                href={repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClasses('secondary', 'min-h-[34px] py-1.5 text-[12px]')}
+              >
+                {t('projectDetail.repoLink')}
+              </a>
+            ) : null}
+            {demoUrl ? (
+              <a
+                href={demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClasses('secondary', 'min-h-[34px] py-1.5 text-[12px]')}
+              >
+                {t('projectDetail.demoLink')}
+              </a>
+            ) : null}
+          </div>
         </div>
       </div>
 

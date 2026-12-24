@@ -232,7 +232,7 @@ export function ProjectsAdminPage() {
                         type="checkbox"
                         checked={project.is_featured}
                         onChange={() => toggleFeatured(project.id)}
-                        className="h-3.5 w-3.5 accent-[#7c63ff]"
+                        className="h-3.5 w-3.5 accent-brand-cobalt"
                       />
                       {t('admin.projects.featured')}
                     </label>

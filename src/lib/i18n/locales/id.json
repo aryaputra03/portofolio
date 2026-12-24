@@ -21,7 +21,8 @@
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "email": "Email",
-    "privacy": "Privasi"
+    "privacy": "Privasi",
+    "navAria": "Navigasi footer"
   },
   "apiStatus": {
     "connecting": "Menghubungkan ke server API...",
@@ -79,6 +80,21 @@
     "linkedin": "LinkedIn",
     "discussProject": "Diskusikan proyek Anda",
     "photoPlaceholder": "Foto profil (TODO)",
+    "disciplinePreview": {
+      "exploreLink": "Filter proyek",
+      "software": {
+        "metric": "REST · SPA · SQL",
+        "caption": "API terpisah, antarmuka bertipe ketat, dan latensi terukur."
+      },
+      "data": {
+        "metric": "P / R · F1 · Pipeline",
+        "caption": "Model yang dapat diulang, evaluasi jujur, dan trade-off jelas."
+      },
+      "control": {
+        "metric": "Step · Stabilitas · Loop",
+        "caption": "Pola pikir umpan balik untuk keandalan sistem."
+      }
+    },
     "featuredHeading": "Proyek unggulan",
     "viewAllProjects": "Lihat semua proyek",
     "skillsHeading": "Keahlian",
@@ -101,6 +117,7 @@
       }
     ],
     "education": {
+      "eyebrow": "Kontrol → Software",
       "degree": "S1 Teknik Elektro — Sistem Kontrol",
       "institution": "Universitas & Tahun Lulus (TODO)",
       "bridge": "Pola pikir sistem dari teori kontrol umpan balik — stabilitas, trade-off, dan pengukuran — mendasari cara saya merancang layanan software dan mengevaluasi model machine learning."

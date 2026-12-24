@@ -117,7 +117,7 @@ export function MarkdownView({ content, className = '' }: MarkdownViewProps) {
       blocks.push(
         <pre
           key={`code-${blockIdx++}`}
-          className="overflow-x-auto rounded-[10px] border border-border-card bg-bg-input p-4 font-mono text-[13px] leading-relaxed text-text-primary"
+          className="overflow-x-auto rounded-[8px] border border-border-card bg-bg-input p-4 font-mono text-[13px] leading-relaxed text-text-primary"
         >
           <code>{codeLines.join('\n')}</code>
         </pre>,
@@ -133,13 +133,16 @@ export function MarkdownView({ content, className = '' }: MarkdownViewProps) {
       const key = `h-${blockIdx++}`;
       if (level === 2) {
         blocks.push(
-          <h3 key={key} className="m-0 pt-2 text-[19px] font-semibold text-white">
+          <h3 key={key} className="font-heading m-0 pt-2 text-[20px] font-semibold text-white">
             {renderInline(text, key)}
           </h3>,
         );
       } else {
         blocks.push(
-          <h4 key={key} className="m-0 pt-1 text-[16px] font-semibold text-text-primary">
+          <h4
+            key={key}
+            className="font-heading m-0 pt-1 text-[16.5px] font-semibold text-text-primary"
+          >
             {renderInline(text, key)}
           </h4>,
         );

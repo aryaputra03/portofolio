@@ -232,7 +232,7 @@ export function NoteEditorForm({
               className="font-mono text-[13px]"
             />
           ) : (
-            <div className="min-h-[240px] rounded-[6px] border-[1.5px] border-border-control bg-bg-input p-4">
+            <div className="min-h-[240px] rounded-[8px] border border-border-control bg-bg-input p-4">
               {current.body.trim() ? (
                 <MarkdownView content={current.body} />
               ) : (

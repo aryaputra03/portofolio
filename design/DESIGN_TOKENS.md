@@ -1,104 +1,73 @@
-# Design Tokens — Referensi Visual Portofolio v1.0
+# Design Tokens — Dark Bento + Swiss Grid (Redesain v1.1 via `uupm`)
 
-Diekstrak langsung dari bundel wireframe [Wireframe Portofolio v1.0.html](./html/Wireframe%20Portofolio%20v1.0.html) dan lampiran [05_IMPLEMENTATION_ROADMAP.md](../docs/05_IMPLEMENTATION_ROADMAP.md). Digunakan pada Fase 4 (`P4-T02`).
+Menggantikan tema dark violet-rose awal sesuai keputusan pemilik (`D8` di [decisions.md](../docs/decisions.md)). Dihasilkan dari panduan skill **`ui-ux-pro-max` (`uupm`)** dengan kombinasi gaya `Dark Mode (OLED)` + `Bento Box Grid` + `Minimalism & Swiss Style`.
 
-> **Catatan:** Tema bersifat gelap (*dark-only*) pada v1.0. Halaman `/admin`, `/notes`, `/privacy`, `404`, dan tata letak mobile (360 px) belum ada di wireframe — gunakan token dan pola komponen yang sama.
+> **Cakupan tahap 1:** Design System (`src/styles/index.css`, komponen UI dasar), `Header` / `LanguageToggle` / `Footer`, dan seluruh section **Beranda (`/`)**. Halaman lain (`/projects`, `/notes`, `/lab`, `/contact`, `/privacy`, `/admin`) otomatis mewarisi token warna, tipografi, dan komponen UI baru.
 
 ---
 
-## 1. Palet Warna
+## 1. Palet Warna (WCAG 2.1 AA Terverifikasi)
 
-| Token | Hex | Penggunaan |
-|-------|-----|------------|
-| `--bg-page` | `#100E17` | Latar utama halaman |
-| `--bg-surface` | `#1A1827` | Permukaan kartu & box (`.b`) |
-| `--bg-surface-alt` | `#221F36` | Chip (`.chip`) & placeholder (`.ph`) |
-| `--bg-input` | `#14121C` | Input, select, textarea |
-| `--bg-tag` | `#2A2450` | Latar tag/label domain (`.t`) |
-| `--border-subtle` | `#25223A` | Garis pemisah section & navbar |
-| `--border-card` | `#2A2740` | Border kartu (`.b`) |
-| `--border-control` | `#3A3660` | Border chip & input |
-| `--border-placeholder` | `#4A4570` | Border putus-putus placeholder (`.ph`) |
-| `--border-secondary-btn` | `#7C63FF` | Outline tombol sekunder (`.btn`) |
-| `--text-primary` | `#EDEBF5` | Teks isi & label |
-| `--text-nav` | `#CFCBE3` | Tautan navigasi & teks chip |
-| `--text-muted` | `#A7A3B8` | Teks sekunder / keterangan (`.m`) |
-| `--text-tag` | `#B9ABFF` | Teks tag (`.t`) |
-| `--text-accent` | `#9C8CFF` | Tautan & aksen teks |
-| `--brand-rose` | `#F0587A` | Kata pertama logo (`Playfair Display`) & awal gradien teks |
-| `--brand-violet` | `#8F7BFF` | Akhir gradien teks sorotan |
-| `--grad-start` | `#CF3358` | Awal gradien primer (tombol, ikon `h2`, blob foto, kartu unggulan 1) |
-| `--grad-end` | `#5B3DF0` | Akhir gradien primer |
+| Token | Hex | Peran |
+|-------|-----|-------|
+| `--color-bg-page` | `#090B10` | Latar halaman utama |
+| `--color-bg-surface` | `#10141D` | Permukaan kartu & bento tile |
+| `--color-bg-surface-alt` | `#171C28` | Chip, segmented control aktif, placeholder |
+| `--color-bg-input` | `#0D1017` | Input, select, textarea |
+| `--color-bg-tag` | `#14233F` | Latar tag domain |
+| `--color-border-subtle` | `#1D2332` | Garis pemisah section & navbar |
+| `--color-border-card` | `#232B3D` | Border kartu |
+| `--color-border-control` | `#303A52` | Border chip & kontrol |
+| `--color-border-placeholder` | `#465371` | Border putus-putus (`restricted` / placeholder) |
+| `--color-border-secondary-btn` | `#4D7CFE` | Aksen outline tombol/kartu highlight |
+| `--color-text-primary` | `#F1F5F9` | Teks utama |
+| `--color-text-nav` | `#CBD5E1` | Navigasi & chip |
+| `--color-text-muted` | `#94A3B8` | Teks sekunder / keterangan |
+| `--color-text-tag` | `#93C5FD` | Teks tag |
+| `--color-text-accent` | `#7CA7FF` | Tautan & aksen teks |
+| `--color-brand-cobalt` | `#2563EB` | Fill CTA primer (hover: `#1D4ED8`) |
+| `--color-brand-signal` | `#34D399` | Indikator ketersediaan, nomor indeks, aksen sistem |
+| `--color-brand-rose` | `#F87171` | Status galat / validasi / destruktif |
 
-### Gradien
+### Verifikasi Rasio Kontras
 
-- **Tombol primer (`.btn.p`):** `linear-gradient(90deg, #CF3358, #5B3DF0)`
-- **Ikon judul `h2::before` & blob foto profil:** `linear-gradient(135deg, #CF3358, #5B3DF0)`
-- **Kartu proyek unggulan pertama (`.hl`):** `linear-gradient(160deg, #CF3358, #5B3DF0)`
-- **Teks sorotan (`.gt`):** `linear-gradient(90deg, #F0587A, #8F7BFF)` dengan `background-clip: text`
+| Pasangan | Rasio | Status |
+|----------|-------|--------|
+| `#F1F5F9` di atas `#090B10` | `17.97:1` | AAA |
+| `#F1F5F9` di atas `#10141D` | `16.82:1` | AAA |
+| `#CBD5E1` di atas `#171C28` | `11.47:1` | AAA |
+| `#94A3B8` di atas `#10141D` | `7.19:1` | AAA |
+| `#94A3B8` di atas `#171C28` | `6.64:1` | AA+ |
+| `#93C5FD` di atas `#14233F` | `8.68:1` | AAA |
+| `#7CA7FF` di atas `#10141D` | `7.75:1` | AAA |
+| `#34D399` di atas `#10141D` | `9.58:1` | AAA |
+| `#F87171` di atas `#10141D` | `6.66:1` | AA+ |
+| `#FFFFFF` di atas `#2563EB` (CTA primer) | `5.17:1` | AA |
+| `#FFFFFF` di atas `#1D4ED8` (CTA hover) | `6.70:1` | AA+ |
+| `#4D7CFE` di atas `#090B10` (border aksen) | `5.28:1` | AA |
 
 ---
 
 ## 2. Tipografi
 
-| Peran | Font Family | Weight | Ukuran (Wireframe 1280 px) |
-|-------|-------------|--------|----------------------------|
-| Isi & judul | `'Spline Sans', system-ui, sans-serif` | 400, 500, 600, 700 | Body `14px` / `1.5`, `h1` hero `38px` (`1.15`), `h1` detail `34px`, `h2` `22px`, `h3` `16px`, nav `13px`, chip `12px`, tag `11px` |
-| Logo saja | `'Playfair Display', Georgia, serif` | 600 | `22px` (kata pertama berwarna `#F0587A`, sisanya `#fff`) |
+| Peran | Font Family | Weight |
+|-------|-------------|--------|
+| Display & Heading (`--font-heading`) | `'Space Grotesk', system-ui, sans-serif` | 500, 600, 700 |
+| Body & UI (`--font-sans`) | `'Archivo', system-ui, sans-serif` | 400, 500, 600, 700 |
+| Tag, Indeks, Tanggal, Metrik (`--font-mono`) | `'JetBrains Mono', ui-monospace, monospace` | 400, 500, 600 |
+
+- Body base: `15px` / `1.6` (`min-h-dvh`, `color-scheme: dark`).
+- Heading memakai tracking `-0.02em` hingga `-0.03em` dan `text-wrap: balance`.
+- Angka indeks (`01`, `02`, `03`), tahun, dan tanggal memakai `tabular-nums`.
 
 ---
 
-## 3. Tata Letak, Spasi & Radius
+## 3. Tata Letak Bento & Swiss Grid
 
-| Elemen | Nilai |
-|--------|-------|
-| Lebar maksimum container (`.w`) | `1180px`, padding horizontal `32px` (sesuaikan untuk mobile 360 px di `P5-T07`) |
-| Padding section (`.sec`) | Vertikal `40px`, border bawah `1px solid #25223A` |
-| Navbar (`.nav`) | Flex gap `26px`, padding vertikal `18px`, border bawah `1px solid #25223A` |
-| Radius kartu & placeholder | `10px` |
-| Radius tombol & input | `6px` |
-| Radius chip | `12px` |
-| Radius tag & ikon `h2` | `4px` (tag), `5px` (ikon `h2`, ukuran `18×18px`) |
-| Foto profil blob | `border-radius: 48% 52% 44% 56% / 52% 44% 56% 48%` |
-| Padding tombol (`.btn`) | `10px 20px`, border `1.5px` |
-| Padding kartu (`.b`) | `18px` |
-| Padding input | `10px`, border `1.5px` |
-| Grid default (`.g`) | Gap `16px` (`repeat(3, 1fr)` untuk proyek unggulan/katalog/keahlian/metrik) |
-
----
-
-## 4. Ciri Khas & Varian Kartu
-
-- Kotak gradien kecil (`18×18px`, radius `5px`) di depan setiap judul `h2`.
-- Foto profil di Hero berbentuk blob bergradien `#CF3358 → #5B3DF0`.
-- Kartu proyek unggulan **pertama** memakai latar gradien penuh (`160deg`) dengan teks & placeholder putih (`rgba(255,255,255,.14)`).
-- Kartu berstatus `restricted` memakai **border putus-putus (`dashed`)** dan tombol *Request NDA walkthrough* tanpa detail sensitif.
-- Kartu tanpa terjemahan `id` menampilkan chip kecil `EN` (FR-06).
-
----
-
-## 5. Verifikasi Kontras WCAG 2.1 AA (Teks Normal ≥ 4,5:1)
-
-Dihitung dengan rumus luminance relatif WCAG:
-
-| Pasangan | Rasio | Status |
-|----------|-------|--------|
-| `#EDEBF5` di atas `#100E17` | `16.23:1` | Lulus (AAA) |
-| `#EDEBF5` di atas `#1A1827` | `14.79:1` | Lulus (AAA) |
-| `#EDEBF5` di atas `#14121C` (input) | `15.71:1` | Lulus (AAA) |
-| `#CFCBE3` di atas `#100E17` (nav) | `12.13:1` | Lulus (AAA) |
-| `#CFCBE3` di atas `#221F36` (chip) | `10.10:1` | Lulus (AAA) |
-| `#A7A3B8` di atas `#100E17` (muted) | `7.81:1` | Lulus (AAA) |
-| `#A7A3B8` di atas `#1A1827` (muted di kartu) | `7.12:1` | Lulus (AAA) |
-| `#A7A3B8` di atas `#221F36` (placeholder) | `6.51:1` | Lulus (AA+) |
-| `#B9ABFF` di atas `#2A2450` (tag) | `7.04:1` | Lulus (AAA) |
-| `#9C8CFF` di atas `#100E17` (tautan) | `6.93:1` | Lulus (AA+) |
-| `#9C8CFF` di atas `#1A1827` (tautan di kartu) | `6.32:1` | Lulus (AA+) |
-| `#F0587A` di atas `#100E17` (logo) | `5.82:1` | Lulus (AA) |
-| `#8F7BFF` di atas `#100E17` (ujung `.gt`) | `5.87:1` | Lulus (AA) |
-| `#7C63FF` di atas `#100E17` (border `.btn`) | `4.64:1` | Lulus (AA) |
-| `#FFFFFF` di atas `#CF3358` (awal gradien) | `4.92:1` | Lulus (AA) |
-| `#FFFFFF` di atas `#9538A4` (tengah gradien) | `6.21:1` | Lulus (AA+) |
-| `#FFFFFF` di atas `#5B3DF0` (akhir gradien) | `6.23:1` | Lulus (AA+) |
-
-> **Catatan:** Pada kartu unggulan pertama (`.hl`), tetap cek rasio kontras tag `.t` (`#B9ABFF` di `#2A2450`), chip, dan placeholder semi-transparan di atas gradien menggunakan axe/Lighthouse pada `P8-T03`.
+- Container maksimum: `1200px` (`px-4 sm:px-8`).
+- Header sticky translucent (`bg-bg-page/85 backdrop-blur-md z-40`), logo ikon SVG monoline + wordmark `Space Grotesk`, pill active nav, segmented toggle `EN | ID`.
+- Hero: grid asimetris 12 kolom (`lg:col-span-7` + `lg:col-span-5`) di atas pola `.bg-swiss-grid` halus; sisi kanan memuat bingkai potret ber-corner-ticks + 3 tile disiplin (`SE`, `DS`, `CS`).
+- Featured Projects: Bento grid 12 kolom (`md:col-span-7/lg:col-span-8` lead card, `md:col-span-5/lg:col-span-4` kartu kedua, `md:col-span-12` kartu ketiga horizontal dengan ikon kunci monoline untuk status `restricted`).
+- Skills: 3 kartu Swiss dengan ikon SVG monoline + indeks `01`–`03`.
+- Journey: grid 12 kolom (`7` linimasa vertikal pengalaman + `5` kartu jembatan pendidikan Kontrol → Software).
+- Interaksi: hover lift halus (`translateY(-2px)`, 200ms) dan active press (`scale-[0.98]`, 150ms), sepenuhnya dinonaktifkan bila `prefers-reduced-motion: reduce`.

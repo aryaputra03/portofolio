@@ -21,7 +21,8 @@
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "email": "Email",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "navAria": "Footer navigation"
   },
   "apiStatus": {
     "connecting": "Connecting to API server...",
@@ -79,6 +80,21 @@
     "linkedin": "LinkedIn",
     "discussProject": "Discuss your project",
     "photoPlaceholder": "Profile photo (TODO)",
+    "disciplinePreview": {
+      "exploreLink": "Filter projects",
+      "software": {
+        "metric": "REST · SPA · SQL",
+        "caption": "Decoupled APIs, type-safe UIs, and predictable latency."
+      },
+      "data": {
+        "metric": "P / R · F1 · Pipelines",
+        "caption": "Reproducible models, clean evaluation, and trade-offs."
+      },
+      "control": {
+        "metric": "Step · Stability · Loop",
+        "caption": "Feedback thinking applied to systems reliability."
+      }
+    },
     "featuredHeading": "Featured projects",
     "viewAllProjects": "View all projects",
     "skillsHeading": "Skills",
@@ -101,6 +117,7 @@
       }
     ],
     "education": {
+      "eyebrow": "Control → Software",
       "degree": "B.Eng. Electrical Engineering — Control Systems",
       "institution": "University & Graduation Year (TODO)",
       "bridge": "Systems thinking from feedback control — stability, trade-offs, and measurement — directly informs how I architect software services and evaluate machine learning models."

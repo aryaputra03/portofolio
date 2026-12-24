@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { buttonClasses } from '@/components/ui/buttonStyles';
-import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Tag } from '@/components/ui/Tag';
 import type { ProjectListItem } from '@/lib/api/types';
 import { useLocale } from '@/lib/i18n/useLocale';
@@ -23,30 +23,62 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const domainLabel = t(`domains.${project.domain}`);
 
   return (
-    <Card
+    <SpotlightCard
       variant={isRestricted ? 'restricted' : 'default'}
-      className="flex min-w-0 flex-col gap-2.5"
+      className="group flex h-full min-w-0 flex-col gap-3.5"
     >
-      {coverUrl ? (
-        <img
-          src={coverUrl}
-          alt={localized.value.title}
-          loading="lazy"
-          className="h-[110px] w-full rounded-[10px] object-cover"
-        />
-      ) : (
-        <div className="flex h-[110px] items-center justify-center rounded-[10px] border-[1.5px] border-dashed border-border-placeholder bg-bg-surface-alt text-center text-[13px] text-text-muted">
-          {isRestricted ? t('projects.coverAnonymous') : t('projects.coverPlaceholder')}
-        </div>
-      )}
+      <div className="overflow-hidden rounded-[8px]">
+        {coverUrl ? (
+          <img
+            src={coverUrl}
+            alt={localized.value.title}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/9] w-full rounded-[8px] border border-border-card object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div className="flex aspect-[16/9] items-center justify-center gap-2 rounded-[8px] border border-dashed border-border-placeholder bg-bg-surface-alt/70 text-center font-mono text-[12px] text-text-muted transition-colors duration-200 group-hover:border-text-accent/50">
+            {isRestricted ? (
+              <svg
+                aria-hidden="true"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 018 0v4" />
+              </svg>
+            ) : null}
+            <span>
+              {isRestricted ? t('projects.coverAnonymous') : t('projects.coverPlaceholder')}
+            </span>
+          </div>
+        )}
+      </div>
 
-      <Tag>{isRestricted ? `${domainLabel} · ${t('projects.ndaSuffix')}` : domainLabel}</Tag>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Tag>{isRestricted ? `${domainLabel} · ${t('projects.ndaSuffix')}` : domainLabel}</Tag>
+        {project.year ? (
+          <span className="font-mono text-[11px] font-medium text-text-muted tabular-nums">
+            {project.year}
+          </span>
+        ) : null}
+      </div>
 
-      <h3 className="m-0 text-[16px] font-semibold text-text-primary">{localized.value.title}</h3>
+      <h3 className="font-heading m-0 text-[18px] font-semibold leading-snug text-text-primary transition-colors group-hover:text-white">
+        {localized.value.title}
+      </h3>
 
-      <p className="m-0 flex-1 text-[13px] text-text-muted">{localized.value.summary}</p>
+      <p className="m-0 flex-1 text-[14px] leading-[1.6] text-text-muted">
+        {localized.value.summary}
+      </p>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-1.5">
         {project.tech_stack.slice(0, 4).map((tech) => (
           <Chip key={tech}>{tech}</Chip>
         ))}
@@ -59,19 +91,33 @@ export function ProjectCard({ project }: ProjectCardProps) {
         {isRestricted ? (
           <Link
             to={localizedPath(`/contact?category=nda&project=${encodeURIComponent(project.slug)}`)}
-            className={buttonClasses('secondary')}
+            className={buttonClasses('secondary', 'w-full sm:w-auto')}
           >
             {t('projects.requestNda')}
           </Link>
         ) : (
           <Link
             to={localizedPath(`/projects/${encodeURIComponent(project.slug)}`)}
-            className="font-medium underline underline-offset-4"
+            className="inline-flex items-center gap-1.5 font-medium text-text-accent no-underline hover:text-white"
           >
-            {t('projects.viewCaseStudy')}
+            <span>{t('projects.viewCaseStudy')}</span>
+            <svg
+              aria-hidden="true"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="transition-transform duration-150 group-hover:translate-x-1"
+            >
+              <path d="M5 12h14m-6-6l6 6-6 6" />
+            </svg>
           </Link>
         )}
       </div>
-    </Card>
+    </SpotlightCard>
   );
 }

@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useParams } from 'react-router-dom';
 import { vi } from 'vitest';
 import { PublicLayout } from '@/components/layout/PublicLayout';
@@ -56,5 +57,14 @@ describe('HomePage (FR-02, FR-03, FR-07)', () => {
       '/en/contact',
     );
     expect(screen.getByText('B.Eng. Electrical Engineering — Control Systems')).toBeInTheDocument();
+
+    // Interactive SE / DS / CS signal preview switcher
+    const dsButton = screen.getByRole('button', { name: /DS/i });
+    await userEvent.click(dsButton);
+    expect(dsButton).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('link', { name: /Filter projects/i })).toHaveAttribute(
+      'href',
+      '/en/projects?domain=data-science',
+    );
   });
 });

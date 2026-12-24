@@ -18,6 +18,7 @@ Dokumen ini mencatat keputusan proyek (termasuk D1–D4 dari Fase 0) serta catat
 | D5 | P0-T06 | Retensi data lead/inquiry maksimal 12 bulan (arsip/hapus setelah > 12 bulan) | Disetujui | 2026-12-21 |
 | D6 | P0-T08 | Sub-repo lokal `portfolio-api/` dan `portfolio-web/` di dalam folder `project/` | Disetujui | 2026-12-21 |
 | D7 | P8 | `docs/nfr-evidence.md` disimpan di `docs/` utama dan disinkronkan ke kedua repo (mengikuti pola D6) | Disetujui | 2026-12-22 |
+| D8 | Redesain | Redesain UI via skill `uupm`: arah **Dark Bento + Swiss Grid**, font `Space Grotesk` + `Archivo` + `JetBrains Mono`; tahap 1 fokus Design System + Header/Footer + Beranda | Disetujui | 2026-12-25 |
 
 ---
 

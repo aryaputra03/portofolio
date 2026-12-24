@@ -30,7 +30,7 @@ export function ApiStatusNotice({
       role="status"
       aria-live="polite"
       className={[
-        'flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-border-card bg-bg-surface px-4 py-2.5 text-[13px] text-text-nav',
+        'flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-brand-cobalt/35 bg-bg-surface px-4 py-2.5 text-[13px] text-text-nav',
         className,
       ]
         .filter(Boolean)

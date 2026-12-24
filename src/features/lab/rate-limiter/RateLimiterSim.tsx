@@ -37,7 +37,7 @@ export function RateLimiterSim() {
   return (
     <Card className="flex min-w-0 flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h3 className="m-0 text-[16px] font-semibold text-text-primary">
+        <h3 className="font-heading m-0 text-[18px] font-semibold text-text-primary">
           {t('lab.rateLimiter.title')}
         </h3>
         <p className="m-0 text-[13px] text-text-muted">{t('lab.rateLimiter.subtitle')}</p>
@@ -73,7 +73,7 @@ export function RateLimiterSim() {
         />
       </div>
 
-      <div className="rounded-[10px] border border-border-card bg-bg-input p-3">
+      <div className="rounded-[8px] border border-border-card bg-bg-input p-3.5">
         <svg
           role="img"
           aria-label={t('lab.rateLimiter.chartAria')}
@@ -86,7 +86,7 @@ export function RateLimiterSim() {
             y1={CHART_HEIGHT - PAD_BOTTOM}
             x2={CHART_WIDTH}
             y2={CHART_HEIGHT - PAD_BOTTOM}
-            stroke="#3A3660"
+            stroke="#303A52"
             strokeWidth="1"
           />
           {result.ticks.map((tick, idx) => {
@@ -104,7 +104,8 @@ export function RateLimiterSim() {
                   width={barWidth}
                   height={acceptedH}
                   rx="2"
-                  fill="#8F7BFF"
+                  fill="#3B82F6"
+                  className="lab-bar"
                 />
                 {rejectedH > 0 ? (
                   <rect
@@ -113,7 +114,8 @@ export function RateLimiterSim() {
                     width={barWidth}
                     height={rejectedH}
                     rx="2"
-                    fill="#F0587A"
+                    fill="#F87171"
+                    className="lab-bar"
                   />
                 ) : null}
               </g>
@@ -121,13 +123,13 @@ export function RateLimiterSim() {
           })}
         </svg>
 
-        <div className="flex flex-wrap items-center gap-4 pt-1 text-[12px] text-text-muted">
+        <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-[11.5px] text-text-muted">
           <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-sm bg-[#8F7BFF]" />
+            <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-sm bg-[#3B82F6]" />
             {t('lab.rateLimiter.legendAccepted')}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-sm bg-[#F0587A]" />
+            <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-sm bg-[#F87171]" />
             {t('lab.rateLimiter.legendRejected')}
           </span>
         </div>

@@ -401,7 +401,7 @@ export function renderPrerenderHtml(
     html = html.replace(/<\/head>/i, `  ${seoBlock}\n  </head>`);
   }
 
-  const fallbackMarkup = `<div id="root"><main style="max-width:720px;margin:0 auto;padding:40px 24px;color:#edebf5;font-family:sans-serif"><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.summary)}</p></main></div>`;
+  const fallbackMarkup = `<div id="root"><main style="max-width:720px;margin:0 auto;padding:40px 24px;color:#f1f5f9;font-family:sans-serif"><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.summary)}</p></main></div>`;
   html = html.replace(/<div\s+id="root"><\/div>/i, fallbackMarkup);
 
   return html;

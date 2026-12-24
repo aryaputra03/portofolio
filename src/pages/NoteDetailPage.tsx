@@ -116,28 +116,34 @@ export function NoteDetailPage() {
   }
 
   return (
-    <article className="flex flex-col gap-6 pb-6">
-      <div className="flex flex-col gap-3 border-b border-border-subtle pb-6">
-        <p className="m-0 text-[13px] text-text-muted">
-          <Link to={localizedPath('/notes')} className="no-underline hover:underline">
-            {t('notes.heading')}
-          </Link>{' '}
-          / <span>{localized.value.title}</span>
-        </p>
-        <Tag>{t('notes.eyebrow')}</Tag>
-        <h1 className="m-0 text-[28px] font-semibold leading-[1.2] text-text-primary sm:text-[34px]">
-          {localized.value.title}
-        </h1>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[13px] text-text-muted">
-            {formatPublishedDate(state.note.published_at, locale)}
-          </span>
-          {state.note.tags.map((tag) => (
-            <Chip key={tag}>{tag}</Chip>
-          ))}
-          {localized.isFallback ? (
-            <Chip title={t('common.fallbackTitle')}>{t('common.fallbackBadge')}</Chip>
-          ) : null}
+    <article className="flex max-w-3xl flex-col gap-6 pb-8">
+      <div className="relative -mx-4 border-b border-border-subtle px-4 pb-6 sm:-mx-8 sm:px-8">
+        <div
+          aria-hidden="true"
+          className="bg-swiss-grid pointer-events-none absolute inset-0 -top-8 mask-[radial-gradient(ellipse_70%_90%_at_25%_20%,#000_30%,transparent_100%)]"
+        />
+        <div className="relative flex flex-col gap-3">
+          <p className="m-0 font-mono text-[12px] text-text-muted">
+            <Link to={localizedPath('/notes')} className="no-underline hover:underline">
+              {t('notes.heading')}
+            </Link>{' '}
+            / <span>{localized.value.title}</span>
+          </p>
+          <Tag>{t('notes.eyebrow')}</Tag>
+          <h1 className="font-heading m-0 text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-text-primary sm:text-[38px]">
+            {localized.value.title}
+          </h1>
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <span className="font-mono text-[12px] text-text-muted tabular-nums">
+              {formatPublishedDate(state.note.published_at, locale)}
+            </span>
+            {state.note.tags.map((tag) => (
+              <Chip key={tag}>{tag}</Chip>
+            ))}
+            {localized.isFallback ? (
+              <Chip title={t('common.fallbackTitle')}>{t('common.fallbackBadge')}</Chip>
+            ) : null}
+          </div>
         </div>
       </div>
 

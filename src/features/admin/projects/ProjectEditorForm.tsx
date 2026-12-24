@@ -328,7 +328,7 @@ export function ProjectEditorForm({
             type="checkbox"
             checked={isFeatured}
             onChange={(e) => setIsFeatured(e.target.checked)}
-            className="h-4 w-4 accent-[#7c63ff]"
+            className="h-4 w-4 accent-brand-cobalt"
           />
           {t('admin.projects.featured')}
         </label>

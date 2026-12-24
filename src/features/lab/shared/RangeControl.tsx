@@ -25,7 +25,7 @@ export function RangeControl({
         <label htmlFor={id} className="font-semibold text-text-primary">
           {label}
         </label>
-        <output htmlFor={id} className="font-mono text-[13px] text-text-tag">
+        <output htmlFor={id} className="font-mono text-[13px] text-text-tag tabular-nums">
           {valueText}
         </output>
       </div>
@@ -38,7 +38,7 @@ export function RangeControl({
         value={value}
         aria-valuetext={valueText}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full cursor-pointer accent-[#7c63ff]"
+        className="w-full cursor-pointer accent-brand-cobalt"
       />
     </div>
   );
