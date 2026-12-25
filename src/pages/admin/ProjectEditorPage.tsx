@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { AdminPageHeader } from '@/features/admin/AdminPageHeader';
+import { AdminStatusBadge } from '@/features/admin/AdminStatusBadge';
 import { ProjectEditorForm } from '@/features/admin/projects/ProjectEditorForm';
 import { createAdminProject, getAdminProject, updateAdminProject } from '@/lib/api/endpoints/admin';
 import { ApiError, translateApiError } from '@/lib/api/errors';
@@ -64,18 +66,21 @@ export function ProjectEditorPage() {
   };
 
   return (
-    <section className="flex flex-col gap-5">
-      <div className="flex flex-col gap-1">
-        <Link to="/admin/projects" className="w-fit text-[13px] no-underline hover:underline">
-          ← {t('admin.common.backToList')}
-        </Link>
-        <h1 className="m-0 text-[28px] font-semibold text-text-primary">
-          {isNew ? t('admin.projects.newProject') : t('admin.projects.editProject')}
-        </h1>
-      </div>
+    <section className="flex flex-col gap-6">
+      <AdminPageHeader
+        eyebrow={t('admin.projects.eyebrow')}
+        title={isNew ? t('admin.projects.newProject') : t('admin.projects.editProject')}
+        backTo="/admin/projects"
+        backLabel={t('admin.common.backToList')}
+        badge={
+          initial ? (
+            <AdminStatusBadge tone={initial.status} label={t(`admin.statuses.${initial.status}`)} />
+          ) : null
+        }
+      />
 
       {loading ? (
-        <p role="status" className="text-text-muted">
+        <p role="status" className="py-6 font-mono text-[13px] text-text-muted">
           {t('common.loading')}
         </p>
       ) : (

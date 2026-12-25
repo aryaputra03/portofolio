@@ -2,6 +2,8 @@ import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Field, Input, Select, Textarea } from '@/components/ui/Field';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { AdminFeedbackBanner } from '@/features/admin/AdminFeedbackBanner';
 import type {
   AdminProject,
   AdminProjectSaveRequest,
@@ -201,153 +203,163 @@ export function ProjectEditorForm({
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       {localError || errorMessage ? (
-        <div
-          role="alert"
-          className="rounded-[10px] border border-brand-rose/60 bg-bg-surface px-4 py-3 text-[13px] text-brand-rose"
-        >
-          {localError ?? errorMessage}
-        </div>
+        <AdminFeedbackBanner kind="err" text={localError ?? errorMessage ?? ''} />
       ) : null}
 
-      <Card className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Field
-          id="proj-slug"
-          label={t('admin.projects.slug')}
-          hint={isPublicSlugChanged ? t('admin.common.slugWarning') : undefined}
-          error={firstError('slug')}
-        >
-          <Input
-            id="proj-slug"
-            value={slug}
-            onChange={(e) => setSlug(e.target.value)}
-            required
-            placeholder="my-project-slug"
-          />
-        </Field>
-
-        <Field id="proj-domain" label={t('admin.projects.domain')} error={firstError('domain')}>
-          <Select
-            id="proj-domain"
-            value={domain}
-            onChange={(e) => setDomain(e.target.value as ProjectDomain)}
-          >
-            <option value="software-engineering">{t('domains.software-engineering')}</option>
-            <option value="data-science">{t('domains.data-science')}</option>
-            <option value="control-systems">{t('domains.control-systems')}</option>
-          </Select>
-        </Field>
-
-        <Field id="proj-status" label={t('admin.projects.status')} error={firstError('status')}>
-          <Select
-            id="proj-status"
-            value={status}
-            onChange={(e) => setStatus(e.target.value as ProjectStatus)}
-          >
-            <option value="draft">{t('admin.statuses.draft')}</option>
-            <option value="public">{t('admin.statuses.public')}</option>
-            <option value="restricted">{t('admin.statuses.restricted')}</option>
-          </Select>
-        </Field>
-
-        <div className="grid grid-cols-2 gap-3">
-          <Field id="proj-year" label={t('admin.projects.year')} error={firstError('year')}>
-            <Input
-              id="proj-year"
-              type="number"
-              min={1990}
-              max={2100}
-              value={year}
-              onChange={(e) => setYear(e.target.value)}
-            />
-          </Field>
+      <Card className="flex flex-col gap-5 p-6">
+        <SectionHeading index="01">{t('admin.projects.metadataSection')}</SectionHeading>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Field
-            id="proj-sort"
-            label={t('admin.projects.sortOrder')}
-            error={firstError('sort_order')}
+            id="proj-slug"
+            label={t('admin.projects.slug')}
+            hint={isPublicSlugChanged ? t('admin.common.slugWarning') : undefined}
+            error={firstError('slug')}
           >
             <Input
-              id="proj-sort"
-              type="number"
-              min={0}
-              value={sortOrder}
-              onChange={(e) => setSortOrder(e.target.value)}
+              id="proj-slug"
+              value={slug}
+              onChange={(e) => setSlug(e.target.value)}
+              required
+              placeholder="my-project-slug"
+              className="font-mono text-[13px]"
             />
           </Field>
-        </div>
 
-        <Field
-          id="proj-tech"
-          label={t('admin.projects.techStack')}
-          error={firstError('tech_stack')}
-          className="md:col-span-2"
-        >
-          <Input
+          <Field id="proj-domain" label={t('admin.projects.domain')} error={firstError('domain')}>
+            <Select
+              id="proj-domain"
+              value={domain}
+              onChange={(e) => setDomain(e.target.value as ProjectDomain)}
+            >
+              <option value="software-engineering">{t('domains.software-engineering')}</option>
+              <option value="data-science">{t('domains.data-science')}</option>
+              <option value="control-systems">{t('domains.control-systems')}</option>
+            </Select>
+          </Field>
+
+          <Field id="proj-status" label={t('admin.projects.status')} error={firstError('status')}>
+            <Select
+              id="proj-status"
+              value={status}
+              onChange={(e) => setStatus(e.target.value as ProjectStatus)}
+            >
+              <option value="draft">{t('admin.statuses.draft')}</option>
+              <option value="public">{t('admin.statuses.public')}</option>
+              <option value="restricted">{t('admin.statuses.restricted')}</option>
+            </Select>
+          </Field>
+
+          <div className="grid grid-cols-2 gap-3">
+            <Field id="proj-year" label={t('admin.projects.year')} error={firstError('year')}>
+              <Input
+                id="proj-year"
+                type="number"
+                min={1990}
+                max={2100}
+                value={year}
+                onChange={(e) => setYear(e.target.value)}
+              />
+            </Field>
+            <Field
+              id="proj-sort"
+              label={t('admin.projects.sortOrder')}
+              error={firstError('sort_order')}
+            >
+              <Input
+                id="proj-sort"
+                type="number"
+                min={0}
+                value={sortOrder}
+                onChange={(e) => setSortOrder(e.target.value)}
+              />
+            </Field>
+          </div>
+
+          <Field
             id="proj-tech"
-            value={techStackRaw}
-            onChange={(e) => setTechStackRaw(e.target.value)}
-            placeholder="PHP, Laravel, React, PostgreSQL"
-          />
-        </Field>
+            label={t('admin.projects.techStack')}
+            error={firstError('tech_stack')}
+            className="md:col-span-2"
+          >
+            <Input
+              id="proj-tech"
+              value={techStackRaw}
+              onChange={(e) => setTechStackRaw(e.target.value)}
+              placeholder="PHP, Laravel, React, PostgreSQL"
+            />
+          </Field>
 
-        <Field id="proj-repo" label={t('admin.projects.repoUrl')} error={firstError('repo_url')}>
-          <Input
-            id="proj-repo"
-            type="url"
-            value={repoUrl}
-            onChange={(e) => setRepoUrl(e.target.value)}
-            placeholder="https://github.com/..."
-          />
-        </Field>
+          <Field id="proj-repo" label={t('admin.projects.repoUrl')} error={firstError('repo_url')}>
+            <Input
+              id="proj-repo"
+              type="url"
+              value={repoUrl}
+              onChange={(e) => setRepoUrl(e.target.value)}
+              placeholder="https://github.com/..."
+            />
+          </Field>
 
-        <Field id="proj-demo" label={t('admin.projects.demoUrl')} error={firstError('demo_url')}>
-          <Input
-            id="proj-demo"
-            type="url"
-            value={demoUrl}
-            onChange={(e) => setDemoUrl(e.target.value)}
-            placeholder="https://..."
-          />
-        </Field>
+          <Field id="proj-demo" label={t('admin.projects.demoUrl')} error={firstError('demo_url')}>
+            <Input
+              id="proj-demo"
+              type="url"
+              value={demoUrl}
+              onChange={(e) => setDemoUrl(e.target.value)}
+              placeholder="https://..."
+            />
+          </Field>
 
-        <Field
-          id="proj-cover"
-          label={t('admin.projects.coverImageUrl')}
-          error={firstError('cover_image_url')}
-        >
-          <Input
+          <Field
             id="proj-cover"
-            type="url"
-            value={coverImageUrl}
-            onChange={(e) => setCoverImageUrl(e.target.value)}
-            placeholder="https://..."
-          />
-        </Field>
+            label={t('admin.projects.coverImageUrl')}
+            error={firstError('cover_image_url')}
+          >
+            <Input
+              id="proj-cover"
+              type="url"
+              value={coverImageUrl}
+              onChange={(e) => setCoverImageUrl(e.target.value)}
+              placeholder="https://..."
+            />
+          </Field>
 
-        <label className="flex cursor-pointer items-center gap-2.5 self-end pb-2.5 font-semibold text-text-primary">
-          <input
-            type="checkbox"
-            checked={isFeatured}
-            onChange={(e) => setIsFeatured(e.target.checked)}
-            className="h-4 w-4 accent-brand-cobalt"
-          />
-          {t('admin.projects.featured')}
-        </label>
+          <label className="flex cursor-pointer items-center gap-2.5 self-end rounded-[8px] border border-border-subtle bg-bg-input px-3.5 py-2.5 font-medium text-text-primary transition-colors hover:border-border-control">
+            <input
+              type="checkbox"
+              checked={isFeatured}
+              onChange={(e) => setIsFeatured(e.target.checked)}
+              className="h-4 w-4 accent-brand-cobalt"
+            />
+            {t('admin.projects.featured')}
+          </label>
+        </div>
       </Card>
 
-      <Card className="flex flex-col gap-4">
-        <div role="tablist" className="flex flex-wrap gap-2 border-b border-border-subtle pb-3">
-          {(['en', 'id'] as const).map((tab) => (
-            <Button
-              key={tab}
-              role="tab"
-              aria-selected={activeTab === tab}
-              variant={activeTab === tab ? 'primary' : 'secondary'}
-              onClick={() => setActiveTab(tab)}
-              className="px-4 py-2 text-[12px]"
-            >
-              {tab === 'en' ? t('admin.common.tabEn') : t('admin.common.tabId')}
-            </Button>
-          ))}
+      <Card className="flex flex-col gap-5 p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
+          <SectionHeading index="02">{t('admin.projects.contentSection')}</SectionHeading>
+          <div
+            role="tablist"
+            className="inline-flex rounded-[8px] border border-border-control bg-bg-input p-0.5"
+          >
+            {(['en', 'id'] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab}
+                onClick={() => setActiveTab(tab)}
+                className={[
+                  'cursor-pointer rounded-[6px] px-3.5 py-1.5 font-mono text-[11.5px] font-medium transition-colors',
+                  activeTab === tab
+                    ? 'bg-brand-cobalt text-white'
+                    : 'text-text-muted hover:text-white',
+                ].join(' ')}
+              >
+                {tab === 'en' ? t('admin.common.tabEn') : t('admin.common.tabId')}
+              </button>
+            ))}
+          </div>
         </div>
 
         <Field
@@ -452,15 +464,34 @@ export function ProjectEditorForm({
           />
         </Field>
 
-        <div className="flex flex-col gap-2.5 pt-2">
+        <div className="flex flex-col gap-3 border-t border-border-subtle pt-4">
           <div className="flex items-center justify-between gap-2">
-            <strong className="text-text-primary">{t('admin.projects.metricsTitle')}</strong>
-            <Button variant="secondary" onClick={addMetric} className="px-3 py-1.5 text-[12px]">
-              {t('admin.projects.addMetric')}
+            <SectionHeading index="03">{t('admin.projects.metricsTitle')}</SectionHeading>
+            <Button
+              variant="secondary"
+              onClick={addMetric}
+              className="gap-1.5 px-3 py-1.5 text-[12px]"
+            >
+              <svg
+                aria-hidden="true"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              <span>{t('admin.projects.addMetric')}</span>
             </Button>
           </div>
           {currentTrans.metrics.map((metric, idx) => (
-            <div key={idx} className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_auto]">
+            <div
+              key={idx}
+              className="grid grid-cols-1 gap-2 rounded-[8px] border border-border-subtle bg-bg-input p-2.5 sm:grid-cols-[1fr_1fr_auto]"
+            >
               <Input
                 aria-label={t('admin.projects.metricLabel')}
                 placeholder={t('admin.projects.metricLabel')}
@@ -472,11 +503,12 @@ export function ProjectEditorForm({
                 placeholder={t('admin.projects.metricValue')}
                 value={metric.value}
                 onChange={(e) => updateMetric(idx, { value: e.target.value })}
+                className="font-mono text-[13px]"
               />
               <Button
                 variant="ghost"
                 onClick={() => removeMetric(idx)}
-                className="px-3 py-2 text-[12px]"
+                className="px-3 py-2 text-[12px] text-brand-rose"
               >
                 {t('admin.projects.removeMetric')}
               </Button>
@@ -485,7 +517,7 @@ export function ProjectEditorForm({
         </div>
       </Card>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="sticky bottom-4 z-20 flex flex-wrap items-center gap-3 rounded-[12px] border border-border-control/80 bg-bg-page/88 px-4 py-3 backdrop-blur-md">
         <Button type="submit" variant="primary" disabled={saving}>
           {saving ? t('admin.common.saving') : t('admin.common.save')}
         </Button>

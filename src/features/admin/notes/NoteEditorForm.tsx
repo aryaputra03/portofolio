@@ -3,6 +3,8 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Field, Input, Select, Textarea } from '@/components/ui/Field';
 import { MarkdownView } from '@/components/ui/MarkdownView';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { AdminFeedbackBanner } from '@/features/admin/AdminFeedbackBanner';
 import type {
   AdminNote,
   AdminNoteSaveRequest,
@@ -107,70 +109,81 @@ export function NoteEditorForm({
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       {localError || errorMessage ? (
-        <div
-          role="alert"
-          className="rounded-[10px] border border-brand-rose/60 bg-bg-surface px-4 py-3 text-[13px] text-brand-rose"
-        >
-          {localError ?? errorMessage}
-        </div>
+        <AdminFeedbackBanner kind="err" text={localError ?? errorMessage ?? ''} />
       ) : null}
 
-      <Card className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Field
-          id="note-slug"
-          label={t('admin.notes.slug')}
-          hint={isPublicSlugChanged ? t('admin.common.slugWarning') : undefined}
-          error={firstError('slug')}
-        >
-          <Input
+      <Card className="flex flex-col gap-5 p-6">
+        <SectionHeading index="01">{t('admin.notes.metadataSection')}</SectionHeading>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Field
             id="note-slug"
-            value={slug}
-            onChange={(e) => setSlug(e.target.value)}
-            required
-            placeholder="my-engineering-note"
-          />
-        </Field>
-
-        <Field id="note-status" label={t('admin.notes.status')} error={firstError('status')}>
-          <Select
-            id="note-status"
-            value={status}
-            onChange={(e) => setStatus(e.target.value as NoteStatus)}
+            label={t('admin.notes.slug')}
+            hint={isPublicSlugChanged ? t('admin.common.slugWarning') : undefined}
+            error={firstError('slug')}
           >
-            <option value="draft">{t('admin.statuses.draft')}</option>
-            <option value="public">{t('admin.statuses.public')}</option>
-          </Select>
-        </Field>
+            <Input
+              id="note-slug"
+              value={slug}
+              onChange={(e) => setSlug(e.target.value)}
+              required
+              placeholder="my-engineering-note"
+              className="font-mono text-[13px]"
+            />
+          </Field>
 
-        <Field
-          id="note-tags"
-          label={t('admin.notes.tags')}
-          error={firstError('tags')}
-          className="md:col-span-2"
-        >
-          <Input
+          <Field id="note-status" label={t('admin.notes.status')} error={firstError('status')}>
+            <Select
+              id="note-status"
+              value={status}
+              onChange={(e) => setStatus(e.target.value as NoteStatus)}
+            >
+              <option value="draft">{t('admin.statuses.draft')}</option>
+              <option value="public">{t('admin.statuses.public')}</option>
+            </Select>
+          </Field>
+
+          <Field
             id="note-tags"
-            value={tagsRaw}
-            onChange={(e) => setTagsRaw(e.target.value)}
-            placeholder="laravel, sanctum, architecture"
-          />
-        </Field>
+            label={t('admin.notes.tags')}
+            error={firstError('tags')}
+            className="md:col-span-2"
+          >
+            <Input
+              id="note-tags"
+              value={tagsRaw}
+              onChange={(e) => setTagsRaw(e.target.value)}
+              placeholder="laravel, sanctum, architecture"
+              className="font-mono text-[13px]"
+            />
+          </Field>
+        </div>
       </Card>
 
-      <Card className="flex flex-col gap-4">
-        <div role="tablist" className="flex flex-wrap gap-2 border-b border-border-subtle pb-3">
-          {(['en', 'id'] as const).map((tab) => (
-            <Button
-              key={tab}
-              role="tab"
-              aria-selected={activeTab === tab}
-              variant={activeTab === tab ? 'primary' : 'secondary'}
-              onClick={() => setActiveTab(tab)}
-              className="px-4 py-2 text-[12px]"
-            >
-              {tab === 'en' ? t('admin.common.tabEn') : t('admin.common.tabId')}
-            </Button>
-          ))}
+      <Card className="flex flex-col gap-5 p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
+          <SectionHeading index="02">{t('admin.notes.contentSection')}</SectionHeading>
+          <div
+            role="tablist"
+            className="inline-flex rounded-[8px] border border-border-control bg-bg-input p-0.5"
+          >
+            {(['en', 'id'] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab}
+                onClick={() => setActiveTab(tab)}
+                className={[
+                  'cursor-pointer rounded-[6px] px-3.5 py-1.5 font-mono text-[11.5px] font-medium transition-colors',
+                  activeTab === tab
+                    ? 'bg-brand-cobalt text-white'
+                    : 'text-text-muted hover:text-white',
+                ].join(' ')}
+              >
+                {tab === 'en' ? t('admin.common.tabEn') : t('admin.common.tabId')}
+              </button>
+            ))}
+          </div>
         </div>
 
         <Field
@@ -205,21 +218,31 @@ export function NoteEditorForm({
             <label htmlFor={`note-body-${activeTab}`} className="font-semibold text-text-primary">
               {t('admin.notes.bodyField')}
             </label>
-            <div className="flex gap-2">
-              <Button
-                variant={bodyMode === 'write' ? 'primary' : 'secondary'}
+            <div className="inline-flex rounded-[8px] border border-border-control bg-bg-input p-0.5">
+              <button
+                type="button"
                 onClick={() => setBodyMode('write')}
-                className="px-3 py-1.5 text-[12px]"
+                className={[
+                  'cursor-pointer rounded-[6px] px-3 py-1.5 font-mono text-[11.5px] font-medium transition-colors',
+                  bodyMode === 'write'
+                    ? 'bg-bg-surface-alt text-white'
+                    : 'text-text-muted hover:text-white',
+                ].join(' ')}
               >
                 {t('admin.notes.writeTab')}
-              </Button>
-              <Button
-                variant={bodyMode === 'preview' ? 'primary' : 'secondary'}
+              </button>
+              <button
+                type="button"
                 onClick={() => setBodyMode('preview')}
-                className="px-3 py-1.5 text-[12px]"
+                className={[
+                  'cursor-pointer rounded-[6px] px-3 py-1.5 font-mono text-[11.5px] font-medium transition-colors',
+                  bodyMode === 'preview'
+                    ? 'bg-bg-surface-alt text-white'
+                    : 'text-text-muted hover:text-white',
+                ].join(' ')}
               >
                 {t('admin.notes.previewTab')}
-              </Button>
+              </button>
             </div>
           </div>
 
@@ -232,7 +255,7 @@ export function NoteEditorForm({
               className="font-mono text-[13px]"
             />
           ) : (
-            <div className="min-h-[240px] rounded-[8px] border border-border-control bg-bg-input p-4">
+            <div className="min-h-[240px] rounded-[8px] border border-border-control bg-bg-input p-5">
               {current.body.trim() ? (
                 <MarkdownView content={current.body} />
               ) : (
@@ -249,7 +272,7 @@ export function NoteEditorForm({
         </div>
       </Card>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="sticky bottom-4 z-20 flex flex-wrap items-center gap-3 rounded-[12px] border border-border-control/80 bg-bg-page/88 px-4 py-3 backdrop-blur-md">
         <Button type="submit" variant="primary" disabled={saving}>
           {saving ? t('admin.common.saving') : t('admin.common.save')}
         </Button>

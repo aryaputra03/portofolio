@@ -345,6 +345,13 @@
   },
   "admin": {
     "brand": "Admin Portofolio",
+    "footer": {
+      "hint": "CMS Lokal · Sinkron ke Vercel lewat npm run sync:static"
+    },
+    "stats": {
+      "total": "Total",
+      "featured": "Unggulan"
+    },
     "nav": {
       "projects": "Proyek",
       "notes": "Catatan",
@@ -396,7 +403,11 @@
       "archived": "Diarsipkan"
     },
     "projects": {
+      "eyebrow": "CMS · Proyek",
       "title": "CMS Proyek",
+      "metadataSection": "Metadata & tautan",
+      "contentSection": "Konten dwibahasa",
+      "dirtyHint": "Urutan atau status unggulan belum disimpan — klik Simpan urutan untuk menyimpan.",
       "newProject": "Proyek baru",
       "editProject": "Ubah proyek",
       "saveOrder": "Simpan urutan",
@@ -429,7 +440,10 @@
       "restrictedRequiredHint": "Wajib diisi saat status Restricted."
     },
     "notes": {
+      "eyebrow": "CMS · Catatan Teknis",
       "title": "CMS Catatan",
+      "metadataSection": "Metadata & tag",
+      "contentSection": "Catatan dwibahasa",
       "newNote": "Catatan baru",
       "editNote": "Ubah catatan",
       "slug": "Slug (kebab-case)",
@@ -443,6 +457,7 @@
       "previewEmpty": "Belum ada konten untuk dipratinjau."
     },
     "inquiries": {
+      "eyebrow": "CMS · Inbox",
       "title": "Inbox Inquiry",
       "searchPlaceholder": "Cari nama atau email...",
       "categoryFilter": "Kategori",
@@ -457,7 +472,12 @@
       "internalNotes": "Catatan internal (privat)"
     },
     "settings": {
+      "eyebrow": "CMS · Konfigurasi",
       "title": "Pengaturan Situs & Backup",
+      "syncTitle": "Sinkron ke Vercel (Mode Statis D9)",
+      "syncHint": "Setelah menyimpan perubahan di CMS lokal ini, jalankan perintah berikut di folder portfolio-web, lalu commit & push untuk memperbarui Vercel.",
+      "copyCommand": "Salin",
+      "copied": "Tersalin",
       "cvTitle": "URL CV PDF (berversi)",
       "profileTitle": "Profil & Ketersediaan",
       "cvEnUrl": "URL CV EN (https://)",

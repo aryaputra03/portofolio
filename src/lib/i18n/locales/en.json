@@ -345,6 +345,13 @@
   },
   "admin": {
     "brand": "Portfolio Admin",
+    "footer": {
+      "hint": "Local CMS · Sync to Vercel with npm run sync:static"
+    },
+    "stats": {
+      "total": "Total",
+      "featured": "Featured"
+    },
     "nav": {
       "projects": "Projects",
       "notes": "Notes",
@@ -396,7 +403,11 @@
       "archived": "Archived"
     },
     "projects": {
+      "eyebrow": "CMS · Projects",
       "title": "Projects CMS",
+      "metadataSection": "Metadata & links",
+      "contentSection": "Bilingual content",
+      "dirtyHint": "Unsaved order or featured changes — click Save order to persist.",
       "newProject": "New project",
       "editProject": "Edit project",
       "saveOrder": "Save order",
@@ -429,7 +440,10 @@
       "restrictedRequiredHint": "Required when status is Restricted."
     },
     "notes": {
+      "eyebrow": "CMS · Engineering Notes",
       "title": "Notes CMS",
+      "metadataSection": "Metadata & tags",
+      "contentSection": "Bilingual note",
       "newNote": "New note",
       "editNote": "Edit note",
       "slug": "Slug (kebab-case)",
@@ -443,6 +457,7 @@
       "previewEmpty": "Nothing to preview yet."
     },
     "inquiries": {
+      "eyebrow": "CMS · Inbox",
       "title": "Inquiry Inbox",
       "searchPlaceholder": "Search name or email...",
       "categoryFilter": "Category",
@@ -457,7 +472,12 @@
       "internalNotes": "Internal notes (private)"
     },
     "settings": {
+      "eyebrow": "CMS · Configuration",
       "title": "Site Settings & Backup",
+      "syncTitle": "Sync to Vercel (Static Mode D9)",
+      "syncHint": "After saving changes in this local CMS, run the command below inside portfolio-web, then commit and push to update Vercel.",
+      "copyCommand": "Copy",
+      "copied": "Copied",
       "cvTitle": "CV PDF URLs (versioned)",
       "profileTitle": "Profile & Availability",
       "cvEnUrl": "CV EN URL (https://)",
