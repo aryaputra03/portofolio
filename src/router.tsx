@@ -49,6 +49,24 @@ function LocaleRouteGuard() {
 }
 
 export function AppRoutes() {
+  const location = useLocation();
+
+  // Route /admin/* before /:locale so React Router never ranks /:locale/projects ahead of /admin/*.
+  if (location.pathname === '/admin' || location.pathname.startsWith('/admin/')) {
+    return (
+      <Routes>
+        <Route
+          path="/admin/*"
+          element={
+            <Suspense fallback={null}>
+              <AdminApp />
+            </Suspense>
+          }
+        />
+      </Routes>
+    );
+  }
+
   return (
     <Routes>
       <Route path="/" element={<RootRedirect />} />
@@ -80,15 +98,6 @@ export function AppRoutes() {
         />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
-
-      <Route
-        path="/admin/*"
-        element={
-          <Suspense fallback={null}>
-            <AdminApp />
-          </Suspense>
-        }
-      />
 
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

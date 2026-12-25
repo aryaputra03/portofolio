@@ -60,4 +60,36 @@ describe('AppRoutes (P4-T03, D2, NFR-02)', () => {
       await screen.findByRole('heading', { level: 1, name: 'Admin Login' }),
     ).toBeInTheDocument();
   });
+
+  it('routes /admin/projects and /admin/notes to AdminApp instead of /:locale 404', async () => {
+    vi.spyOn(adminApi, 'getAdminMe').mockResolvedValue({
+      data: { id: 1, name: 'Owner', email: 'owner@example.com' },
+      meta: { request_id: 'me1' },
+    });
+    vi.spyOn(adminApi, 'listAdminProjects').mockResolvedValue({
+      data: [],
+      meta: { request_id: 'p1', page: 1, per_page: 50, total: 0, last_page: 1 },
+    });
+    vi.spyOn(adminApi, 'listAdminNotes').mockResolvedValue({
+      data: [],
+      meta: { request_id: 'n1', page: 1, per_page: 50, total: 0, last_page: 1 },
+    });
+
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/admin/projects']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Projects CMS' }),
+    ).toBeInTheDocument();
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/admin/notes']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByRole('heading', { level: 1, name: 'Notes CMS' })).toBeInTheDocument();
+  });
 });
