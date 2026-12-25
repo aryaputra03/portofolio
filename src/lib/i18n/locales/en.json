@@ -199,7 +199,11 @@
     "directEmailFallback": "Contact email (TODO)",
     "responseTime": "Typical response time (TODO)",
     "privacyLinkPrefix": "Read how inquiry data is handled in the ",
-    "privacyLinkText": "Privacy Policy"
+    "privacyLinkText": "Privacy Policy",
+    "staticNoticeTitle": "Direct contact only",
+    "staticNoticeBody": "The online form is currently paused while this site runs in static mode. Reach out directly via email, GitHub, or LinkedIn.",
+    "staticEmailCta": "Send email",
+    "staticNdaHint": "Requested NDA walkthrough for: {slug}"
   },
   "seo": {
     "homeTitle": "Portfolio — Software Engineering, Data Science & Control Systems",

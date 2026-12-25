@@ -199,7 +199,11 @@
     "directEmailFallback": "Email kontak (TODO)",
     "responseTime": "Perkiraan waktu balasan (TODO)",
     "privacyLinkPrefix": "Pelajari pengelolaan data inquiry di ",
-    "privacyLinkText": "Kebijakan Privasi"
+    "privacyLinkText": "Kebijakan Privasi",
+    "staticNoticeTitle": "Kontak langsung",
+    "staticNoticeBody": "Formulir online sedang dinonaktifkan sementara karena situs berjalan dalam mode statis. Silakan hubungi langsung melalui email, GitHub, atau LinkedIn.",
+    "staticEmailCta": "Kirim email",
+    "staticNdaHint": "Permintaan NDA walkthrough untuk: {slug}"
   },
   "seo": {
     "homeTitle": "Portofolio — Software Engineering, Data Science & Sistem Kontrol",

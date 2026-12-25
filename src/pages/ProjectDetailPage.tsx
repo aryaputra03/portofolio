@@ -8,7 +8,9 @@ import { CaseStudy } from '@/features/projects/CaseStudy';
 import { RestrictedNotice } from '@/features/projects/RestrictedNotice';
 import { getProjectBySlug } from '@/lib/api/endpoints/public';
 import { ApiError } from '@/lib/api/errors';
+import { getStaticProjectBySlug } from '@/lib/api/snapshot';
 import type { ProjectDetail } from '@/lib/api/types';
+import { isStaticMode } from '@/lib/config/env';
 import { useLocale } from '@/lib/i18n/useLocale';
 import { useSeoMeta } from '@/lib/seo/useSeoMeta';
 import { pickTranslation, safeHttpUrl } from '@/lib/utils/format';
@@ -17,22 +19,45 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 export function ProjectDetailPage() {
   const { slug = '' } = useParams();
   const { locale, t, localizedPath } = useLocale();
+  const staticMode = isStaticMode();
   const [reloadTick, setReloadTick] = useState(0);
   const [state, setState] = useState<{
     project: ProjectDetail | null;
     loading: boolean;
     notFound: boolean;
     notice: ApiNoticeStatus;
-  }>({
-    project: null,
-    loading: true,
-    notFound: false,
-    notice: 'hidden',
+  }>(() => {
+    if (staticMode) {
+      const staticProject = slug ? getStaticProjectBySlug(slug) : null;
+      return {
+        project: staticProject,
+        loading: false,
+        notFound: !staticProject,
+        notice: 'hidden',
+      };
+    }
+    return {
+      project: null,
+      loading: true,
+      notFound: false,
+      notice: 'hidden',
+    };
   });
 
   useEffect(() => {
     if (!slug) {
       setState({ project: null, loading: false, notFound: true, notice: 'hidden' });
+      return;
+    }
+
+    if (staticMode) {
+      const staticProject = getStaticProjectBySlug(slug);
+      setState({
+        project: staticProject,
+        loading: false,
+        notFound: !staticProject,
+        notice: 'hidden',
+      });
       return;
     }
 
@@ -64,7 +89,7 @@ export function ProjectDetailPage() {
       });
 
     return () => controller.abort();
-  }, [slug, reloadTick]);
+  }, [slug, reloadTick, staticMode]);
 
   let seoTitle = t('seo.projectsTitle');
   let seoDescription = t('seo.projectsDescription');

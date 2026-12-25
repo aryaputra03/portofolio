@@ -21,31 +21,39 @@ type SectionId = (typeof SECTION_IDS)[number];
 export function CaseStudy({ title, coverImageUrl, translation }: CaseStudyProps) {
   const { t, localizedPath } = useLocale();
   const coverUrl = safeHttpUrl(coverImageUrl);
-  const [activeSection, setActiveSection] = useState<SectionId>('context');
+  const visibleSections = SECTION_IDS.filter((id) => {
+    if (id === 'results') {
+      return Boolean(translation.results?.trim()) || translation.metrics.length > 0;
+    }
+    return Boolean(translation[id]?.trim());
+  });
+  const sectionKey = visibleSections.join(',');
+  const [activeSection, setActiveSection] = useState<SectionId>(visibleSections[0] ?? 'context');
 
   // Scroll-spy for the sticky Case Study TOC.
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
+    const ids = sectionKey ? (sectionKey.split(',') as SectionId[]) : [];
+    if (typeof IntersectionObserver === 'undefined' || ids.length === 0) {
       return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible?.target.id && SECTION_IDS.includes(visible.target.id as SectionId)) {
+        if (visible?.target.id && ids.includes(visible.target.id as SectionId)) {
           setActiveSection(visible.target.id as SectionId);
         }
       },
       { rootMargin: '-20% 0px -65% 0px', threshold: 0 },
     );
 
-    for (const id of SECTION_IDS) {
+    for (const id of ids) {
       const node = document.getElementById(id);
       if (node) observer.observe(node);
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [sectionKey]);
 
   return (
     <div className="grid grid-cols-1 gap-8 pt-8 lg:grid-cols-[220px_1fr] lg:gap-10">
@@ -55,7 +63,7 @@ export function CaseStudy({ title, coverImageUrl, translation }: CaseStudyProps)
             {t('projectDetail.tocTitle')}
           </strong>
           <nav aria-label={t('projectDetail.tocTitle')} className="flex flex-col gap-1 text-[13px]">
-            {SECTION_IDS.map((id, idx) => {
+            {visibleSections.map((id, idx) => {
               const isActive = activeSection === id;
               return (
                 <a
@@ -97,59 +105,67 @@ export function CaseStudy({ title, coverImageUrl, translation }: CaseStudyProps)
           )}
         </Reveal>
 
-        <Reveal>
-          <section id="context" className="flex scroll-mt-24 flex-col gap-3">
-            <SectionHeading index="01">{t('projectDetail.sections.context')}</SectionHeading>
-            <Card className="p-6">
-              <MarkdownView content={translation.context ?? ''} />
-            </Card>
-          </section>
-        </Reveal>
-
-        <Reveal>
-          <section id="architecture" className="flex scroll-mt-24 flex-col gap-3">
-            <SectionHeading index="02">{t('projectDetail.sections.architecture')}</SectionHeading>
-            <Card className="p-6">
-              <MarkdownView content={translation.architecture ?? ''} />
-            </Card>
-          </section>
-        </Reveal>
-
-        <Reveal>
-          <section id="tradeoffs" className="flex scroll-mt-24 flex-col gap-3">
-            <SectionHeading index="03">{t('projectDetail.sections.tradeoffs')}</SectionHeading>
-            <Card className="p-6">
-              <MarkdownView content={translation.tradeoffs ?? ''} />
-            </Card>
-          </section>
-        </Reveal>
-
-        <Reveal>
-          <section id="results" className="flex scroll-mt-24 flex-col gap-4">
-            <SectionHeading index="04">{t('projectDetail.sections.results')}</SectionHeading>
-            {translation.metrics.length > 0 ? (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                {translation.metrics.map((metric) => (
-                  <SpotlightCard
-                    key={`${metric.label}-${metric.value}`}
-                    variant="highlight"
-                    className="flex flex-col gap-1.5"
-                  >
-                    <strong className="font-mono text-[26px] font-semibold tracking-[-0.02em] text-white tabular-nums">
-                      {metric.value}
-                    </strong>
-                    <span className="text-[13px] text-text-muted">{metric.label}</span>
-                  </SpotlightCard>
-                ))}
-              </div>
-            ) : null}
-            {translation.results ? (
+        {translation.context?.trim() ? (
+          <Reveal>
+            <section id="context" className="flex scroll-mt-24 flex-col gap-3">
+              <SectionHeading index="01">{t('projectDetail.sections.context')}</SectionHeading>
               <Card className="p-6">
-                <MarkdownView content={translation.results} />
+                <MarkdownView content={translation.context} />
               </Card>
-            ) : null}
-          </section>
-        </Reveal>
+            </section>
+          </Reveal>
+        ) : null}
+
+        {translation.architecture?.trim() ? (
+          <Reveal>
+            <section id="architecture" className="flex scroll-mt-24 flex-col gap-3">
+              <SectionHeading index="02">{t('projectDetail.sections.architecture')}</SectionHeading>
+              <Card className="p-6">
+                <MarkdownView content={translation.architecture} />
+              </Card>
+            </section>
+          </Reveal>
+        ) : null}
+
+        {translation.tradeoffs?.trim() ? (
+          <Reveal>
+            <section id="tradeoffs" className="flex scroll-mt-24 flex-col gap-3">
+              <SectionHeading index="03">{t('projectDetail.sections.tradeoffs')}</SectionHeading>
+              <Card className="p-6">
+                <MarkdownView content={translation.tradeoffs} />
+              </Card>
+            </section>
+          </Reveal>
+        ) : null}
+
+        {translation.results?.trim() || translation.metrics.length > 0 ? (
+          <Reveal>
+            <section id="results" className="flex scroll-mt-24 flex-col gap-4">
+              <SectionHeading index="04">{t('projectDetail.sections.results')}</SectionHeading>
+              {translation.metrics.length > 0 ? (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  {translation.metrics.map((metric) => (
+                    <SpotlightCard
+                      key={`${metric.label}-${metric.value}`}
+                      variant="highlight"
+                      className="flex flex-col gap-1.5"
+                    >
+                      <strong className="font-mono text-[26px] font-semibold tracking-[-0.02em] text-white tabular-nums">
+                        {metric.value}
+                      </strong>
+                      <span className="text-[13px] text-text-muted">{metric.label}</span>
+                    </SpotlightCard>
+                  ))}
+                </div>
+              ) : null}
+              {translation.results?.trim() ? (
+                <Card className="p-6">
+                  <MarkdownView content={translation.results} />
+                </Card>
+              ) : null}
+            </section>
+          </Reveal>
+        ) : null}
 
         <Reveal>
           <SpotlightCard

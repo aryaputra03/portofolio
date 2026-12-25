@@ -1,16 +1,22 @@
+import { Link, useSearchParams } from 'react-router-dom';
+import { buttonClasses } from '@/components/ui/buttonStyles';
 import { Card } from '@/components/ui/Card';
+import { Chip } from '@/components/ui/Chip';
 import { Reveal } from '@/components/ui/Reveal';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Tag } from '@/components/ui/Tag';
 import { ContactForm } from '@/features/contact/ContactForm';
 import { usePublicSettingsData } from '@/lib/api/usePublicData';
+import { isStaticMode } from '@/lib/config/env';
 import { useLocale } from '@/lib/i18n/useLocale';
 import { useSeoMeta } from '@/lib/seo/useSeoMeta';
 import { safeHttpUrl } from '@/lib/utils/format';
 
 export function ContactPage() {
-  const { locale, t } = useLocale();
+  const { locale, t, localizedPath } = useLocale();
+  const [searchParams] = useSearchParams();
   const settings = usePublicSettingsData();
+  const staticMode = isStaticMode();
 
   useSeoMeta({
     title: t('seo.contactTitle'),
@@ -26,6 +32,19 @@ export function ContactPage() {
   const githubUrl = safeHttpUrl(settings.profile?.github_url);
   const linkedinUrl = safeHttpUrl(settings.profile?.linkedin_url);
   const availabilityKey = settings.profile?.availability ?? 'open';
+  const requestedProject = searchParams.get('project')?.trim() || null;
+  const requestedCategory = searchParams.get('category')?.trim() || null;
+  const mailtoHref = (() => {
+    if (!email) {
+      return null;
+    }
+    const subject = requestedProject
+      ? `NDA walkthrough request: ${requestedProject}`
+      : requestedCategory === 'hiring'
+        ? 'Hiring inquiry'
+        : 'Project inquiry';
+    return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+  })();
 
   return (
     <section className="flex flex-col gap-6 pb-8">
@@ -45,7 +64,59 @@ export function ContactPage() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.45fr_1fr] lg:gap-10">
         <Reveal>
           <Card className="p-6 sm:p-7">
-            <ContactForm />
+            {staticMode ? (
+              <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-2">
+                  <h2 className="font-heading m-0 text-[22px] font-semibold text-text-primary">
+                    {t('contact.staticNoticeTitle')}
+                  </h2>
+                  <p className="m-0 text-[15px] leading-relaxed text-text-muted">
+                    {t('contact.staticNoticeBody')}
+                  </p>
+                </div>
+
+                {requestedProject ? (
+                  <Chip className="w-fit">
+                    {t('contact.staticNdaHint', { slug: requestedProject })}
+                  </Chip>
+                ) : null}
+
+                <div className="flex flex-wrap gap-3 pt-1">
+                  {mailtoHref ? (
+                    <a href={mailtoHref} className={buttonClasses('primary')}>
+                      {t('contact.staticEmailCta')}
+                    </a>
+                  ) : null}
+                  {githubUrl ? (
+                    <a
+                      href={githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={buttonClasses(mailtoHref ? 'secondary' : 'primary')}
+                    >
+                      {t('home.github')}
+                    </a>
+                  ) : null}
+                  {linkedinUrl ? (
+                    <a
+                      href={linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={buttonClasses('secondary')}
+                    >
+                      {t('home.linkedin')}
+                    </a>
+                  ) : null}
+                </div>
+
+                <p className="m-0 border-t border-border-subtle pt-3 text-[13px] text-text-muted">
+                  {t('contact.privacyLinkPrefix')}
+                  <Link to={localizedPath('/privacy')}>{t('contact.privacyLinkText')}</Link>.
+                </p>
+              </div>
+            ) : (
+              <ContactForm />
+            )}
           </Card>
         </Reveal>
 

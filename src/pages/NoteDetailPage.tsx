@@ -8,7 +8,9 @@ import { Tag } from '@/components/ui/Tag';
 import { MarkdownView } from '@/components/ui/MarkdownView';
 import { getNoteBySlug } from '@/lib/api/endpoints/public';
 import { ApiError } from '@/lib/api/errors';
+import { getStaticNoteBySlug } from '@/lib/api/snapshot';
 import type { NoteDetail } from '@/lib/api/types';
+import { isStaticMode } from '@/lib/config/env';
 import { useLocale } from '@/lib/i18n/useLocale';
 import { useSeoMeta } from '@/lib/seo/useSeoMeta';
 import { formatPublishedDate, pickTranslation } from '@/lib/utils/format';
@@ -17,22 +19,45 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 export function NoteDetailPage() {
   const { slug = '' } = useParams();
   const { locale, t, localizedPath } = useLocale();
+  const staticMode = isStaticMode();
   const [reloadTick, setReloadTick] = useState(0);
   const [state, setState] = useState<{
     note: NoteDetail | null;
     loading: boolean;
     notFound: boolean;
     notice: ApiNoticeStatus;
-  }>({
-    note: null,
-    loading: true,
-    notFound: false,
-    notice: 'hidden',
+  }>(() => {
+    if (staticMode) {
+      const staticNote = slug ? getStaticNoteBySlug(slug) : null;
+      return {
+        note: staticNote,
+        loading: false,
+        notFound: !staticNote,
+        notice: 'hidden',
+      };
+    }
+    return {
+      note: null,
+      loading: true,
+      notFound: false,
+      notice: 'hidden',
+    };
   });
 
   useEffect(() => {
     if (!slug) {
       setState({ note: null, loading: false, notFound: true, notice: 'hidden' });
+      return;
+    }
+
+    if (staticMode) {
+      const staticNote = getStaticNoteBySlug(slug);
+      setState({
+        note: staticNote,
+        loading: false,
+        notFound: !staticNote,
+        notice: 'hidden',
+      });
       return;
     }
 
@@ -64,7 +89,7 @@ export function NoteDetailPage() {
       });
 
     return () => controller.abort();
-  }, [slug, reloadTick]);
+  }, [slug, reloadTick, staticMode]);
 
   const seoLocalized = state.note ? pickTranslation(state.note.translations, locale) : null;
   useSeoMeta({

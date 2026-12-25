@@ -1,14 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build:static",
   "rewrites": [
-    {
-      "source": "/api/v1/:path*",
-      "destination": "https://portofolioapi-gou5jbi4.back4.app/api/v1/:path*"
-    },
-    {
-      "source": "/sanctum/:path*",
-      "destination": "https://portofolioapi-gou5jbi4.back4.app/sanctum/:path*"
-    },
     {
       "source": "/(.*)",
       "destination": "/index.html"

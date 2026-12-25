@@ -3,6 +3,7 @@ import type { ApiNoticeStatus } from '@/components/layout/ApiStatusNotice';
 import { getNotes, getProjects, getPublicSettings } from '@/lib/api/endpoints/public';
 import { getBundledSnapshot } from '@/lib/api/snapshot';
 import type { NoteListItem, ProjectDomain, ProjectListItem, PublicSettings } from '@/lib/api/types';
+import { isStaticMode } from '@/lib/config/env';
 
 function filterSnapshotProjects(
   items: ProjectListItem[],
@@ -32,6 +33,7 @@ export function useProjectsData(
   options: { domain?: ProjectDomain; featured?: boolean } = {},
 ): AsyncPublicResult<ProjectListItem[]> {
   const { domain, featured } = options;
+  const staticMode = isStaticMode();
   const [reloadTick, setReloadTick] = useState(0);
   const [state, setState] = useState<{
     data: ProjectListItem[];
@@ -40,13 +42,18 @@ export function useProjectsData(
   }>(() => ({
     data: filterSnapshotProjects(getBundledSnapshot().projects, domain, featured),
     notice: 'hidden',
-    loading: true,
+    loading: !staticMode,
   }));
 
   useEffect(() => {
-    const controller = new AbortController();
     const fallback = filterSnapshotProjects(getBundledSnapshot().projects, domain, featured);
 
+    if (staticMode) {
+      setState({ data: fallback, notice: 'hidden', loading: false });
+      return;
+    }
+
+    const controller = new AbortController();
     setState({ data: fallback, notice: 'hidden', loading: true });
 
     getProjects(
@@ -72,7 +79,7 @@ export function useProjectsData(
       });
 
     return () => controller.abort();
-  }, [domain, featured, reloadTick]);
+  }, [domain, featured, reloadTick, staticMode]);
 
   const retry = useCallback(() => setReloadTick((n) => n + 1), []);
   const dismissNotice = useCallback(() => setState((prev) => ({ ...prev, notice: 'hidden' })), []);
@@ -81,6 +88,7 @@ export function useProjectsData(
 }
 
 export function useNotesData(): AsyncPublicResult<NoteListItem[]> {
+  const staticMode = isStaticMode();
   const [reloadTick, setReloadTick] = useState(0);
   const [state, setState] = useState<{
     data: NoteListItem[];
@@ -89,12 +97,17 @@ export function useNotesData(): AsyncPublicResult<NoteListItem[]> {
   }>(() => ({
     data: getBundledSnapshot().notes,
     notice: 'hidden',
-    loading: true,
+    loading: !staticMode,
   }));
 
   useEffect(() => {
-    const controller = new AbortController();
     const fallback = getBundledSnapshot().notes;
+    if (staticMode) {
+      setState({ data: fallback, notice: 'hidden', loading: false });
+      return;
+    }
+
+    const controller = new AbortController();
 
     getNotes({
       signal: controller.signal,
@@ -116,7 +129,7 @@ export function useNotesData(): AsyncPublicResult<NoteListItem[]> {
       });
 
     return () => controller.abort();
-  }, [reloadTick]);
+  }, [reloadTick, staticMode]);
 
   const retry = useCallback(() => setReloadTick((n) => n + 1), []);
   const dismissNotice = useCallback(() => setState((prev) => ({ ...prev, notice: 'hidden' })), []);
@@ -125,9 +138,15 @@ export function useNotesData(): AsyncPublicResult<NoteListItem[]> {
 }
 
 export function usePublicSettingsData(): PublicSettings {
+  const staticMode = isStaticMode();
   const [settings, setSettings] = useState<PublicSettings>(() => getBundledSnapshot().settings);
 
   useEffect(() => {
+    if (staticMode) {
+      setSettings(getBundledSnapshot().settings);
+      return;
+    }
+
     const controller = new AbortController();
 
     getPublicSettings({ signal: controller.signal, retryDelaysMs: [2_000] })
@@ -141,7 +160,7 @@ export function usePublicSettingsData(): PublicSettings {
       });
 
     return () => controller.abort();
-  }, []);
+  }, [staticMode]);
 
   return settings;
 }

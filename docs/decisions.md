@@ -19,6 +19,7 @@ Dokumen ini mencatat keputusan proyek (termasuk D1–D4 dari Fase 0) serta catat
 | D6 | P0-T08 | Sub-repo lokal `portfolio-api/` dan `portfolio-web/` di dalam folder `project/` | Disetujui | 2026-12-21 |
 | D7 | P8 | `docs/nfr-evidence.md` disimpan di `docs/` utama dan disinkronkan ke kedua repo (mengikuti pola D6) | Disetujui | 2026-12-22 |
 | D8 | Redesain | Redesain UI via skill `uupm`: arah **Dark Bento + Swiss Grid**, font `Space Grotesk` + `Archivo` + `JetBrains Mono`; tahap 1 fokus Design System + Header/Footer + Beranda | Disetujui | 2026-12-25 |
+| D9 | Deploy | Mode statis (`VITE_STATIC_MODE=true`) untuk deploy frontend-only di Vercel; `portfolio-api` tetap berjalan lokal sebagai CMS/API dev (Back4app Free men-expire URL dalam ~8 menit; Render Free berbagi 750 jam dengan project lama) | Disetujui | 2026-12-26 |
 
 ---
 
@@ -89,3 +90,14 @@ Dokumen ini mencatat keputusan proyek (termasuk D1–D4 dari Fase 0) serta catat
 | Waktu cold start | P1-T10 | Catat waktu cold start container Laravel dan database (Neon/Supabase) setelah deploy Fase 1. | Menunggu Fase 1 |
 | Spesifikasi simulasi `/lab` | P6-T01 | Usulan rate limiter token bucket & threshold explorer dicatat di `docs/lab-spec.md` setelah disetujui pemilik. | Menunggu Fase 6 |
 | Lokasi `docs/nfr-evidence.md` | P8 | Diputuskan mengikuti pola D6: master di `docs/nfr-evidence.md`, disalin ke `portfolio-api/docs/` dan `portfolio-web/docs/`. | Selesai (D7) |
+
+### D9 — Frontend-Only Static Deploy di Vercel + API Lokal (26 Desember 2026)
+
+- **Keputusan:** Untuk v1.0 di anggaran Rp 0, hanya **`portfolio-web`** yang di-deploy ke **Vercel Hobby** menggunakan mode statis (`VITE_STATIC_MODE=true`, dijalankan otomatis lewat `buildCommand: "npm run build:static"` di `vercel.json`). Repo **`portfolio-api`** tetap dipertahankan utuh di lokal (`http://127.0.0.1:8000`) untuk pengembangan dan CMS lokal.
+- **Latar belakang:** Pengujian deploy `portfolio-api` ke Back4app (`back4.app`) Free menunjukkan container dan domain otomatis dimatikan setelah ~8 menit (`The Back4app custom domain has expired for free plan` → `DEPLOYMENT DESTROYED`). Koyeb Free mewajibkan kartu kredit (hold \$29), sedangkan Render Free pemilik sudah digunakan oleh project lain yang memakai monitor UptimeRobot 24/7 sehingga berisiko melampaui kuota bersama 750 jam/bulan.
+- **Konsekuensi:**
+  - Rewrite proxy `/api/v1/*` dan `/sanctum/*` ke Back4app dihapus dari `portfolio-web/vercel.json`.
+  - Halaman publik (katalog proyek, detail proyek, catatan, detail catatan, settings) langsung membaca `src/data/snapshot.seed.json` dan `src/data/static-details.json` tanpa request API gagal dan tanpa banner peringatan API.
+  - Proyek berstatus `restricted` (NDA) tetap dijaga ketat di `scripts/sync-static.ts` maupun `getStaticProjectBySlug()` agar tidak pernah memuat `context`, `architecture`, `tradeoffs`, `results`, `metrics`, `repo_url`, `demo_url`, atau `cover_image_url`.
+  - Halaman `/contact` pada mode statis menampilkan kontak langsung (`mailto:` / GitHub / LinkedIn) menggantikan submit `POST /api/v1/inquiries`.
+  - Panel `/admin` hanya dipakai secara lokal (`npm run dev` → `127.0.0.1:8000`). Sinkronisasi konten ke Vercel dilakukan lewat `SNAPSHOT_API_URL=http://127.0.0.1:8000 npm run sync:static`, lalu commit & push `src/data/snapshot.seed.json` dan `src/data/static-details.json`.
