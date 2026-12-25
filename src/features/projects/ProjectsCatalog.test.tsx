@@ -129,6 +129,8 @@ describe('Projects catalog (FR-06, FR-07, FR-09)', () => {
     expect(await screen.findByRole('status')).toHaveTextContent(
       'Menampilkan snapshot bawaan saat server API sedang bangun.',
     );
-    expect(screen.getAllByText(/\[PLACEHOLDER\]/).length).toBeGreaterThanOrEqual(1);
+    expect(
+      screen.getAllByText(/SILAT-GLASSES|Docker_Churn_Classifier/).length,
+    ).toBeGreaterThanOrEqual(1);
   });
 });

@@ -1,4 +1,173 @@
 {
-  "projects": {},
+  "projects": {
+    "silat-glasses": {
+      "published_at": "2026-09-01T00:00:00Z",
+      "repo_url": null,
+      "demo_url": null,
+      "translations": {
+        "en": {
+          "context": "Designed as an undergraduate thesis in Electrical Engineering (Control Systems) at Universitas Negeri Malang, SILAT-GLASSES explores wearable assistive technology for real-time Indonesian Sign Language (BISINDO) recognition.",
+          "architecture": "Combines embedded hardware around a **Raspberry Pi 4** with a machine learning and computer vision recognition pipeline so inference runs directly on the prototype device.",
+          "tradeoffs": "Running sign-language recognition on embedded hardware requires balancing model complexity, preprocessing cost, and real-time responsiveness under limited compute and power envelopes.",
+          "results": "Delivered a working smart glasses prototype demonstrating real-time BISINDO recognition on Raspberry Pi 4 as the final-year thesis project (graduated September 2026).",
+          "metrics": []
+        },
+        "id": {
+          "context": "Dirancang sebagai tugas akhir S1 Teknik Elektro (Sistem Kontrol) di Universitas Negeri Malang, SILAT-GLASSES mengeksplorasi perangkat bantu wearable untuk pengenalan Bahasa Isyarat Indonesia (BISINDO) secara real-time.",
+          "architecture": "Menggabungkan sistem tertanam berbasis **Raspberry Pi 4** dengan pipeline machine learning dan computer vision sehingga inferensi dijalankan langsung pada prototipe.",
+          "tradeoffs": "Menjalankan pengenalan bahasa isyarat di perangkat embedded menuntut keseimbangan antara kompleksitas model, beban preprocessing, dan respons real-time pada keterbatasan komputasi dan daya.",
+          "results": "Menghasilkan prototipe smart glasses yang mampu melakukan pengenalan BISINDO secara real-time pada Raspberry Pi 4 sebagai proyek tugas akhir (lulus September 2026).",
+          "metrics": []
+        }
+      }
+    },
+    "docker-churn-classifier": {
+      "published_at": "2025-12-01T00:00:00Z",
+      "repo_url": "https://github.com/aryaputra03/Docker_Churn_Classifier",
+      "demo_url": null,
+      "translations": {
+        "en": {
+          "context": "Machine learning notebooks are often difficult to reproduce outside a developer's laptop. This project turns customer churn prediction into a repeatable, production-oriented MLOps workflow.",
+          "architecture": "- **Containerization:** Docker image bundling training/inference runtime dependencies.\n- **Data & model versioning:** DVC tracks datasets and trained model artifacts alongside Git.\n- **Automation:** GitHub Actions CI/CD automates training, testing, and deployment checks.",
+          "tradeoffs": "Adding Docker and DVC increases initial repository setup overhead compared to standalone notebooks, but pays off through reproducibility and traceable model versions.",
+          "results": "Delivered an end-to-end reproducible MLOps pipeline for customer churn prediction ready to extend with API serving, caching, and database logging (see follow-up FastAPI/PostgreSQL/Redis variants on GitHub).",
+          "metrics": []
+        },
+        "id": {
+          "context": "Notebook machine learning sering sulit diulang di luar laptop pengembang. Proyek ini mengubah prediksi customer churn menjadi alur MLOps yang terstruktur dan mudah direproduksi.",
+          "architecture": "- **Containerization:** Docker membungkus dependensi runtime training dan inferensi.\n- **Versioning data & model:** DVC melacak dataset dan artefak model berdampingan dengan Git.\n- **Otomasi:** GitHub Actions menjalankan pipeline CI/CD untuk training, pengujian, dan pengecekan deploy.",
+          "tradeoffs": "Penambahan Docker dan DVC menaikkan usaha setup awal dibandingkan notebook biasa, namun memberikan reproduksibilitas dan pelacakan versi model yang jauh lebih rapi.",
+          "results": "Menghasilkan pipeline MLOps prediksi customer churn yang siap diperluas ke layanan API, caching, dan logging database (tersedia pula varian lanjutan FastAPI/PostgreSQL/Redis di GitHub).",
+          "metrics": []
+        }
+      }
+    },
+    "e-commerce-backend": {
+      "published_at": "2026-08-01T00:00:00Z",
+      "repo_url": "https://github.com/aryaputra03/E-commerce-Backend",
+      "demo_url": null,
+      "translations": {
+        "en": {
+          "context": "E-commerce backends fail in subtle ways under concurrent checkouts — oversold stock, duplicate orders, and spoofed payment callbacks. This project focuses on transactional integrity beyond simple CRUD.",
+          "architecture": "- **Concurrency control:** PostgreSQL row-level locking during checkout transactions.\n- **Payments:** Midtrans payment gateway integration (sandbox) with webhook signature verification.\n- **Scale-out path:** Extended into an event-driven architecture using **Kafka** and product search powered by **Elasticsearch**.",
+          "tradeoffs": "Row-level locking and event-driven components add architectural complexity compared to naive updates, in exchange for safe stock deduction, decoupled processing, and dedicated search.",
+          "results": "Built a transactional e-commerce backend protected against checkout race conditions, paired with verified payment webhooks and an event-driven search extension.",
+          "metrics": []
+        },
+        "id": {
+          "context": "Backend e-commerce rentan mengalami bug serius saat checkout bersamaan — stok minus, pesanan ganda, atau webhook pembayaran palsu. Proyek ini menekankan integritas transaksi di luar sekadar CRUD.",
+          "architecture": "- **Kontrol concurrency:** row-level locking PostgreSQL saat transaksi checkout.\n- **Pembayaran:** integrasi payment gateway Midtrans (sandbox) dengan verifikasi webhook.\n- **Pengembangan arsitektur:** diperluas ke pola event-driven menggunakan **Kafka** dan pencarian produk berbasis **Elasticsearch**.",
+          "tradeoffs": "Row-level locking dan komponen event-driven menambah kompleksitas arsitektur dibanding query sederhana, namun menjamin pengurangan stok yang aman dan pemrosesan yang terpisah.",
+          "results": "Membangun backend transaksi e-commerce yang terlindungi dari race condition saat checkout, dilengkapi verifikasi webhook pembayaran dan ekstensi pencarian berbasis Elasticsearch.",
+          "metrics": []
+        }
+      }
+    },
+    "quotes-api": {
+      "published_at": "2026-07-01T00:00:00Z",
+      "repo_url": "https://github.com/aryaputra03/Quotes-API",
+      "demo_url": null,
+      "translations": {
+        "en": {
+          "context": "Simulates commercial API-as-a-Product services (such as weather or exchange-rate APIs) where controlled, reliable access via API keys is the core product.",
+          "architecture": "- **Auth & tiering:** API key authentication supporting free and paid usage tiers.\n- **Protection:** Redis-backed sliding-window rate limiting to prevent abuse and smooth traffic spikes.\n- **Contract:** Interactive OpenAPI/Swagger documentation describing endpoints and error states.",
+          "tradeoffs": "Introducing Redis adds an external state dependency over in-memory counters, but keeps rate-limit state accurate and consistent across requests.",
+          "results": "Delivered a documented public API infrastructure focused on authorization, sliding-window rate limiting, tiering, and latency management.",
+          "metrics": []
+        },
+        "id": {
+          "context": "Menyimulasikan layanan API komersial (API-as-a-Product) seperti API cuaca atau kurs, di mana kontrol akses melalui API key dan keandalan infrastruktur menjadi inti produk.",
+          "architecture": "- **Autentikasi & tiering:** autentikasi API key dengan pembagian tier gratis/berbayar.\n- **Proteksi trafik:** rate limiting sliding window berbasis Redis.\n- **Kontrak API:** dokumentasi OpenAPI/Swagger untuk memudahkan integrasi.",
+          "tradeoffs": "Redis menambah ketergantungan state eksternal dibanding penghitung di memori, namun memastikan pembatasan request akurat dan konsisten.",
+          "results": "Menghasilkan fondasi API publik terdokumentasi dengan fokus pada otorisasi, rate limiting sliding window, sistem tier, dan pengelolaan latensi.",
+          "metrics": []
+        }
+      }
+    },
+    "api-gateway-microservices": {
+      "published_at": "2026-07-15T00:00:00Z",
+      "repo_url": "https://github.com/aryaputra03/API-Gateway-Microservices-Kecil",
+      "demo_url": null,
+      "translations": {
+        "en": {
+          "context": "Explores splitting backend responsibilities into small, independently deployable services rather than maintaining a single monolith.",
+          "architecture": "- **Gateway layer:** Nginx acting as reverse proxy, load balancer, and rate limiter.\n- **Services:** Separate `auth-service`, `product-service`, and `order-service`.\n- **Evolution:** Extended into an event-driven architecture with **Kafka** and **Elasticsearch**.",
+          "tradeoffs": "Microservices improve boundary isolation and independent scaling, while adding operational and networking overhead that small teams should adopt intentionally.",
+          "results": "Demonstrated single-entry-point routing, load balancing, and asynchronous event-driven service communication across core commerce domains.",
+          "metrics": []
+        },
+        "id": {
+          "context": "Mengeksplorasi pemisahan tanggung jawab backend menjadi beberapa layanan kecil yang berdiri sendiri alih-alih satu aplikasi monolith.",
+          "architecture": "- **Layer gateway:** Nginx sebagai reverse proxy, load balancer, dan rate limiter.\n- **Layanan:** `auth-service`, `product-service`, dan `order-service` terpisah.\n- **Pengembangan lanjut:** diperluas ke arsitektur event-driven menggunakan **Kafka** dan **Elasticsearch**.",
+          "tradeoffs": "Microservices meningkatkan isolasi dan fleksibilitas skala, namun menambah kompleksitas operasional dan jaringan dibanding monolith sederhana.",
+          "results": "Mendemonstrasikan pintu masuk tunggal (API gateway), load balancing, serta komunikasi event-driven antar layanan inti.",
+          "metrics": []
+        }
+      }
+    },
+    "ml-algorithm-comparison-research": {
+      "published_at": "2025-11-01T00:00:00Z",
+      "repo_url": "https://github.com/aryaputra03/Project_SupervisedLearning_Scalling",
+      "demo_url": null,
+      "translations": {
+        "en": {
+          "context": "A series of controlled machine learning experiments investigating how preprocessing, hyperparameter tuning, and algorithm families behave across structured datasets.",
+          "architecture": "- **Feature scaling study:** 4 scaling methods across 5 models using 25× cross-validation, MSE, and Mann-Whitney U significance testing (`Project_SupervisedLearning_Scalling`).\n- **Tuning study:** CatBoost vs Random Forest under intensive tuning (`Project_SupervisedLearning_Tuning`).\n- **Neural & unsupervised:** Perceptron/Adaline/Madaline, MLP/DBN vs ensembles (`Project_MLP_DBN`), and SOM vs K-Means/HDBSCAN (`Project_SOM`).",
+          "tradeoffs": "Systematic cross-validation and statistical significance testing take longer to run than a single train/test split, but produce more defensible conclusions.",
+          "results": "Documented empirical findings across supervised, neural, and clustering experiments as reproducible Jupyter notebooks on GitHub.",
+          "metrics": []
+        },
+        "id": {
+          "context": "Serangkaian eksperimen machine learning terkontrol untuk mengamati pengaruh preprocessing, tuning hyperparameter, dan pemilihan keluarga algoritma pada dataset terstruktur.",
+          "architecture": "- **Studi feature scaling:** 4 teknik scaling pada 5 model menggunakan 25× cross-validation, MSE, dan uji signifikansi Mann-Whitney U (`Project_SupervisedLearning_Scalling`).\n- **Studi tuning:** perbandingan CatBoost vs Random Forest (`Project_SupervisedLearning_Tuning`).\n- **Neural & clustering:** Perceptron/Adaline/Madaline, MLP/DBN vs ensemble (`Project_MLP_DBN`), serta SOM vs K-Means/HDBSCAN (`Project_SOM`).",
+          "tradeoffs": "Cross-validation berulang dan uji statistik membutuhkan waktu komputasi lebih lama dibanding satu kali split train/test, namun menghasilkan kesimpulan yang lebih kuat.",
+          "results": "Mendokumentasikan temuan empiris eksperimen supervised, neural network klasik, dan clustering dalam notebook Jupyter yang reproducible di GitHub.",
+          "metrics": []
+        }
+      }
+    },
+    "github-analytics-dashboard": {
+      "published_at": "2026-06-15T00:00:00Z",
+      "repo_url": "https://github.com/aryaputra03/github-analytics-dashboard",
+      "demo_url": "https://github-analytics-dashboard-iota.vercel.app",
+      "translations": {
+        "en": {
+          "context": "Built to explore and visualize GitHub profile and repository statistics cleanly from a single responsive dashboard.",
+          "architecture": "Uses **Next.js (App Router)**, **TypeScript**, **React**, **Apollo Client**, and **Tailwind CSS** querying the **GitHub GraphQL API** directly to fetch only the fields needed by each view.",
+          "tradeoffs": "GraphQL reduces over-fetching across nested repository and commit statistics, at the cost of extra schema/client setup compared to basic REST endpoints.",
+          "results": "Deployed live on Vercel for interactive inspection of GitHub profile metrics and repository statistics.",
+          "metrics": []
+        },
+        "id": {
+          "context": "Dibangun untuk menampilkan data, informasi, dan statistik profil maupun repositori GitHub secara ringkas dalam satu dashboard responsif.",
+          "architecture": "Menggunakan **Next.js (App Router)**, **TypeScript**, **React**, **Apollo Client**, dan **Tailwind CSS** yang terhubung langsung ke **GitHub GraphQL API** untuk mengambil data yang benar-benar dibutuhkan.",
+          "tradeoffs": "GraphQL meminimalkan over-fetching pada statistik repositori bersarang, meski memerlukan konfigurasi schema/client tambahan dibanding REST sederhana.",
+          "results": "Berhasil di-deploy live di Vercel untuk eksplorasi metrik profil dan statistik repositori GitHub secara interaktif.",
+          "metrics": []
+        }
+      }
+    },
+    "ai-agent-automation-system": {
+      "published_at": "2026-06-01T00:00:00Z",
+      "repo_url": null,
+      "demo_url": null,
+      "translations": {
+        "en": {
+          "context": "Manual expense and operational tracking across chats and spreadsheets is error-prone and time-consuming. This automation bridges conversational input directly into structured records.",
+          "architecture": "Orchestrated with **n8n** workflows connecting **Telegram** bot triggers to structured **Google Sheets** logging, enabling automated finance tracking with AI agent workflows.",
+          "tradeoffs": "Low-code workflow orchestration accelerates iteration and integration with messaging platforms, while relying on third-party API quotas and sheet schema discipline.",
+          "results": "Delivered an automated finance workflow combining Telegram messaging, n8n orchestration, and Google Sheets reporting.",
+          "metrics": []
+        },
+        "id": {
+          "context": "Pencatatan keuangan dan operasional manual dari chat ke spreadsheet rawan terlewat dan memakan waktu. Sistem ini menjembatani input percakapan langsung menjadi data terstruktur.",
+          "architecture": "Diorkestrasi dengan **n8n** yang menghubungkan trigger bot **Telegram** ke pencatatan terstruktur di **Google Sheets**, sebagai bagian dari eksplorasi otomasi AI agent.",
+          "tradeoffs": "Orkestrasi low-code mempercepat iterasi dan integrasi platform pesan, namun bergantung pada kuota API pihak ketiga serta konsistensi struktur spreadsheet.",
+          "results": "Menghasilkan alur otomasi keuangan otomatis yang menggabungkan Telegram, n8n, dan pelaporan di Google Sheets.",
+          "metrics": []
+        }
+      }
+    }
+  },
   "notes": {}
 }

@@ -205,46 +205,51 @@ export function Hero({ settings }: HeroProps) {
             }}
             className="spotlight-surface relative flex flex-col overflow-hidden rounded-[12px] border border-border-card bg-bg-surface"
           >
-            {/* Portrait frame */}
-            <div className="relative flex aspect-[16/10] w-full items-center justify-center border-b border-border-subtle p-6">
-              <span
+            {/* Portrait frame — seamless cutout portrait over Swiss Grid + ambient cobalt backlight */}
+            <div className="relative flex h-[300px] w-full items-end justify-center overflow-hidden border-b border-border-subtle bg-bg-surface px-4 pt-5 sm:h-[330px]">
+              <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-brand-cobalt/70"
+                className="bg-swiss-grid pointer-events-none absolute inset-0 opacity-60 mask-[radial-gradient(ellipse_75%_85%_at_50%_55%,#000_25%,transparent_100%)]"
               />
-              <span
+              <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r border-brand-cobalt/70"
+                className="pointer-events-none absolute bottom-0 left-1/2 h-[240px] w-[280px] -translate-x-1/2 rounded-full bg-brand-cobalt/22 blur-[64px]"
               />
-              <span
+              <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l border-brand-cobalt/70"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute right-3 bottom-3 h-3 w-3 border-r border-b border-brand-cobalt/70"
+                className="pointer-events-none absolute right-6 bottom-6 h-24 w-24 rounded-full bg-brand-signal/10 blur-[44px]"
               />
 
-              <div className="flex flex-col items-center gap-3 text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-[12px] border border-dashed border-border-placeholder bg-bg-surface-alt text-text-muted transition-colors duration-200 hover:border-brand-cobalt/70 hover:text-text-tag">
-                  <svg
-                    aria-hidden="true"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
-                  </svg>
-                </div>
-                <span className="font-mono text-[12px] text-text-muted">
-                  {t('home.photoPlaceholder')}
-                </span>
-              </div>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-3 left-3 z-10 h-3 w-3 border-t border-l border-brand-cobalt/70"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-3 right-3 z-10 h-3 w-3 border-t border-r border-brand-cobalt/70"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-3 left-3 z-10 h-3 w-3 border-b border-l border-brand-cobalt/70"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-3 bottom-3 z-10 h-3 w-3 border-r border-b border-brand-cobalt/70"
+              />
+
+              <img
+                src="/images/profile.webp"
+                alt={t('home.photoPlaceholder')}
+                width={760}
+                height={1100}
+                decoding="async"
+                className="relative z-[1] h-full w-auto max-w-full select-none object-contain object-bottom drop-shadow-[0_12px_28px_rgba(2,6,23,0.65)] transition-transform duration-300 ease-out hover:scale-[1.015]"
+              />
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute right-0 bottom-0 left-0 z-[2] h-12 bg-gradient-to-t from-bg-input/90 via-bg-surface/40 to-transparent"
+              />
             </div>
 
             {/* Interactive signal trace panel */}

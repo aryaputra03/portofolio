@@ -1,60 +1,170 @@
 {
-  "generated_at": "2026-12-21T00:00:00Z",
+  "generated_at": "2026-12-26T00:00:00Z",
   "source": "seed",
   "projects": [
     {
       "id": 1,
-      "slug": "placeholder-software-platform",
-      "domain": "software-engineering",
+      "slug": "silat-glasses",
+      "domain": "control-systems",
       "status": "public",
       "is_featured": true,
       "year": 2026,
-      "tech_stack": ["PHP", "Laravel", "React", "PostgreSQL"],
+      "tech_stack": [
+        "Raspberry Pi 4",
+        "Python",
+        "Machine Learning",
+        "Computer Vision",
+        "Embedded Systems"
+      ],
       "cover_image_url": null,
       "translations": {
         "en": {
-          "title": "[PLACEHOLDER] Sample Software Engineering Platform",
-          "summary": "Placeholder snapshot item used while the API wakes up. Replace with real project data."
+          "title": "SILAT-GLASSES — Real-Time BISINDO Smart Glasses",
+          "summary": "Undergraduate thesis prototype for real-time Indonesian Sign Language (BISINDO) recognition running on a Raspberry Pi 4."
         },
         "id": {
-          "title": "[PLACEHOLDER] Contoh Platform Rekayasa Perangkat Lunak",
-          "summary": "Item snapshot placeholder saat server API sedang bangun. Ganti dengan data proyek asli."
+          "title": "SILAT-GLASSES — Smart Glasses Pengenalan BISINDO Real-Time",
+          "summary": "Prototipe tugas akhir berupa smart glasses untuk pengenalan bahasa isyarat BISINDO secara real-time di Raspberry Pi 4."
         }
       }
     },
     {
       "id": 2,
-      "slug": "placeholder-data-science-model",
+      "slug": "docker-churn-classifier",
       "domain": "data-science",
       "status": "public",
       "is_featured": true,
-      "year": 2026,
-      "tech_stack": ["Python", "scikit-learn", "FastAPI"],
+      "year": 2025,
+      "tech_stack": ["Python", "Docker", "DVC", "GitHub Actions", "scikit-learn"],
       "cover_image_url": null,
       "translations": {
         "en": {
-          "title": "[PLACEHOLDER] Sample Prediction Pipeline (EN only)",
-          "summary": "Placeholder item without ID translation to exercise FR-06 fallback."
+          "title": "Docker_Churn_Classifier — Reproducible MLOps Pipeline",
+          "summary": "End-to-end MLOps pipeline for customer churn prediction featuring Docker containerization, DVC versioning, and automated CI/CD."
+        },
+        "id": {
+          "title": "Docker_Churn_Classifier — Pipeline MLOps Reproducible",
+          "summary": "Pipeline MLOps end-to-end untuk prediksi customer churn dengan containerization Docker, versioning DVC, dan CI/CD otomatis."
         }
       }
     },
     {
       "id": 3,
-      "slug": "placeholder-control-system-nda",
-      "domain": "control-systems",
-      "status": "restricted",
+      "slug": "e-commerce-backend",
+      "domain": "software-engineering",
+      "status": "public",
       "is_featured": true,
-      "year": 2025,
-      "tech_stack": ["MATLAB", "Python"],
+      "year": 2026,
+      "tech_stack": ["PostgreSQL", "Midtrans", "Kafka", "Elasticsearch", "REST API"],
       "cover_image_url": null,
       "translations": {
         "en": {
-          "title": "[PLACEHOLDER] Process Control Optimisation (NDA)",
-          "summary": "Anonymous placeholder summary for a restricted client project."
+          "title": "E-commerce Backend — Race-Safe Checkout & Event-Driven Search",
+          "summary": "Transactional e-commerce backend with PostgreSQL row-level locking, verified Midtrans webhooks, Kafka events, and Elasticsearch."
         },
         "id": {
-          "title": "[PLACEHOLDER] Optimasi Sistem Kontrol Proses (NDA)",
-          "summary": "Ringkasan anonim placeholder untuk proyek klien terbatas."
+          "title": "E-commerce Backend — Checkout Aman Concurrency & Event-Driven",
+          "summary": "Backend transaksi e-commerce dengan row-level locking PostgreSQL, verifikasi webhook Midtrans, event Kafka, dan pencarian Elasticsearch."
+        }
+      }
+    },
+    {
+      "id": 4,
+      "slug": "quotes-api",
+      "domain": "software-engineering",
+      "status": "public",
+      "is_featured": false,
+      "year": 2026,
+      "tech_stack": ["Node.js", "JavaScript", "Redis", "OpenAPI", "REST API"],
+      "cover_image_url": null,
+      "translations": {
+        "en": {
+          "title": "Quotes API — API-as-a-Product Infrastructure",
+          "summary": "Public API service with API key authentication, Redis sliding-window rate limiting, free/paid tiering, and OpenAPI docs."
+        },
+        "id": {
+          "title": "Quotes API — Infrastruktur API-as-a-Product",
+          "summary": "Layanan API publik dengan autentikasi API key, rate limiting sliding window berbasis Redis, tier free/paid, dan dokumentasi OpenAPI."
+        }
+      }
+    },
+    {
+      "id": 5,
+      "slug": "api-gateway-microservices",
+      "domain": "software-engineering",
+      "status": "public",
+      "is_featured": false,
+      "year": 2026,
+      "tech_stack": ["Nginx", "JavaScript", "Kafka", "Elasticsearch", "Microservices"],
+      "cover_image_url": null,
+      "translations": {
+        "en": {
+          "title": "API Gateway & Small Microservices",
+          "summary": "Decoupled auth, product, and order services behind Nginx reverse proxy and load balancing, extended with Kafka and Elasticsearch."
+        },
+        "id": {
+          "title": "API Gateway & Microservices Kecil",
+          "summary": "Arsitektur microservices (auth, product, order) di balik Nginx sebagai reverse proxy & load balancer, diperluas dengan Kafka dan Elasticsearch."
+        }
+      }
+    },
+    {
+      "id": 6,
+      "slug": "ml-algorithm-comparison-research",
+      "domain": "data-science",
+      "status": "public",
+      "is_featured": false,
+      "year": 2025,
+      "tech_stack": ["Python", "Jupyter Notebook", "scikit-learn", "CatBoost", "Neural Networks"],
+      "cover_image_url": null,
+      "translations": {
+        "en": {
+          "title": "Machine Learning Algorithm Comparison Research",
+          "summary": "Systematic experiments comparing feature scaling, CatBoost vs Random Forest, classic neural nets, and clustering methods."
+        },
+        "id": {
+          "title": "Riset Perbandingan Algoritma Machine Learning",
+          "summary": "Eksperimen sistematis membandingkan feature scaling, CatBoost vs Random Forest, neural network klasik, dan algoritma clustering."
+        }
+      }
+    },
+    {
+      "id": 7,
+      "slug": "github-analytics-dashboard",
+      "domain": "software-engineering",
+      "status": "public",
+      "is_featured": false,
+      "year": 2026,
+      "tech_stack": ["Next.js", "TypeScript", "GraphQL", "Apollo", "Tailwind CSS"],
+      "cover_image_url": null,
+      "translations": {
+        "en": {
+          "title": "GitHub Analytics Dashboard",
+          "summary": "Profile and repository analytics web app built with Next.js App Router, TypeScript, Apollo, and the GitHub GraphQL API."
+        },
+        "id": {
+          "title": "GitHub Analytics Dashboard",
+          "summary": "Aplikasi analitik profil dan repositori GitHub berbasis Next.js App Router, TypeScript, Apollo, dan GitHub GraphQL API."
+        }
+      }
+    },
+    {
+      "id": 8,
+      "slug": "ai-agent-automation-system",
+      "domain": "software-engineering",
+      "status": "public",
+      "is_featured": false,
+      "year": 2026,
+      "tech_stack": ["n8n", "Telegram Bot", "Google Sheets", "LLM Automation"],
+      "cover_image_url": null,
+      "translations": {
+        "en": {
+          "title": "AI Agent Finance Automation System",
+          "summary": "Workflow automation combining n8n, Telegram, and Google Sheets to streamline personal and operational finance tracking."
+        },
+        "id": {
+          "title": "Sistem Otomasi Keuangan AI Agent",
+          "summary": "Otomasi alur kerja keuangan berbasis n8n, Telegram, dan Google Sheets untuk mempercepat pencatatan dan pelacakan operasional."
         }
       }
     }
@@ -62,6 +172,11 @@
   "notes": [],
   "settings": {
     "cv": null,
-    "profile": null
+    "profile": {
+      "availability": "open",
+      "github_url": "https://github.com/aryaputra03",
+      "linkedin_url": "https://www.linkedin.com/in/ganendra-geanza-aryaputra-b8071a194",
+      "contact_email": "aryaganendra16@gmail.com"
+    }
   }
 }

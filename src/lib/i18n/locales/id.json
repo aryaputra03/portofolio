@@ -1,7 +1,7 @@
 {
   "brand": {
-    "first": "Portfolio",
-    "second": "Pemilik"
+    "first": "Aryaputra",
+    "second": "dev"
   },
   "nav": {
     "primaryAria": "Navigasi utama",
@@ -17,7 +17,7 @@
     "menuClose": "Tutup menu"
   },
   "footer": {
-    "copyright": "© Nama Pemilik (TODO)",
+    "copyright": "© 2026 R.Ganendra Geanza Aryaputra",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "email": "Email",
@@ -73,13 +73,13 @@
     "heroEyebrow": "Software · Data · Kontrol",
     "heroTitlePrefix": "Membangun sistem andal di bidang ",
     "heroTitleHighlight": "software, data, dan sistem kontrol",
-    "heroSubtitle": "Software engineer dengan kemampuan data science dan latar belakang S1 Teknik Elektro (Sistem Kontrol). Terbuka untuk peran penuh waktu maupun proyek freelance terfokus.",
+    "heroSubtitle": "Software engineer yang terus mengasah kemampuan di bidang rekayasa perangkat lunak dan AI/machine learning, dengan latar belakang S1 Teknik Elektro (Sistem Kontrol). Terbuka untuk peran penuh waktu maupun proyek freelance terfokus.",
     "downloadCvEn": "Unduh CV (EN)",
     "downloadCvId": "Unduh CV (ID)",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "discussProject": "Diskusikan proyek Anda",
-    "photoPlaceholder": "Foto profil (TODO)",
+    "photoPlaceholder": "Foto profil R.Ganendra Geanza Aryaputra",
     "disciplinePreview": {
       "exploreLink": "Filter proyek",
       "software": {
@@ -99,28 +99,58 @@
     "viewAllProjects": "Lihat semua proyek",
     "skillsHeading": "Keahlian",
     "skills": {
-      "software": ["Backend REST API", "Aplikasi Web", "Database & SQL"],
-      "data": ["Pemodelan Prediktif", "Pipeline Data", "Evaluasi & Metrik"],
-      "control": ["Teori Kontrol", "Pemodelan & Simulasi", "Analisis Sinyal"]
+      "software": [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Next.js",
+        "Express.js",
+        "NestJS",
+        "Laravel",
+        "FastAPI",
+        "PostgreSQL",
+        "Supabase",
+        "MongoDB",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "data": [
+        "Python",
+        "EDA",
+        "Feature Engineering",
+        "scikit-learn",
+        "CatBoost",
+        "Neural Network & ML",
+        "Fine-Tuning Model",
+        "Computer Vision",
+        "DVC",
+        "Otomasi n8n"
+      ],
+      "control": ["Desain Rangkaian", "Robotika", "PLC", "Raspberry Pi"]
     },
     "journeyHeading": "Perjalanan",
     "experience": [
       {
-        "role": "Peran & Perusahaan (TODO)",
-        "period": "Tahun – Tahun",
-        "impact": "Ganti dengan satu baris dampak yang terukur."
+        "role": "Full-Stack Web Developer — Independent Freelance",
+        "period": "Jun 2026 – Sekarang",
+        "impact": "Merancang otomasi berbasis LLM dan AI agent yang terintegrasi dengan REST API FastAPI, database, dan platform pihak ketiga."
       },
       {
-        "role": "Peran & Perusahaan Sebelumnya (TODO)",
-        "period": "Tahun – Tahun",
-        "impact": "Ganti dengan satu baris dampak yang terukur."
+        "role": "AI Agent Engineer — G Resolve Agency (Vendor)",
+        "period": "Des 2025 – Sekarang",
+        "impact": "Membangun frontend React/Next.js serta backend Express.js/FastAPI dengan autentikasi JWT/API key, validasi ketat, dan PostgreSQL/SQLite (termasuk proyek Mazif Studio)."
+      },
+      {
+        "role": "QC Electrical Engineer (Magang) — PT INKA Madiun",
+        "period": "Mar 2025 – Jul 2025",
+        "impact": "Melakukan inspeksi quality control komponen elektrikal masuk sesuai spesifikasi teknik dan standar manufaktur industri."
       }
     ],
     "education": {
-      "eyebrow": "Kontrol → Software",
+      "eyebrow": "Kontrol → Software & AI",
       "degree": "S1 Teknik Elektro — Sistem Kontrol",
-      "institution": "Universitas & Tahun Lulus (TODO)",
-      "bridge": "Pola pikir sistem dari teori kontrol umpan balik — stabilitas, trade-off, dan pengukuran — mendasari cara saya merancang layanan software dan mengevaluasi model machine learning."
+      "institution": "Universitas Negeri Malang · Lulus September 2026",
+      "bridge": "Memperluas latar belakang Teknik Elektro (Sistem Kontrol) ke dunia IT dan AI menjadi tantangan yang memperkaya wawasan saya — khususnya pada titik temu antara machine learning, robotika, dan computer vision."
     },
     "notesHeading": "Catatan terbaru",
     "notesEmpty": "Catatan teknis akan tampil di sini setelah diterbitkan.",
@@ -196,8 +226,8 @@
     "successBody": "Terima kasih telah menghubungi. Pesan Anda sudah tersimpan dan akan segera saya tanggapi.",
     "sendAnother": "Kirim pesan lain",
     "directTitle": "Langsung",
-    "directEmailFallback": "Email kontak (TODO)",
-    "responseTime": "Perkiraan waktu balasan (TODO)",
+    "directEmailFallback": "aryaganendra16@gmail.com",
+    "responseTime": "Biasanya membalas dalam 1 hari kerja",
     "privacyLinkPrefix": "Pelajari pengelolaan data inquiry di ",
     "privacyLinkText": "Kebijakan Privasi",
     "staticNoticeTitle": "Kontak langsung",
@@ -206,27 +236,27 @@
     "staticNdaHint": "Permintaan NDA walkthrough untuk: {slug}"
   },
   "seo": {
-    "homeTitle": "Portofolio — Software Engineering, Data Science & Sistem Kontrol",
-    "homeDescription": "Software engineer dengan kemampuan data science dan latar belakang S1 Teknik Elektro (Sistem Kontrol).",
-    "projectsTitle": "Proyek — Portofolio",
-    "projectsDescription": "Katalog studi kasus software engineering, data science, dan sistem kontrol dengan filter domain.",
-    "notesTitle": "Catatan Teknis — Portofolio",
-    "notesDescription": "Catatan rekayasa seputar software, pipeline data, dan sistem kontrol.",
-    "labTitle": "Lab Interaktif — Portofolio",
+    "homeTitle": "Aryaputra.dev — Software Engineering, AI/ML & Sistem Kontrol",
+    "homeDescription": "R.Ganendra Geanza Aryaputra — Software engineer dan pengembang AI/ML dengan latar belakang S1 Teknik Elektro (Sistem Kontrol).",
+    "projectsTitle": "Proyek — Aryaputra.dev",
+    "projectsDescription": "Katalog studi kasus software engineering, AI/ML, dan sistem kontrol dengan filter domain.",
+    "notesTitle": "Catatan Teknis — Aryaputra.dev",
+    "notesDescription": "Catatan rekayasa seputar software, pipeline AI, dan sistem kontrol.",
+    "labTitle": "Lab Interaktif — Aryaputra.dev",
     "labDescription": "Simulasi sisi klien untuk token bucket rate limiter dan eksplorasi threshold klasifikasi.",
-    "contactTitle": "Kontak & Project Brief — Portofolio",
+    "contactTitle": "Kontak — Aryaputra.dev",
     "contactDescription": "Hubungi untuk peluang kerja penuh waktu, proyek freelance, atau permintaan NDA walkthrough.",
-    "privacyTitle": "Kebijakan Privasi — Portofolio",
+    "privacyTitle": "Kebijakan Privasi — Aryaputra.dev",
     "privacyDescription": "Pengelolaan data formulir kontak, hash IP satu arah, analitik ramah privasi, dan retensi lead 12 bulan.",
-    "notFoundTitle": "Halaman Tidak Ditemukan — Portofolio",
-    "adminTitle": "Panel Admin — Portofolio",
-    "projectSuffix": "Portofolio",
+    "notFoundTitle": "Halaman Tidak Ditemukan — Aryaputra.dev",
+    "adminTitle": "Panel Admin — Aryaputra.dev",
+    "projectSuffix": "Aryaputra.dev",
     "noteSuffix": "Catatan Teknis"
   },
   "privacy": {
     "eyebrow": "Privasi & Retensi",
     "title": "Kebijakan Privasi",
-    "updatedLabel": "Terakhir diperbarui: TODO(owner): tanggal rilis v1.0",
+    "updatedLabel": "Terakhir diperbarui: 26 Desember 2026",
     "summary": "Situs portofolio ini menghormati privasi pengunjung dan hanya mengumpulkan data minimal yang diperlukan untuk membalas pesan Anda serta menjaga keamanan situs.",
     "sections": [
       {
@@ -247,7 +277,7 @@
         "heading": "3. Penyimpanan & masa retensi",
         "items": [
           "Pesan disimpan pada database terkelola selama maksimal 12 bulan sejak diterima, lalu diarsipkan secara privat atau dihapus.",
-          "Infrastruktur inti menggunakan layanan pihak ketiga (Vercel untuk hosting web, layanan container untuk API, penyedia PostgreSQL terkelola, serta Telegram untuk notifikasi pemilik). TODO(owner): konfirmasi nama penyedia final (Render/Koyeb, Neon/Supabase) saat deploy."
+          "Situs publik live berjalan dalam mode statis di Vercel (memakai tautan email langsung, GitHub, dan LinkedIn tanpa penyimpanan formulir di server). Jika dijalankan mandiri bersama API pendamping, data disimpan pada database terkelola sesuai masa retensi di atas."
         ]
       },
       {
@@ -260,7 +290,7 @@
       {
         "heading": "5. Hak Anda",
         "items": [
-          "Anda dapat meminta akses, koreksi, atau penghapusan pesan yang pernah Anda kirim dengan menghubungi: TODO(owner): email kontak publik."
+          "Anda dapat meminta akses, koreksi, atau penghapusan pesan yang pernah Anda kirim dengan menghubungi: aryaganendra16@gmail.com."
         ]
       }
     ],

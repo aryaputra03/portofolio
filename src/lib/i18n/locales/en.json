@@ -1,7 +1,7 @@
 {
   "brand": {
-    "first": "Portfolio",
-    "second": "Owner"
+    "first": "Aryaputra",
+    "second": "dev"
   },
   "nav": {
     "primaryAria": "Primary navigation",
@@ -17,7 +17,7 @@
     "menuClose": "Close menu"
   },
   "footer": {
-    "copyright": "© Owner Name (TODO)",
+    "copyright": "© 2026 R.Ganendra Geanza Aryaputra",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "email": "Email",
@@ -73,13 +73,13 @@
     "heroEyebrow": "Software · Data · Control",
     "heroTitlePrefix": "Building reliable systems across ",
     "heroTitleHighlight": "software, data, and control systems",
-    "heroSubtitle": "Software engineer with hands-on data science capabilities and a B.Eng. in Electrical Engineering (Control Systems). Open to full-time engineering roles and focused freelance builds.",
+    "heroSubtitle": "Software engineer continuously sharpening skills in software engineering and AI/machine learning, grounded in a B.Eng. in Electrical Engineering (Control Systems). Open to full-time roles and focused freelance builds.",
     "downloadCvEn": "Download CV (EN)",
     "downloadCvId": "Download CV (ID)",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "discussProject": "Discuss your project",
-    "photoPlaceholder": "Profile photo (TODO)",
+    "photoPlaceholder": "Portrait of R.Ganendra Geanza Aryaputra",
     "disciplinePreview": {
       "exploreLink": "Filter projects",
       "software": {
@@ -99,28 +99,58 @@
     "viewAllProjects": "View all projects",
     "skillsHeading": "Skills",
     "skills": {
-      "software": ["Backend REST APIs", "Web Applications", "Databases & SQL"],
-      "data": ["Predictive Modeling", "Data Pipelines", "Evaluation & Metrics"],
-      "control": ["Control Theory", "Modeling & Simulation", "Signal Analysis"]
+      "software": [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Next.js",
+        "Express.js",
+        "NestJS",
+        "Laravel",
+        "FastAPI",
+        "PostgreSQL",
+        "Supabase",
+        "MongoDB",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "data": [
+        "Python",
+        "EDA",
+        "Feature Engineering",
+        "scikit-learn",
+        "CatBoost",
+        "Neural Networks & ML",
+        "Model Fine-Tuning",
+        "Computer Vision",
+        "DVC",
+        "n8n Automation"
+      ],
+      "control": ["Circuit Design", "Robotics", "PLC", "Raspberry Pi"]
     },
     "journeyHeading": "Journey",
     "experience": [
       {
-        "role": "Role & Company (TODO)",
-        "period": "Year – Year",
-        "impact": "Replace with one concise line of measurable impact."
+        "role": "Full-Stack Web Developer — Independent Freelance",
+        "period": "Jun 2026 – Present",
+        "impact": "Designing LLM-based automation workflows and AI agents integrated with FastAPI REST APIs, databases, and third-party platforms."
       },
       {
-        "role": "Previous Role & Company (TODO)",
-        "period": "Year – Year",
-        "impact": "Replace with one concise line of measurable impact."
+        "role": "AI Agent Engineer — G Resolve Agency (Vendor)",
+        "period": "Dec 2025 – Present",
+        "impact": "Building React/Next.js frontends and Express.js/FastAPI backends with JWT/API key auth, strict validation, and PostgreSQL/SQLite (including Mazif Studio projects)."
+      },
+      {
+        "role": "QC Electrical Engineer (Intern) — PT INKA Madiun",
+        "period": "Mar 2025 – Jul 2025",
+        "impact": "Performed incoming electrical component quality control inspections against technical specs and industrial manufacturing standards."
       }
     ],
     "education": {
-      "eyebrow": "Control → Software",
+      "eyebrow": "Control → Software & AI",
       "degree": "B.Eng. Electrical Engineering — Control Systems",
-      "institution": "University & Graduation Year (TODO)",
-      "bridge": "Systems thinking from feedback control — stability, trade-offs, and measurement — directly informs how I architect software services and evaluate machine learning models."
+      "institution": "Universitas Negeri Malang · Graduated September 2026",
+      "bridge": "Expanding from Electrical Engineering (Control Systems) into IT and AI opened a practical path across machine learning, robotics, and computer vision — pairing hardware discipline with modern software delivery."
     },
     "notesHeading": "Latest notes",
     "notesEmpty": "Technical notes will appear here once published.",
@@ -196,8 +226,8 @@
     "successBody": "Thank you for reaching out. Your inquiry has been saved and I will respond as soon as possible.",
     "sendAnother": "Send another message",
     "directTitle": "Direct",
-    "directEmailFallback": "Contact email (TODO)",
-    "responseTime": "Typical response time (TODO)",
+    "directEmailFallback": "aryaganendra16@gmail.com",
+    "responseTime": "Typically replies within 1 business day",
     "privacyLinkPrefix": "Read how inquiry data is handled in the ",
     "privacyLinkText": "Privacy Policy",
     "staticNoticeTitle": "Direct contact only",
@@ -206,27 +236,27 @@
     "staticNdaHint": "Requested NDA walkthrough for: {slug}"
   },
   "seo": {
-    "homeTitle": "Portfolio — Software Engineering, Data Science & Control Systems",
-    "homeDescription": "Software engineer with hands-on data science capabilities and an Electrical Engineering (Control Systems) background.",
-    "projectsTitle": "Projects — Portfolio",
-    "projectsDescription": "Filterable catalog of software engineering, data science, and control systems case studies.",
-    "notesTitle": "Notes — Portfolio",
-    "notesDescription": "Technical engineering notes covering software, data pipelines, and control systems.",
-    "labTitle": "Interactive Lab — Portfolio",
+    "homeTitle": "Aryaputra.dev — Software Engineering, AI/ML & Control Systems",
+    "homeDescription": "R.Ganendra Geanza Aryaputra — Software engineer and AI/ML builder with a B.Eng. in Electrical Engineering (Control Systems).",
+    "projectsTitle": "Projects — Aryaputra.dev",
+    "projectsDescription": "Filterable catalog of software engineering, AI/ML, and control systems case studies.",
+    "notesTitle": "Notes — Aryaputra.dev",
+    "notesDescription": "Technical engineering notes covering software, AI pipelines, and control systems.",
+    "labTitle": "Interactive Lab — Aryaputra.dev",
     "labDescription": "Browser-only simulations for token bucket rate limiting and classifier threshold exploration.",
-    "contactTitle": "Contact & Project Brief — Portfolio",
+    "contactTitle": "Contact — Aryaputra.dev",
     "contactDescription": "Get in touch regarding full-time roles, freelance builds, or NDA walkthrough requests.",
-    "privacyTitle": "Privacy Policy — Portfolio",
+    "privacyTitle": "Privacy Policy — Aryaputra.dev",
     "privacyDescription": "How contact inquiries, hashed IP metadata, privacy-first analytics, and the 12-month retention policy work.",
-    "notFoundTitle": "Page Not Found — Portfolio",
-    "adminTitle": "Admin Panel — Portfolio",
-    "projectSuffix": "Portfolio",
+    "notFoundTitle": "Page Not Found — Aryaputra.dev",
+    "adminTitle": "Admin Panel — Aryaputra.dev",
+    "projectSuffix": "Aryaputra.dev",
     "noteSuffix": "Engineering Notes"
   },
   "privacy": {
     "eyebrow": "Privacy & Retention",
     "title": "Privacy Policy",
-    "updatedLabel": "Last updated: TODO(owner): v1.0 release date",
+    "updatedLabel": "Last updated: December 26, 2026",
     "summary": "This portfolio website respects your privacy and collects only the minimum data needed to respond to your inquiries and keep the site secure.",
     "sections": [
       {
@@ -247,7 +277,7 @@
         "heading": "3. Storage & retention",
         "items": [
           "Inquiry records are stored in a managed database for up to 12 months from submission, after which they are privately archived or deleted.",
-          "Core infrastructure relies on third-party providers (Vercel for frontend hosting, a container host for the API, a managed PostgreSQL provider, and Telegram for owner notifications). TODO(owner): confirm final provider names (Render/Koyeb, Neon/Supabase) at deploy."
+          "The live public site runs in static mode on Vercel (using direct email, GitHub, and LinkedIn links rather than server-side form storage). When self-hosted with the companion API, records are kept in a managed database under the retention rule above."
         ]
       },
       {
@@ -260,7 +290,7 @@
       {
         "heading": "5. Your rights",
         "items": [
-          "You may request access to, correction of, or deletion of any inquiry you submitted by contacting: TODO(owner): public contact email."
+          "You may request access to, correction of, or deletion of any inquiry you submitted by contacting: aryaganendra16@gmail.com."
         ]
       }
     ],

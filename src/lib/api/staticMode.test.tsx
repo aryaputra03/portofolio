@@ -22,27 +22,17 @@ describe('Static Mode (D9)', () => {
     vi.restoreAllMocks();
   });
 
-  it('builds public fallback detail and keeps restricted project strictly anonymous', () => {
-    const publicProject = getStaticProjectBySlug('placeholder-software-platform');
+  it('builds full public detail from static-details.json for real projects', () => {
+    const publicProject = getStaticProjectBySlug('docker-churn-classifier');
     expect(publicProject).not.toBeNull();
     expect(publicProject?.status).toBe('public');
     if (publicProject?.status === 'public') {
-      expect(publicProject.translations.en?.context).toContain('Placeholder snapshot item');
-      expect(publicProject.translations.en?.metrics).toEqual([]);
-      expect(publicProject.repo_url).toBeNull();
-      expect(publicProject.demo_url).toBeNull();
+      expect(publicProject.repo_url).toBe('https://github.com/aryaputra03/Docker_Churn_Classifier');
+      expect(publicProject.translations.en?.context).toContain('customer churn prediction');
+      expect(publicProject.translations.en?.architecture).toContain('DVC');
     }
 
-    const restrictedProject = getStaticProjectBySlug('placeholder-control-system-nda');
-    expect(restrictedProject).not.toBeNull();
-    expect(restrictedProject?.status).toBe('restricted');
-    expect(restrictedProject?.cover_image_url).toBeNull();
-    expect('repo_url' in (restrictedProject ?? {})).toBe(false);
-    expect('demo_url' in (restrictedProject ?? {})).toBe(false);
-    if (restrictedProject?.status === 'restricted') {
-      expect('context' in (restrictedProject.translations.en ?? {})).toBe(false);
-      expect('metrics' in (restrictedProject.translations.en ?? {})).toBe(false);
-    }
+    expect(getStaticProjectBySlug('non-existent-slug')).toBeNull();
   });
 
   it('renders ProjectsPage without calling API when VITE_STATIC_MODE=true', () => {
@@ -60,9 +50,7 @@ describe('Static Mode (D9)', () => {
     );
 
     expect(spy).not.toHaveBeenCalled();
-    expect(
-      screen.getByText('[PLACEHOLDER] Sample Software Engineering Platform'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('SILAT-GLASSES — Real-Time BISINDO Smart Glasses')).toBeInTheDocument();
   });
 
   it('renders ProjectDetailPage from static snapshot without API call', () => {
@@ -70,7 +58,7 @@ describe('Static Mode (D9)', () => {
     const spy = vi.spyOn(publicApi, 'getProjectBySlug');
 
     render(
-      <MemoryRouter initialEntries={['/en/projects/placeholder-software-platform']}>
+      <MemoryRouter initialEntries={['/en/projects/github-analytics-dashboard']}>
         <Routes>
           <Route path="/:locale" element={<Guard />}>
             <Route path="projects/:slug" element={<ProjectDetailPage />} />
@@ -81,35 +69,12 @@ describe('Static Mode (D9)', () => {
 
     expect(spy).not.toHaveBeenCalled();
     expect(
-      screen.getByRole('heading', {
-        level: 1,
-        name: '[PLACEHOLDER] Sample Software Engineering Platform',
-      }),
+      screen.getByRole('heading', { level: 1, name: 'GitHub Analytics Dashboard' }),
     ).toBeInTheDocument();
-    // Only non-empty Context section is shown for snapshot fallback.
     expect(screen.getByRole('heading', { name: 'Context & Problem' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Trade-offs' })).not.toBeInTheDocument();
-  });
-
-  it('renders restricted NDA notice on ProjectDetailPage without leaking fields', () => {
-    vi.stubEnv('VITE_STATIC_MODE', 'true');
-    const spy = vi.spyOn(publicApi, 'getProjectBySlug');
-
-    render(
-      <MemoryRouter initialEntries={['/en/projects/placeholder-control-system-nda']}>
-        <Routes>
-          <Route path="/:locale" element={<Guard />}>
-            <Route path="projects/:slug" element={<ProjectDetailPage />} />
-          </Route>
-        </Routes>
-      </MemoryRouter>,
-    );
-
-    expect(spy).not.toHaveBeenCalled();
-    expect(screen.getByText('Anonymous project summary')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Request NDA walkthrough' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Live Demo' })).toHaveAttribute(
       'href',
-      '/en/contact?category=nda&project=placeholder-control-system-nda',
+      'https://github-analytics-dashboard-iota.vercel.app/',
     );
   });
 
@@ -131,14 +96,12 @@ describe('Static Mode (D9)', () => {
     expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
   });
 
-  it('shows direct contact panel instead of API form on ContactPage in static mode', () => {
+  it('shows direct contact panel with mailto link instead of API form on ContactPage in static mode', () => {
     vi.stubEnv('VITE_STATIC_MODE', 'true');
     const spy = vi.spyOn(publicApi, 'submitInquiry');
 
     render(
-      <MemoryRouter
-        initialEntries={['/en/contact?category=nda&project=placeholder-control-system-nda']}
-      >
+      <MemoryRouter initialEntries={['/en/contact?category=nda&project=silat-glasses']}>
         <Routes>
           <Route path="/:locale" element={<Guard />}>
             <Route path="contact" element={<ContactPage />} />
@@ -149,9 +112,11 @@ describe('Static Mode (D9)', () => {
 
     expect(spy).not.toHaveBeenCalled();
     expect(screen.getByRole('heading', { name: 'Direct contact only' })).toBeInTheDocument();
-    expect(
-      screen.getByText('Requested NDA walkthrough for: placeholder-control-system-nda'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Requested NDA walkthrough for: silat-glasses')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Send email' })).toHaveAttribute(
+      'href',
+      'mailto:aryaganendra16@gmail.com?subject=NDA%20walkthrough%20request%3A%20silat-glasses',
+    );
     expect(screen.queryByRole('button', { name: 'Send message' })).not.toBeInTheDocument();
   });
 });
