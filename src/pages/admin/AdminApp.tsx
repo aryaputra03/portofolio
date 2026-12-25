@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AdminLocaleProvider } from '@/features/admin/AdminLocaleProvider';
 import { AdminShell } from '@/features/admin/AdminShell';
@@ -23,6 +24,25 @@ export default function AdminApp() {
     path: '/admin',
     noindex: true,
   });
+
+  useEffect(() => {
+    const existing = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    const previousHref = existing?.getAttribute('href') ?? '/favicon.png';
+    const next = existing ?? document.createElement('link');
+    next.rel = 'icon';
+    next.type = 'image/png';
+    next.href = '/favicon-admin.png';
+    if (!existing) {
+      document.head.appendChild(next);
+    }
+    return () => {
+      if (existing) {
+        existing.href = previousHref;
+      } else {
+        next.remove();
+      }
+    };
+  }, []);
 
   return (
     <AdminLocaleProvider>
