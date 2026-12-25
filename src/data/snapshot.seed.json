@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-26T00:00:00Z",
-  "source": "seed",
+  "generated_at": "2026-12-25T23:15:47.106Z",
+  "source": "api",
   "projects": [
     {
-      "id": 1,
+      "id": 5,
       "slug": "silat-glasses",
       "domain": "control-systems",
       "status": "public",
@@ -29,7 +29,7 @@
       }
     },
     {
-      "id": 2,
+      "id": 6,
       "slug": "docker-churn-classifier",
       "domain": "data-science",
       "status": "public",
@@ -49,7 +49,7 @@
       }
     },
     {
-      "id": 3,
+      "id": 7,
       "slug": "e-commerce-backend",
       "domain": "software-engineering",
       "status": "public",
@@ -70,6 +70,26 @@
     },
     {
       "id": 4,
+      "slug": "nooku",
+      "domain": "software-engineering",
+      "status": "public",
+      "is_featured": false,
+      "year": 2026,
+      "tech_stack": ["NestJS", "React", "Typescript"],
+      "cover_image_url": null,
+      "translations": {
+        "en": {
+          "title": "Nooku — Personal File Storage Platform (Monorepo & PostgreSQL Architecture)",
+          "summary": "Personal file storage monorepo built with NestJS, React, and PostgreSQL 17 (Prisma 7) using npm workspaces, strict SQL-level integrity constraints, row-level security across 19 tables, pg-boss background queues, and Zod-validated configuration."
+        },
+        "id": {
+          "title": "Nooku — Platform Penyimpanan File Pribadi (Monorepo & Arsitektur PostgreSQL)",
+          "summary": "Monorepo aplikasi penyimpanan file pribadi berbasis NestJS, React, dan PostgreSQL 17 (Prisma 7) dengan npm workspaces, constraint integritas tingkat SQL, Row-Level Security pada 19 tabel, antrean pg-boss, serta validasi environment Zod."
+        }
+      }
+    },
+    {
+      "id": 8,
       "slug": "quotes-api",
       "domain": "software-engineering",
       "status": "public",
@@ -89,7 +109,7 @@
       }
     },
     {
-      "id": 5,
+      "id": 9,
       "slug": "api-gateway-microservices",
       "domain": "software-engineering",
       "status": "public",
@@ -109,7 +129,7 @@
       }
     },
     {
-      "id": 6,
+      "id": 10,
       "slug": "ml-algorithm-comparison-research",
       "domain": "data-science",
       "status": "public",
@@ -129,7 +149,7 @@
       }
     },
     {
-      "id": 7,
+      "id": 11,
       "slug": "github-analytics-dashboard",
       "domain": "software-engineering",
       "status": "public",
@@ -149,7 +169,7 @@
       }
     },
     {
-      "id": 8,
+      "id": 12,
       "slug": "ai-agent-automation-system",
       "domain": "software-engineering",
       "status": "public",
@@ -169,9 +189,37 @@
       }
     }
   ],
-  "notes": [],
+  "notes": [
+    {
+      "id": 1,
+      "slug": "engineering-note",
+      "tags": ["career", "ai-engineering", "nlp", "software-engineering", "learning-roadmap"],
+      "published_at": "2026-12-25T23:12:31Z",
+      "translations": {
+        "en": {
+          "title": "After a Year in Software Engineering: Returning to AI & NLP with Stronger Foundations",
+          "excerpt": "Reflections on spending roughly a year across frontend, UI/UX, backend, and system design — why I am refocusing on AI Engineering (NLP), while staying pragmatic and open to software engineering roles."
+        },
+        "id": {
+          "title": "Setelah Setahun di Software Engineering: Kembali ke AI & NLP dengan Fondasi Lebih Kuat",
+          "excerpt": "Refleksi setelah kurang lebih satu tahun mempelajari frontend, UI/UX, backend, dan system design — alasan kembali fokus ke AI Engineering (NLP), sambil tetap terbuka dan pragmatis pada jalur software engineering."
+        }
+      }
+    }
+  ],
   "settings": {
-    "cv": null,
+    "cv": {
+      "en": {
+        "url": "https://portofolio-three-brown-84.vercel.app/cv/cv-en-v1.pdf",
+        "version": "1",
+        "updated_at": "2026-12-26"
+      },
+      "id": {
+        "url": "https://portofolio-three-brown-84.vercel.app/cv/cv-id-v1.pdf",
+        "version": "1",
+        "updated_at": "2026-12-26"
+      }
+    },
     "profile": {
       "availability": "open",
       "github_url": "https://github.com/aryaputra03",
