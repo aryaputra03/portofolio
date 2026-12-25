@@ -3,11 +3,11 @@
   "rewrites": [
     {
       "source": "/api/v1/:path*",
-      "destination": "https://YOUR_BACKEND_HOST_HERE/api/v1/:path*"
+      "destination": "https://portofolioapi-gou5jbi4.back4app.app/api/v1/:path*"
     },
     {
       "source": "/sanctum/:path*",
-      "destination": "https://YOUR_BACKEND_HOST_HERE/sanctum/:path*"
+      "destination": "https://portofolioapi-gou5jbi4.back4app.app/sanctum/:path*"
     },
     {
       "source": "/(.*)",
