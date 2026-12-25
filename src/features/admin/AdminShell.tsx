@@ -80,32 +80,15 @@ export function AdminShell() {
             to="/admin/projects"
             className="font-heading group inline-flex shrink-0 items-center gap-2.5 text-[17px] font-bold tracking-[-0.02em] text-white no-underline hover:text-white"
           >
-            <svg
+            <img
+              src="/images/logo.webp"
+              alt=""
               aria-hidden="true"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              className="shrink-0"
-            >
-              <rect
-                x="2"
-                y="2"
-                width="20"
-                height="20"
-                rx="5"
-                className="fill-bg-surface stroke-border-control transition-colors duration-200 group-hover:stroke-brand-cobalt"
-                strokeWidth="1.5"
-              />
-              <path
-                d="M8 9.5L11 12L8 14.5M12.5 14.5H16"
-                stroke="#93C5FD"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="17" cy="7" r="2" fill="#34D399" />
-            </svg>
+              width={30}
+              height={30}
+              decoding="async"
+              className="h-[30px] w-[30px] shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
+            />
             <span className="inline-flex items-center gap-2">
               <span>
                 Admin<span className="text-brand-signal">.</span>

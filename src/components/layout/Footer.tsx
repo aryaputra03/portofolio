@@ -8,11 +8,22 @@ export function Footer() {
     <footer className="border-t border-border-subtle bg-bg-page">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 py-10 sm:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-border-subtle pb-6 sm:flex-row sm:items-center">
-          <div className="flex flex-col gap-1">
-            <span className="font-heading text-[16px] font-semibold tracking-[-0.02em] text-text-primary">
-              {t('brand.first')} {t('brand.second')}
-            </span>
-            <span className="font-mono text-[12px] text-text-muted">{t('home.heroEyebrow')}</span>
+          <div className="flex items-center gap-3">
+            <img
+              src="/images/logo.webp"
+              alt=""
+              aria-hidden="true"
+              width={32}
+              height={32}
+              decoding="async"
+              className="h-8 w-8 shrink-0 object-contain"
+            />
+            <div className="flex flex-col gap-0.5">
+              <span className="font-heading text-[16px] font-semibold tracking-[-0.02em] text-text-primary">
+                {t('brand.first')} {t('brand.second')}
+              </span>
+              <span className="font-mono text-[12px] text-text-muted">{t('home.heroEyebrow')}</span>
+            </div>
           </div>
 
           <nav

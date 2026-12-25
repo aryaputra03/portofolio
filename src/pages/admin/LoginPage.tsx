@@ -72,32 +72,15 @@ export function LoginPage() {
 
       <div className="hero-stagger relative flex w-full max-w-[440px] flex-col gap-5">
         <div className="flex items-center justify-center gap-2.5">
-          <svg
+          <img
+            src="/images/logo.webp"
+            alt=""
             aria-hidden="true"
-            width="28"
-            height="28"
-            viewBox="0 0 24 24"
-            fill="none"
-            className="shrink-0"
-          >
-            <rect
-              x="2"
-              y="2"
-              width="20"
-              height="20"
-              rx="5"
-              className="fill-bg-surface stroke-border-control"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M8 9.5L11 12L8 14.5M12.5 14.5H16"
-              stroke="#93C5FD"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <circle cx="17" cy="7" r="2" fill="#34D399" />
-          </svg>
+            width={44}
+            height={44}
+            decoding="async"
+            className="h-11 w-11 shrink-0 object-contain"
+          />
           <span className="font-heading text-[20px] font-bold tracking-[-0.02em] text-white">
             Admin<span className="text-brand-signal">.</span>
             <span className="font-medium text-text-nav">Panel</span>
