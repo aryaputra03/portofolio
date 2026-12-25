@@ -87,7 +87,7 @@ export function AdminShell() {
               width={30}
               height={30}
               decoding="async"
-              className="h-[30px] w-[30px] shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
+              className="h-[30px] w-[30px] shrink-0 object-contain grayscale contrast-[1.05] transition-transform duration-200 group-hover:scale-105"
             />
             <span className="inline-flex items-center gap-2">
               <span>

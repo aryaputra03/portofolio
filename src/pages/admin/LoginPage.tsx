@@ -79,7 +79,7 @@ export function LoginPage() {
             width={44}
             height={44}
             decoding="async"
-            className="h-11 w-11 shrink-0 object-contain"
+            className="h-11 w-11 shrink-0 object-contain grayscale contrast-[1.05]"
           />
           <span className="font-heading text-[20px] font-bold tracking-[-0.02em] text-white">
             Admin<span className="text-brand-signal">.</span>
